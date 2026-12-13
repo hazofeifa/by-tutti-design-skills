@@ -1,6 +1,6 @@
 ---
 name: bytutti-vector-laser
-description: "Crea y revisa vectores editables para corte y grabado láser, SVG, ensambles de madera o acrílico, piezas con ranuras y formas conectadas. Usar al solicitar plantillas de corte, tolerancias, piezas, grabados o validación geométrica."
+description: "Crea y revisa vectores editables para corte y grabado láser, SVG, ensambles de madera o acrílico, piezas con ranuras y formas conectadas. Usar al solicitar plantillas de corte, tolerancias, piezas, grabados o validación geométrica. Activar ante SVG, DXF, vector, corte láser, grabado, ranuras, ensamble o geometría de corte."
 ---
 
 # vector-laser
@@ -9,6 +9,8 @@ description: "Crea y revisa vectores editables para corte y grabado láser, SVG,
 Medida y unidad, material, espesor medido, herramienta, tipo de operación, juego o ajuste deseado, kerf de prueba, tipo de unión y formato. No asumir espesor nominal equivalente al real.
 
 ## Flujo
+Coordinar tolerancias de material y revisar geometría; no entregar un raster incrustado como vector editable.
+
 1. Definir documento en milímetros con escala coherente entre width/height y viewBox. Crear geometría editable y conservar una versión fuente.
 2. Separar corte, marcado y grabado por capas o convenciones explícitas del flujo. Convertir texto a curvas para producción solo si corresponde; conservar el original editable.
 3. Verificar contornos que deban estar cerrados, líneas duplicadas, autointersecciones, segmentos perdidos, elementos superpuestos, transformaciones, referencias externas e imágenes embebidas. Líneas de grabado abiertas pueden ser válidas.

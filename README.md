@@ -73,6 +73,10 @@ The 15th tool, `bytutti memory`, stores explicitly approved local decisions in p
 
 The 16th tool, `bytutti critique`, binds explicit digital gates and a manual design rubric to exact artwork hashes, detects protected-region changes and compares measurable deltas and criterion regressions. See [advanced critique](docs/advanced-critique.md). No automated aesthetic score or production approval.
 
+## Version 2.8: automatic skill activation
+
+The 17th tool, `bytutti route`, proposes context-aware specialist routes from Spanish or English requests. All 18 skill descriptions now include natural-language activation triggers. See [automatic activation](docs/skill-activation.md). Installation and compatible assistant support are still required.
+
 ## Getting started
 
 1. Clone or download this repository.

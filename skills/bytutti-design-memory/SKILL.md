@@ -1,6 +1,6 @@
 ---
 name: bytutti-design-memory
-description: "Recupera decisiones de diseño, preferencias duraderas y cambios aprobados sin inventar historial. Usar ante trabajos recurrentes, revisiones, estilos de marca, consistencia entre pedidos y aprendizaje de correcciones."
+description: "Recupera decisiones de diseño, preferencias duraderas y cambios aprobados sin inventar historial. Usar ante trabajos recurrentes, revisiones, estilos de marca, consistencia entre pedidos y aprendizaje de correcciones. Activar ante recuerda mi estilo, como siempre, preferencias duraderas o pedido recurrente; solo consultar memoria privada si está autorizada."
 ---
 
 # design-memory
@@ -9,6 +9,8 @@ description: "Recupera decisiones de diseño, preferencias duraderas y cambios a
 Brief actual, guía aprobada, versiones accesibles y correcciones explícitas. Consultar solo contexto relevante y autorizado; no afirmar acceso a chats o trabajos no consultados.
 
 ## Flujo
+Distinguir contexto de este chat de memoria persistente. No almacenar preferencias nuevas sin aprobación expresa.
+
 1. Clasificar cada decisión: requisito del pedido, regla permanente explícita, preferencia de marca o supuesto provisional. Identificar fecha, alcance y fuente cuando estén disponibles.
 2. Priorizar la solicitud actual, después aprobaciones específicas y luego reglas generales. Resolver contradicciones aclarando solo si afectan el resultado.
 3. En revisiones, conservar versión base y registrar campos modificados y bloqueados. No convertir una excepción de cliente en regla global.

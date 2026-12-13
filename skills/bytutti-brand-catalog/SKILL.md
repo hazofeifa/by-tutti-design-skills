@@ -1,6 +1,6 @@
 ---
 name: bytutti-brand-catalog
-description: "Mantiene identidad de marca y crea catálogos, piezas comerciales y diseños publicitarios consistentes. Usar cuando se pida respetar un logotipo, comparar variantes, organizar fichas, maquetar catálogos o crear material editable."
+description: "Mantiene identidad de marca y crea catálogos, piezas comerciales y diseños publicitarios consistentes. Usar cuando se pida respetar un logotipo, comparar variantes, organizar fichas, maquetar catálogos o crear material editable. Activar ante catálogo, identidad, logotipo, variantes, ficha comercial o coherencia visual de una colección."
 ---
 
 # brand-catalog
@@ -9,6 +9,8 @@ description: "Mantiene identidad de marca y crea catálogos, piezas comerciales 
 Guía de marca autorizada, logo original, paleta, fuentes, formatos, fotografías, catálogos fuente, nombres y variantes verificadas. Definir qué campos se publicarán y cuáles son internos.
 
 ## Flujo
+No inventar variantes, precios ni logos. Transferir a tipografía y producto cuando corresponda.
+
 1. Conservar símbolos, tipografía y proporciones del logo. Si no hay original, no inventar un sustituto; solicitarlo si es esencial y continuar con composición provisional.
 2. Fijar retícula, formato, márgenes, tamaños tipográficos, tratamiento de fotos y etiquetas. Respetar campos solicitados; evitar precios, proveedores, SKU o información privada cuando no correspondan.
 3. Elaborar una matriz de variantes comparando fuentes (producto, capacidad, color, acabado, medidas). Deduplicar solo equivalencias comprobadas; conservar variantes reales. Marcar discrepancias sin inventar.

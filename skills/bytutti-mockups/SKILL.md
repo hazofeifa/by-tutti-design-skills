@@ -1,6 +1,6 @@
 ---
 name: bytutti-mockups
-description: "Crea mockups y presentaciones comerciales de productos personalizados, empaques y estampados. Usar para mostrar un producto terminado, modificar el fondo de una foto, integrar arte en una superficie o preparar imágenes de catálogo."
+description: "Crea mockups y presentaciones comerciales de productos personalizados, empaques y estampados. Usar para mostrar un producto terminado, modificar el fondo de una foto, integrar arte en una superficie o preparar imágenes de catálogo. Activar ante cómo se vería, exhibición, montaje o presentación del producto terminado; no confundir con arte plano para imprimir."
 ---
 
 # mockups
@@ -9,6 +9,8 @@ description: "Crea mockups y presentaciones comerciales de productos personaliza
 Fotografía autorizada del producto, medidas, materiales, acabados, arte aprobado, tipo de encuadre y entorno. Definir si se requiere mockup conceptual o modificación fiel de fotografía.
 
 ## Flujo
+Preservar el diseño y la geometría real del producto; entregar mockup aparte del arte final.
+
 1. Preservar silueta, proporción, altura, tapas, bordes, color y acabado del producto. Si solo se cambia el fondo, no regenerar el producto cuando exista una alternativa de edición localizada.
 2. Ubicar el arte a escala plausible y adaptar perspectiva, curvatura, pliegues y oclusiones. Mantener texto legible y no crear versiones del logotipo.
 3. Usar iluminación, contacto con superficie, sombras y reflejos coherentes. Conservar materiales y empaques reales especificados; no inventarlos.

@@ -1,6 +1,6 @@
 ---
 name: bytutti-creative-design
-description: "Diseña composiciones, ilustraciones, nombres personalizados, patrones y tipografía. Usar al plantear arte original, alternativas, paletas, jerarquía o ajustes de equilibrio visual."
+description: "Diseña composiciones, ilustraciones, nombres personalizados, patrones y tipografía. Usar al plantear arte original, alternativas, paletas, jerarquía o ajustes de equilibrio visual. Activar ante hazme un diseño, otra opción, delicado, coqueto, armonioso o trazos delgados."
 ---
 
 # creative-design
@@ -9,6 +9,8 @@ description: "Diseña composiciones, ilustraciones, nombres personalizados, patr
 Brief, proporción física, público, tono, textos exactos, referencias y método de reproducción. Si el cliente impone un estilo, priorizarlo frente a preferencias genéricas.
 
 ## Flujo
+Entregar composición a generación, tipografía y patrones según lo solicitado; no rediseñar si se pide solo una corrección.
+
 1. Definir una idea visual central y un orden de lectura. Elegir un punto focal, apoyos y adornos; descartar lo que no aporta.
 2. Trazar una estructura de alineación, márgenes seguros y espacio negativo. Equilibrar masas, contraste y ritmo sin distribuir adornos mecánicamente.
 3. Elegir paleta según el sustrato y finalidad. Mantener legibilidad en el tamaño real; evitar contrastes insuficientes. No prometer que pantalla e impresión coincidirán.

@@ -1,6 +1,6 @@
 ---
 name: bytutti-quality-control
-description: "Audita resultados gráficos y arte final antes de entregar: fidelidad al brief, ortografía, composición, resolución, transparencia, geometría y compatibilidad con técnica de producción. Usar al revisar cualquier archivo de diseño o corregir defectos."
+description: "Audita resultados gráficos y arte final antes de entregar: fidelidad al brief, ortografía, composición, resolución, transparencia, geometría y compatibilidad con técnica de producción. Usar al revisar cualquier archivo de diseño o corregir defectos. Activar automáticamente antes de entregar cualquier resultado de diseño o cotización y al detectar problemas; revisar solo criterios aplicables."
 ---
 
 # quality-control
@@ -9,6 +9,8 @@ description: "Audita resultados gráficos y arte final antes de entregar: fideli
 Brief, referencias autorizadas, elementos aprobados, archivo final real, técnica y requisitos. Distinguir inspección de archivo, revisión visual y prueba física.
 
 ## Flujo
+Verificar evidencias y correcciones, utilizar critique si está disponible y no presentar PASS sin pruebas reales.
+
 1. Comparar texto, nombres, acentos, composición, estilo, dimensiones y cambios solicitados. Revisar zonas bloqueadas y elementos no pedidos.
 2. Examinar a tamaño real y miniatura. Comprobar legibilidad, jerarquía, recortes, anomalías anatómicas, deformaciones, halos y detalles críticos.
 3. Elegir verificaciones técnicas según el entregable: raster (píxeles, PPP efectivo, alfa, bordes), vector (unidades, geometría, duplicados, operaciones), mockup (fidelidad, perspectiva), editable (capas y texto cuando sean necesarios).

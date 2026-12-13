@@ -1,6 +1,6 @@
 ---
 name: bytutti-vinyl
-description: "Diseña y planifica corte de vinil textil o adhesivo; calcula rendimiento por hoja o rollo, depilado, capas y consumo. Usar para estimar material, distribuir piezas, dimensionar estampados o cotizar corte."
+description: "Diseña y planifica corte de vinil textil o adhesivo; calcula rendimiento por hoja o rollo, depilado, capas y consumo. Usar para estimar material, distribuir piezas, dimensionar estampados o cotizar corte. Activar ante vinil escarchado, rollo, depilado, cantidad de diseños por metro, rendimiento o corte."
 ---
 
 # vinyl
@@ -9,6 +9,8 @@ description: "Diseña y planifica corte de vinil textil o adhesivo; calcula rend
 Tipo de vinil, cantidad, dimensiones del diseño por color, ancho útil de corte, largo disponible, márgenes laterales y extremos, separación, orientación permitida y tamaño de venta. Distinguir ancho nominal de ancho utilizable.
 
 ## Flujo
+Derivar medidas a diseño de producto y consumo a costos; no inferir ancho del rollo o márgenes.
+
 1. Preparar geometría de corte por color y capa. Revisar trazos mínimos, uniones, piezas sueltas, depilado y registro. Confirmar espejo según tipo de material y flujo.
 2. Usar un esquema de rectángulos envolventes como estimación conservadora; no dividir el área total para afirmar cuántas piezas caben. Para piezas iguales, calcular columnas y filas enteras, usando dimensiones netas y separación.
 3. Comparar orientación 0° y 90° solo si se permite; conservar orientación del acabado, fibra o patrón. Si se mezclan orientaciones, validar con un plano real sin solapes.

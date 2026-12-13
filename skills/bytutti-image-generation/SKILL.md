@@ -1,6 +1,6 @@
 ---
 name: bytutti-image-generation
-description: "Genera, edita, extrae o reconstruye imágenes a partir de briefs y referencias autorizadas. Usar ante solicitudes de ilustración, variantes creativas, cambios puntuales, recortes o generación visual."
+description: "Genera, edita, extrae o reconstruye imágenes a partir de briefs y referencias autorizadas. Usar ante solicitudes de ilustración, variantes creativas, cambios puntuales, recortes o generación visual. Activar si piden hazme una imagen, saca ese dibujo, recrea, otra variante, cambia solo un detalle o edita la referencia."
 ---
 
 # image-generation
@@ -9,6 +9,8 @@ description: "Genera, edita, extrae o reconstruye imágenes a partir de briefs y
 Imagen original si existe, medida y relación de aspecto, destino, descripción de los elementos, texto literal, política de fondo, restricciones de estilo y zonas aprobadas.
 
 ## Flujo
+Usar salida de dirección de arte; transferir a restauración si requiere alfa o limpieza y control de calidad antes de entregar.
+
 1. Clasificar operación: creación libre, diseño con referencia, cambio localizado, extracción o reconstrucción. No presentar una recreación como extracción idéntica.
 2. Describir con precisión sujeto, composición, estilo, trazo, color, escala, fondo, elementos prohibidos y salida. Usar la herramienta de imagen autorizada disponible; si no existe, no fingir haber generado.
 3. En una modificación localizada, usar el original como referencia y delimitar el cambio. Mantener identidad del sujeto, composición, texto, proporción y demás elementos aprobados. Preferir edición localizada cuando sea viable.

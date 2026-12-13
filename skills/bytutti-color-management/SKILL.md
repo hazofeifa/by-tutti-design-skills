@@ -1,6 +1,6 @@
 ---
 name: bytutti-color-management
-description: "Gestiona paletas, perfiles de color, RGB y CMYK, diferencias de reproducción, colores de marca y preparación cromática para impresión o pantalla. Usar al solicitar coincidencia de color, perfiles ICC, conversiones, colores de sustrato o pruebas cromáticas."
+description: "Gestiona paletas, perfiles de color, RGB y CMYK, diferencias de reproducción, colores de marca y preparación cromática para impresión o pantalla. Usar al solicitar coincidencia de color, perfiles ICC, conversiones, colores de sustrato o pruebas cromáticas. Activar ante cambio de color, paleta, contraste, ICC, color del material o preparación cromática para impresión."
 ---
 
 # color-management
@@ -9,6 +9,8 @@ description: "Gestiona paletas, perfiles de color, RGB y CMYK, diferencias de re
 Paleta aprobada o referencia autorizada, valores con su espacio de color, destino digital o físico, sustrato, técnica y requisitos del proveedor. Si se requiere coincidencia, confirmar perfil de origen, perfil de salida, condiciones de observación y tolerancia acordada.
 
 ## Flujo
+Si es una revisión, conservar los demás colores y elementos; no prometer color físico exacto.
+
 1. Distinguir el color digital de referencia, apariencia en pantalla y reproducción física. Identificar si hay perfil ICC incrustado; no interpretar valores RGB/CMYK sin su espacio cuando la precisión lo requiera.
 2. Evaluar armonía, contraste y legibilidad con el fondo real. Considerar sustrato blanco, coloreado, transparente, metalizado o absorbente; no inventar el efecto de tinta blanca, barniz o acabados.
 3. Para cambios de perfil distinguir asignar (interpretar números existentes) de convertir (transformar números preservando apariencia dentro de límites). No asignar un perfil desconocido ni convertir a CMYK de forma universal.

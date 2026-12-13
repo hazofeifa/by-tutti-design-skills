@@ -1,6 +1,6 @@
 ---
 name: bytutti-packaging
-description: "Diseña empaques personalizados, cajas, etiquetas, envolturas, tarjetas y plantillas troqueladas para impresión o corte. Usar para packaging, dielines, pliegues, pestañas, dimensiones de caja, papel o material rígido."
+description: "Diseña empaques personalizados, cajas, etiquetas, envolturas, tarjetas y plantillas troqueladas para impresión o corte. Usar para packaging, dielines, pliegues, pestañas, dimensiones de caja, papel o material rígido. Activar ante cajas, envolturas, empaque, troquel, pliegues o etiquetas de embalaje."
 ---
 
 # packaging
@@ -9,6 +9,8 @@ description: "Diseña empaques personalizados, cajas, etiquetas, envolturas, tar
 Contenido y medidas reales, orientación, material y espesor/calibre, dimensiones internas y externas necesarias, método de fabricación, tipo de cierre, plantilla autorizada, área gráfica y requisitos del proveedor. Definir si se pide concepto gráfico, troquel funcional o mockup.
 
 ## Flujo
+Coordinar producto, vector o impresión según la técnica; comprobar dimensión y ensamble.
+
 1. Verificar dimensiones y holgura requerida con el objeto real; distinguir dimensiones internas, externas y desarrolladas. Confirmar si es empaque plegable, rígido o etiqueta.
 2. Usar plantilla del proveedor verificada si existe; no alterar geometría estructural para favorecer gráficos. Si no hay plantilla, elaborar esquema provisional con supuestos y proponer prototipo físico antes de producción.
 3. Separar capas de corte, hendido/pliegue, perforación y arte. Mantener instrucciones de operación explícitas. Considerar espesor, sentido de fibra, bisagras, pestañas y cierres; para madera o acrílico coordinar con vector-laser y tolerancias medidas.

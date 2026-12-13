@@ -1,6 +1,6 @@
 ---
 name: bytutti-pattern-design
-description: "Diseña patrones decorativos, fondos repetitivos, motivos distribuidos y mosaicos sin costuras. Usar al crear patrones de elementos pequeños, estampados completos, composiciones repetidas, motivos botánicos o tiles editables."
+description: "Diseña patrones decorativos, fondos repetitivos, motivos distribuidos y mosaicos sin costuras. Usar al crear patrones de elementos pequeños, estampados completos, composiciones repetidas, motivos botánicos o tiles editables. Activar ante fondo de cositas, huellitas, corazones, motivos repetidos, estampado de elementos o patrón continuo."
 ---
 
 # pattern-design
@@ -9,6 +9,8 @@ description: "Diseña patrones decorativos, fondos repetitivos, motivos distribu
 Tema, estilo, motivos autorizados, paleta, superficie y tamaño final, destino de impresión, proporción y si se requiere composición finita o repetición sin juntas. Definir escala de motivos y tamaño de tile si aplica.
 
 ## Flujo
+Distinguir patrón continuo de decoración dispersa; compartir distribución con diseño creativo e impresión.
+
 1. Clasificar: distribución decorativa finita (respetar límites del arte) o tile repetible (debe conectar sus bordes al repetirse). No generar un tile si solo se pide una composición.
 2. Definir jerarquía de motivos principales, secundarios y relleno; balancear espacios, rotaciones y tamaños. Evitar repetición mecánica, exceso de adornos, agrupaciones involuntarias y trazos demasiado pequeños para la técnica.
 3. Seleccionar repetición recta, alterna/desplazada, espejada o dirección fija de acuerdo con el brief; confirmar orientación si existe texto, vetas o figuras direccionales.
