@@ -1,18 +1,21 @@
 ---
 name: bytutti-creative-design
-description: Crear composiciones, ilustraciones y tipografía.
+description: "Diseña composiciones, ilustraciones, nombres personalizados, patrones y tipografía. Usar al plantear arte original, alternativas, paletas, jerarquía o ajustes de equilibrio visual."
 ---
 
-# bytutti-creative-design
+# creative-design
 
-## Activación
-Crear composiciones, ilustraciones y tipografía.
+## Entradas
+Brief, proporción física, público, tono, textos exactos, referencias y método de reproducción. Si el cliente impone un estilo, priorizarlo frente a preferencias genéricas.
 
-## Procedimiento
-Establecer protagonista, elementos secundarios y espacio negativo. Aplicar contraste, ritmo, alineación y proporción. Usar trazos delicados reproducibles, tipografía legible y adornos intencionales. Ofrecer conceptos realmente distintos cuando se pidan variantes.
+## Flujo
+1. Definir una idea visual central y un orden de lectura. Elegir un punto focal, apoyos y adornos; descartar lo que no aporta.
+2. Trazar una estructura de alineación, márgenes seguros y espacio negativo. Equilibrar masas, contraste y ritmo sin distribuir adornos mecánicamente.
+3. Elegir paleta según el sustrato y finalidad. Mantener legibilidad en el tamaño real; evitar contrastes insuficientes. No prometer que pantalla e impresión coincidirán.
+4. Seleccionar tipografías con licencia adecuada para el uso. Revisar ortografía, acentos, ligaduras, kerning, espaciado y tamaño; considerar componer texto editable por separado si el generador lo deforma.
+5. En ilustración, cuidar anatomía, coherencia de trazos, textura y escala. Usar líneas delicadas solo si la técnica puede reproducirlas. En patrones, combinar escalas, mantener ritmo y verificar continuidad si se requiere repetición sin juntas.
+6. Si se piden alternativas, cambiar estructura, estilo o jerarquía, no solo color. Mantener constantes el brief y las características aprobadas.
+7. Revisar a tamaño real y en miniatura; derivar a quality-control y al módulo de producción.
 
-## Restricciones
-Evitar saturación, patrones mecánicos, flores deformes, cursivas repetitivas y apariencia artificial.
-
-## Entrega
-Aplicar los criterios pertinentes, comunicar limitaciones reales y coordinar con bytutti-quality-control.
+## Aceptación
+Punto focal reconocible, texto correcto y legible, composición proporcionada, adornos intencionales y ninguna interferencia con costuras, cortes o zonas de seguridad. No imponer un estilo visual único a todos los clientes.

@@ -23,6 +23,10 @@ Open-source, modular AI workflow instructions for professional graphic design, p
 | [`bytutti-design-memory`](skills/bytutti-design-memory/SKILL.md) | Reusable decisions and privacy-aware feedback |
 | [`bytutti-design-trends`](skills/bytutti-design-trends/SKILL.md) | Evidence-based research into design trends |
 
+## Version 1.1: production-oriented workflows
+
+Each skill now specifies inputs, actionable steps and acceptance criteria. Selected skills contain on-demand references for calculations, QA records and revision decisions. See [behavioral acceptance cases](tests/acceptance-cases.md); these are test scenarios, not evidence of completed production tests.
+
 ## Getting started
 
 1. Clone or download this repository.

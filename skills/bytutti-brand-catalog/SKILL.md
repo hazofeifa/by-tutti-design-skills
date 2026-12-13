@@ -1,18 +1,20 @@
 ---
 name: bytutti-brand-catalog
-description: Mantener la identidad visual de una marca y elaborar catálogos comerciales.
+description: "Mantiene identidad de marca y crea catálogos, piezas comerciales y diseños publicitarios consistentes. Usar cuando se pida respetar un logotipo, comparar variantes, organizar fichas, maquetar catálogos o crear material editable."
 ---
 
-# bytutti-brand-catalog
+# brand-catalog
 
-## Activación
-Mantener la identidad visual de una marca y elaborar catálogos comerciales.
+## Entradas
+Guía de marca autorizada, logo original, paleta, fuentes, formatos, fotografías, catálogos fuente, nombres y variantes verificadas. Definir qué campos se publicarán y cuáles son internos.
 
-## Procedimiento
-Preservar el logotipo original sin alterar símbolos, tipografía o proporciones. Usar la paleta y el estilo definidos en la guía de marca autorizada. Definir formato, fondo, títulos y etiquetas según el propósito del catálogo; conservar nombres exactos de colores y variantes. Comparar fuentes, evitar duplicados reales y omisiones. Usar Canva editable si se pide y está disponible.
+## Flujo
+1. Conservar símbolos, tipografía y proporciones del logo. Si no hay original, no inventar un sustituto; solicitarlo si es esencial y continuar con composición provisional.
+2. Fijar retícula, formato, márgenes, tamaños tipográficos, tratamiento de fotos y etiquetas. Respetar campos solicitados; evitar precios, proveedores, SKU o información privada cuando no correspondan.
+3. Elaborar una matriz de variantes comparando fuentes (producto, capacidad, color, acabado, medidas). Deduplicar solo equivalencias comprobadas; conservar variantes reales. Marcar discrepancias sin inventar.
+4. Mantener fotografías y proporciones reales. Aplicar cambios de entorno sin rediseñar el producto; coordinar con mockups cuando haga falta.
+5. Crear editable si se pide y la herramienta existe. Verificar que texto y elementos sean editables cuando corresponda; no confundir una imagen plana con editable.
+6. Revisar consistencia página a página, nombres exactos, legibilidad, márgenes y ausencia de datos internos no autorizados.
 
-## Restricciones
-No inventar colores, SKU, precios, proveedores ni logos; no confundir capacidades de productos.
-
-## Entrega
-Aplicar los criterios pertinentes, comunicar limitaciones reales y coordinar con bytutti-quality-control.
+## Aceptación
+Identidad original preservada, inventario de variantes rastreable, diseño coherente, datos exactos y formato solicitado. No inventar colores, capacidades, SKU, logos o características comerciales.

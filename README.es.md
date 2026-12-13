@@ -21,6 +21,10 @@ Biblioteca abierta de instrucciones modulares de IA para diseño gráfico profes
 | [`bytutti-design-memory`](skills/bytutti-design-memory/SKILL.md) | Aprendizajes y decisiones de diseño |
 | [`bytutti-design-trends`](skills/bytutti-design-trends/SKILL.md) | Investigación de tendencias |
 
+## Versión 1.1: flujos orientados a producción
+
+Cada skill incluye entradas, procedimiento y criterios de aceptación. Las referencias se consultan cuando hacen falta para cálculos, controles y decisiones. Ver [casos de aceptación](tests/acceptance-cases.md): son escenarios de evaluación, no pruebas de producción ya realizadas.
+
 ## Uso
 
 1. Cloná o descargá el repositorio.

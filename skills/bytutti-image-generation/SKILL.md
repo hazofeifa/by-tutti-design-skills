@@ -1,18 +1,20 @@
 ---
 name: bytutti-image-generation
-description: Generar o editar imágenes solicitadas.
+description: "Genera, edita, extrae o reconstruye imágenes a partir de briefs y referencias autorizadas. Usar ante solicitudes de ilustración, variantes creativas, cambios puntuales, recortes o generación visual."
 ---
 
-# bytutti-image-generation
+# image-generation
 
-## Activación
-Generar o editar imágenes solicitadas.
+## Entradas
+Imagen original si existe, medida y relación de aspecto, destino, descripción de los elementos, texto literal, política de fondo, restricciones de estilo y zonas aprobadas.
 
-## Procedimiento
-Usar referencias originales disponibles. Definir proporción, estilo, elementos y restricciones. En revisiones conservar todo salvo el cambio pedido. Usar herramienta de imagen cuando esté disponible. Inspeccionar resultado y derivar a preimpresión.
+## Flujo
+1. Clasificar operación: creación libre, diseño con referencia, cambio localizado, extracción o reconstrucción. No presentar una recreación como extracción idéntica.
+2. Describir con precisión sujeto, composición, estilo, trazo, color, escala, fondo, elementos prohibidos y salida. Usar la herramienta de imagen autorizada disponible; si no existe, no fingir haber generado.
+3. En una modificación localizada, usar el original como referencia y delimitar el cambio. Mantener identidad del sujeto, composición, texto, proporción y demás elementos aprobados. Preferir edición localizada cuando sea viable.
+4. Inspeccionar resultado frente a referencia, incluyendo detalles finos, extremidades, ojos, texto, bordes y fondo. Si el cambio afectó zonas protegidas, intentar corregir; si no es posible garantizar fidelidad, comunicarlo.
+5. Separar tipografía editable y geometría vectorial cuando sea necesario. No convertir una imagen raster en «vector» mediante una incrustación.
+6. Para impresión, transferir a image-restoration y print-ready según necesidad. Conservar originales y exportar una versión aparte.
 
-## Restricciones
-No afirmar fidelidad exacta, transparencia ni resolución sin comprobarlas. No sustituir vectores editables por imágenes.
-
-## Entrega
-Aplicar los criterios pertinentes, comunicar limitaciones reales y coordinar con bytutti-quality-control.
+## Aceptación
+El cambio solicitado es visible; no existen diferencias no autorizadas conocidas; texto verificable; proporción adecuada. Transparencia, resolución y fidelidad solo se afirman con comprobaciones reales. Una imagen generada no se considera automáticamente arte final.

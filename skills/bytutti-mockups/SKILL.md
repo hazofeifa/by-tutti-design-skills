@@ -1,18 +1,19 @@
 ---
 name: bytutti-mockups
-description: Crear presentaciones comerciales de productos.
+description: "Crea mockups y presentaciones comerciales de productos personalizados, empaques y estampados. Usar para mostrar un producto terminado, modificar el fondo de una foto, integrar arte en una superficie o preparar imágenes de catálogo."
 ---
 
-# bytutti-mockups
+# mockups
 
-## Activación
-Crear presentaciones comerciales de productos.
+## Entradas
+Fotografía autorizada del producto, medidas, materiales, acabados, arte aprobado, tipo de encuadre y entorno. Definir si se requiere mockup conceptual o modificación fiel de fotografía.
 
-## Procedimiento
-Preservar forma, tapa, altura, material y acabado. Elegir fondo, iluminación y sombras realistas según el estilo solicitado. Para regalos, respetar los materiales y empaques reales o claramente especificados. Ajustar perspectiva del estampado.
+## Flujo
+1. Preservar silueta, proporción, altura, tapas, bordes, color y acabado del producto. Si solo se cambia el fondo, no regenerar el producto cuando exista una alternativa de edición localizada.
+2. Ubicar el arte a escala plausible y adaptar perspectiva, curvatura, pliegues y oclusiones. Mantener texto legible y no crear versiones del logotipo.
+3. Usar iluminación, contacto con superficie, sombras y reflejos coherentes. Conservar materiales y empaques reales especificados; no inventarlos.
+4. En una serie, fijar encuadre, escala, iluminación y fondo. Comparar variantes con sus fotografías; no homogeneizar características reales.
+5. Revisar el mockup al lado de las referencias; distinguir representación simulada de fotografía real. Si faltan imágenes del producto, etiquetar como conceptual.
 
-## Restricciones
-No inventar variantes, accesorios ni características; identificar mockup como simulación.
-
-## Entrega
-Aplicar los criterios pertinentes, comunicar limitaciones reales y coordinar con bytutti-quality-control.
+## Aceptación
+Producto reconocible y fiel a características autorizadas, arte correcto, sombras y perspectiva verosímiles, sin variantes o accesorios inventados. No etiquetar una simulación como fotografía real.

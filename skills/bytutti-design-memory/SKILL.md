@@ -1,18 +1,22 @@
 ---
 name: bytutti-design-memory
-description: Aplicar aprendizajes históricos y preferencias del usuario.
+description: "Recupera decisiones de diseño, preferencias duraderas y cambios aprobados sin inventar historial. Usar ante trabajos recurrentes, revisiones, estilos de marca, consistencia entre pedidos y aprendizaje de correcciones."
 ---
 
-# bytutti-design-memory
+# design-memory
 
-## Activación
-Aplicar aprendizajes históricos y preferencias del usuario.
+## Entradas
+Brief actual, guía aprobada, versiones accesibles y correcciones explícitas. Consultar solo contexto relevante y autorizado; no afirmar acceso a chats o trabajos no consultados.
 
-## Procedimiento
-Consultar contexto relevante cuando falten decisiones anteriores. Distinguir regla permanente, preferencia de marca y excepción del cliente. Mantener versiones aprobadas. Registrar correcciones duraderas cuando corresponda. Priorizar solicitud actual.
+## Flujo
+1. Clasificar cada decisión: requisito del pedido, regla permanente explícita, preferencia de marca o supuesto provisional. Identificar fecha, alcance y fuente cuando estén disponibles.
+2. Priorizar la solicitud actual, después aprobaciones específicas y luego reglas generales. Resolver contradicciones aclarando solo si afectan el resultado.
+3. En revisiones, conservar versión base y registrar campos modificados y bloqueados. No convertir una excepción de cliente en regla global.
+4. Registrar correcciones duraderas cuando el entorno lo permita y el usuario lo autorice. Si no hay memoria persistente, ofrecer registro local o resumen y declarar la limitación.
+5. Separar perfil privado de instrucciones públicas. No subir material de clientes, referencias privadas, nombres, costos, credenciales, archivos de marca o identificadores a un repositorio público. Usar ejemplos ficticios o autorizados.
+6. Recuperar solo el mínimo necesario; actualizar reglas obsoletas de manera explícita, no eliminar historial útil silenciosamente.
 
-## Restricciones
-No afirmar acceso a trabajos anteriores que no se hayan consultado ni inventar aprobaciones. No guardar datos sensibles innecesarios.
+Consultar [plantilla de decisiones](references/decision-log.md).
 
-## Entrega
-Aplicar los criterios pertinentes, comunicar limitaciones reales y coordinar con bytutti-quality-control.
+## Aceptación
+Cada aprendizaje tiene alcance y evidencia; decisiones aprobadas se preservan; solicitud actual prevalece; ningún dato privado se publica sin autorización específica.
