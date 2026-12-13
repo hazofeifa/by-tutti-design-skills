@@ -24,5 +24,9 @@ Brief, referencias autorizadas, elementos aprobados, archivo final real, técnic
 
 Consultar [registro de control](references/qa-record.md).
 
+## Herramientas opcionales
+Si el repositorio está disponible, usar las herramientas de inspección raster, alfa, comparación, cálculo de impresión o SVG descritas en `docs/tools.md`; conservar la salida pertinente como evidencia. Un código de salida 0 indica ejecución, no PASS de producción. Revisar visualmente y marcar NOT_CHECKED cuando no exista evidencia.
+
 ## Aceptación
 Estados sustentados con evidencia, defectos críticos corregidos o declarados y revisión física distinguida de revisión digital. No usar una puntuación global como sustituto de controles esenciales.
+

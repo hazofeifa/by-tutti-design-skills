@@ -18,5 +18,9 @@ Tipo de vinil, cantidad, dimensiones del diseño por color, ancho útil de corte
 
 Consultar [cálculo rectangular de rendimiento](references/layout.md).
 
+## Herramientas opcionales
+Para rectángulos envolventes, ejecutar `python -m tools.material_optimizer --help` y suministrar dimensiones, márgenes, cantidad y rotación permitida. Para costos, usar `python -m tools.cost_calculator --help`. El optimizador no prueba anidado libre ni calcula reserva automática; declarar suposiciones.
+
 ## Aceptación
 Cantidad de piezas físicamente realizable en el ancho útil, márgenes y separación explícitos, orientación consistente, consumo y compra diferenciados, costos identificados como estimados cuando corresponda.
+

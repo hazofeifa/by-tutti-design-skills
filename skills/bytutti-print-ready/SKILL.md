@@ -18,5 +18,9 @@ Técnica, medidas finales del arte y área útil, resolución objetivo, sustrato
 
 Consultar [perfiles y cálculo de impresión](references/production.md).
 
+## Herramientas opcionales
+Si las herramientas del repositorio están disponibles, usar `python -m tools.print_calculator --width-cm W --height-cm H --ppi P --pixels X Y` y `python -m tools.image_inspector archivo.png --width-cm W --height-cm H --ppi P` con valores reales. Recordar que PPP efectivo no prueba detalle nativo ni aptitud física.
+
 ## Aceptación
 Archivo inspeccionado, medidas y técnica coherentes, parámetros confirmados o pendientes identificados. No llamar arte final apto si hay defectos críticos, falta archivo real o quedan requisitos esenciales desconocidos.
+

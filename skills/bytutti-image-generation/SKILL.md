@@ -16,5 +16,9 @@ Imagen original si existe, medida y relación de aspecto, destino, descripción 
 5. Separar tipografía editable y geometría vectorial cuando sea necesario. No convertir una imagen raster en «vector» mediante una incrustación.
 6. Para impresión, transferir a image-restoration y print-ready según necesidad. Conservar originales y exportar una versión aparte.
 
+## Herramientas opcionales
+Para cambios puntuales con ambos archivos raster de igual tamaño, usar `python -m tools.design_compare original.png revised.png --allowed-box X0 Y0 X1 Y1` desde la raíz del repositorio si está disponible. Revisar cambios fuera de la zona autorizada; no confundir igualdad de píxeles con equivalencia visual o semántica.
+
 ## Aceptación
 El cambio solicitado es visible; no existen diferencias no autorizadas conocidas; texto verificable; proporción adecuada. Transparencia, resolución y fidelidad solo se afirman con comprobaciones reales. Una imagen generada no se considera automáticamente arte final.
+

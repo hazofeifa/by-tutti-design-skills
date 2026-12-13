@@ -25,6 +25,10 @@ Biblioteca abierta de instrucciones modulares de IA para diseño gráfico profes
 
 Cada skill incluye entradas, procedimiento y criterios de aceptación. Las referencias se consultan cuando hacen falta para cálculos, controles y decisiones. Ver [casos de aceptación](tests/acceptance-cases.md): son escenarios de evaluación, no pruebas de producción ya realizadas.
 
+## Versión 1.2: herramientas técnicas ejecutables
+
+Ocho comandos Python para inspección raster, análisis de alfa y posibles residuos, comparación de imágenes, cálculo de impresión, prechequeo SVG, distribución rectangular, costos y validación de skills. Consultar [herramientas técnicas](docs/tools.md) para instalación, ejemplos, límites y pruebas. La ejecución no demuestra aptitud física de producción.
+
 ## Uso
 
 1. Cloná o descargá el repositorio.
@@ -32,7 +36,7 @@ Cada skill incluye entradas, procedimiento y criterios de aceptación. Las refer
 3. Comenzá por dirección artística; seleccioná las skills de la técnica correspondiente y finalizá con control de calidad.
 4. Indicá producto, medidas, técnica, referencias y formato de entrega.
 
-Las skills son instrucciones de trabajo, no un motor de imágenes ni un agente instalado. La compatibilidad depende de la plataforma. No reemplazan pruebas físicas ni revisión humana.
+Las skills son instrucciones de trabajo; las herramientas opcionales apoyan verificaciones digitales. No constituyen un motor de imágenes ni un agente instalado. La compatibilidad depende de la plataforma. No reemplazan pruebas físicas ni revisión humana.
 
 [Ejemplo ficticio de preparación para impresión](examples/print-workflow.md).
 
@@ -41,3 +45,4 @@ Las skills son instrucciones de trabajo, no un motor de imágenes ni un agente i
 Aceptamos mejoras, traducciones, reportes y pull requests. No publiques datos de clientes, archivos exclusivos, precios internos, credenciales ni imágenes sin autorización.
 
 La licencia MIT cubre las instrucciones y el código del proyecto, no los derechos de marca, logotipos ni obras de terceros.
+
