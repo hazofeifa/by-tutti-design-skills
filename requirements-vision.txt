@@ -1,0 +1,2 @@
+# Optional only for remote review; local tools need only requirements.txt.
+openai>=1.66,<3

@@ -19,6 +19,9 @@ Imagen original si existe, medida y relación de aspecto, destino, descripción 
 ## Herramientas opcionales
 Para cambios puntuales con ambos archivos raster de igual tamaño, usar `python -m tools.design_compare original.png revised.png --allowed-box X0 Y0 X1 Y1` desde la raíz del repositorio si está disponible. Revisar cambios fuera de la zona autorizada; no confundir igualdad de píxeles con equivalencia visual o semántica.
 
+## Revisión visual v2.2
+Revisar artefactos visuales observables (anatomía, texto, bordes, geometría) sin atribuir autoría de IA por apariencia. Si se usa revisión multimodal, mantener referencias y elementos bloqueados; las sugerencias no sustituyen edición ni verificación del original.
+
 ## Aceptación
 El cambio solicitado es visible; no existen diferencias no autorizadas conocidas; texto verificable; proporción adecuada. Transparencia, resolución y fidelidad solo se afirman con comprobaciones reales. Una imagen generada no se considera automáticamente arte final.
 

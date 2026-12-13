@@ -28,6 +28,10 @@ The eight commands can also run under the version 2.0 workflow coordinator (a ni
 
 The v2.1 tenth CLI entry point records supplied human/technical observations and detects regressions without automatically grading images. See [evaluation.md](evaluation.md). / El décimo comando v2.1 estructura observaciones aportadas y detecta regresiones sin juzgar imágenes automáticamente.
 
+## Visual review / Inteligencia visual
+
+Version 2.2 adds two CLI entry points: local visual layout/OCR inspection and multimodal review. See [visual-review.md](visual-review.md). / Añade dos comandos de inspección y revisión visual; la API remota es opcional.
+
 ## Command reference / Referencia de comandos
 
 Paths and dimensions below are fictional examples; substitute your own local files. Use consistent units for material layouts.

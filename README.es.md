@@ -47,6 +47,10 @@ Un coordinador local selecciona las instrucciones pertinentes de las 18 skills y
 
 Evaluador basado en evidencia con 17 perfiles combinables, 19 criterios, 12 casos ficticios, detección de regresiones y validación de correcciones con alcance. Ver [guía de evaluación](docs/evaluation.md). No inspecciona arte por sí mismo ni autentica observaciones; la aprobación física permanece separada.
 
+## Versión 2.2: inteligencia visual
+
+Mediciones de composición, OCR opcional, paquetes de revisión multimodal, tres perfiles estéticos e integración OpenAI opcional con consentimiento explícito. Ver [inteligencia visual](docs/visual-review.md). Las sugerencias requieren comprobación; no generan imágenes ni certifican producción.
+
 ## Uso
 
 1. Cloná o descargá el repositorio.

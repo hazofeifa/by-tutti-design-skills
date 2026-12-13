@@ -20,6 +20,9 @@ Brief, proporción física, público, tono, textos exactos, referencias y métod
 ## Coordinación especializada
 Derivar nombres, lettering y textos a bytutti-typography; una repetición sin juntas a bytutti-pattern-design; decisiones cromáticas dependientes del perfil o sustrato a bytutti-color-management.
 
+## Revisión visual v2.2
+Al revisar propuestas, usar criterios de jerarquía y coherencia y, si está disponible, `tools.visual_review` con perfiles delicado, catálogo limpio o gráfico marcado. Exigir dos composiciones genuinamente distintas, no solo cambio de colores; las direcciones textuales no equivalen a arte generado.
+
 ## Aceptación
 Punto focal reconocible, texto correcto y legible, composición proporcionada, adornos intencionales y ninguna interferencia con costuras, cortes o zonas de seguridad. No imponer un estilo visual único a todos los clientes.
 
