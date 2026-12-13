@@ -30,6 +30,9 @@ Si el repositorio está disponible, usar las herramientas de inspección raster,
 ## Coordinación especializada
 Cuando corresponda, añadir las pruebas de tipografía, color, adaptación física, continuidad de patrones, empaque y costos de sus skills especializadas. Ningún ejemplo o cálculo automatizado prueba reproducción física.
 
+## Informe coordinado
+Si está disponible la copia completa del repositorio, `python -m tools.design_workflow brief.json --run` recoge evidencia de los controles planificados. Solo PASS confirma la comprobación digital correspondiente; los estados ERROR, FAIL, REVIEW y NOT_CHECKED requieren corrección o revisión. Incluso DIGITAL_CHECKS_PASSED no implica aprobación física. Integrar manualmente los controles visuales, del proveedor y las pruebas reales.
+
 ## Aceptación
 Estados sustentados con evidencia, defectos críticos corregidos o declarados y revisión física distinguida de revisión digital. No usar una puntuación global como sustituto de controles esenciales.
 

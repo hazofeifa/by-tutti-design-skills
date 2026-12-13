@@ -41,6 +41,10 @@ Eight Python command-line tools provide raster inspection, alpha/edge candidate 
 
 Typography, color management, physical product adaptation, pattern design, packaging and production costing extend the original 12 skills. Each includes an on-demand reference guide; art direction routes to them when pertinent. See [combined workflows](docs/workflows.md) for realistic fictional examples.
 
+## Version 2.0: integrated design workflow
+
+A local coordinator plans the relevant selection of all 18 skills and optionally executes the eight existing tools, producing evidence, per-check states and manual review requirements. Start with [the coordinator guide](docs/coordinator.md) and three fictional runnable briefs. This is a deterministic CLI, not an automatically installed conversational AI agent.
+
 ## Getting started
 
 1. Clone or download this repository.

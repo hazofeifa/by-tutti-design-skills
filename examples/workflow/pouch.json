@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "deliverable": "raster",
+  "techniques": ["dtf-textile"],
+  "features": ["product", "typography", "pattern", "generation", "restoration", "color"],
+  "print": {"width_cm": 20, "height_cm": 12, "ppi": 300},
+  "raster": {"file": "pouch-demo.png", "require_transparency": true}
+}

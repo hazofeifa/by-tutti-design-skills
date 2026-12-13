@@ -20,6 +20,10 @@ All eight commands return JSON. The calculators use decimal strings for exact qu
 
 Los ocho comandos devuelven JSON. Las calculadoras usan cadenas decimales para cantidades o dinero. Código 0 significa ejecución correcta, **no** aprobación del arte final; 2 indica error de entrada/lectura y 1 indica errores de estructura en el validador de skills. Las herramientas no envían datos a la red ni modifican originales.
 
+## Coordinator / Coordinador
+
+The eight commands can also run under the version 2.0 workflow coordinator (a ninth CLI entry point); see [coordinator.md](coordinator.md). / Los ocho comandos también pueden ejecutarse bajo el coordinador v2.0; consultar [coordinator.md](coordinator.md).
+
 ## Command reference / Referencia de comandos
 
 Paths and dimensions below are fictional examples; substitute your own local files. Use consistent units for material layouts.

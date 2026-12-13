@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "deliverable": "quote",
+  "techniques": ["vinyl-cut"],
+  "features": ["costing"],
+  "material": {
+    "roll_width": 50, "piece_width": 20, "piece_height": 22, "quantity": 10,
+    "unit": "cm", "gap": 1, "side_margin": 1, "end_margin": 1, "increment": 50
+  },
+  "costs": {
+    "quantity": 10, "currency": "CRC", "materials": 500, "consumables": 100,
+    "labor": 200, "overhead": 200, "markup": 30
+  }
+}
