@@ -801,5 +801,387 @@
       "print-ready",
       "product-design"
     ]
+  },
+  {
+    "id": "p11-transparent-dtf-control",
+    "request": "Crea una ilustración con fondo transparente para DTF textil",
+    "deliverable": "raster",
+    "techniques": [
+      "dtf-textile"
+    ],
+    "required": [
+      "image-restoration",
+      "print-ready"
+    ]
+  },
+  {
+    "id": "p11-sin-fondo-dtf",
+    "request": "Crea una ilustración sin fondo para DTF textil",
+    "deliverable": "raster",
+    "techniques": [
+      "dtf-textile"
+    ],
+    "required": [
+      "image-restoration",
+      "print-ready"
+    ]
+  },
+  {
+    "id": "p11-sin-fondo-sublimacion",
+    "request": "Diseñá una taza con el nombre Ada sin fondo para sublimación",
+    "deliverable": "raster",
+    "techniques": [
+      "sublimation"
+    ],
+    "required": [
+      "image-restoration",
+      "print-ready",
+      "typography"
+    ]
+  },
+  {
+    "id": "p11-troquel",
+    "request": "Haz un troquel de caja con pestañas",
+    "deliverable": "vector",
+    "techniques": [],
+    "required": [
+      "packaging",
+      "vector-laser"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-composition",
+    "request": "Haz una composición con una mascota y el nombre Ada",
+    "deliverable": "raster",
+    "techniques": [],
+    "required": [
+      "creative-design",
+      "typography",
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-tutorial-infinitive",
+    "request": "Cómo quitar el fondo blanco de una imagen en Photoshop",
+    "deliverable": "tutorial",
+    "techniques": [],
+    "required": [
+      "image-restoration"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-tutorial-first-person",
+    "request": "¿Cómo elimino el fondo blanco de una imagen en Photoshop?",
+    "deliverable": "tutorial",
+    "techniques": [],
+    "required": [
+      "image-restoration"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-export-short",
+    "request": "Solo exporta a PNG",
+    "attachment": true,
+    "deliverable": "raster",
+    "techniques": [],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-export-long",
+    "request": "Exporta esta imagen a PNG",
+    "attachment": true,
+    "deliverable": "raster",
+    "techniques": [],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-audit-maintenance",
+    "request": "Necesito una auditoría de todas las skills de diseño",
+    "status": "NO_DESIGN_MATCH"
+  },
+  {
+    "id": "p11-docker",
+    "request": "Genera una imagen Docker para el servidor Oracle",
+    "status": "NO_DESIGN_MATCH"
+  },
+  {
+    "id": "p11-review",
+    "request": "Revisa el diseño, no hagas cambios",
+    "attachment": true,
+    "deliverable": "review",
+    "techniques": [],
+    "required": [
+      "quality-control"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-material",
+    "request": "Cuántos diseños de vinil caben en un metro",
+    "deliverable": "material-estimate",
+    "techniques": [],
+    "required": [
+      "vinyl"
+    ],
+    "forbidden": [
+      "production-costs",
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-quote",
+    "request": "Cotiza una camiseta con vinil escarchado",
+    "deliverable": "quote",
+    "techniques": [
+      "vinyl-cut"
+    ],
+    "required": [
+      "production-costs",
+      "vinyl"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-uv-purpose",
+    "request": "Diseña una etiqueta sin fondo para DTF UV",
+    "deliverable": "raster",
+    "techniques": [
+      "dtf-uv"
+    ],
+    "required": [
+      "print-ready",
+      "image-restoration"
+    ]
+  },
+  {
+    "id": "p11-white-background-purpose",
+    "request": "Diseña una taza sin fondo blanco para sublimación",
+    "deliverable": "raster",
+    "techniques": [
+      "sublimation"
+    ],
+    "required": [
+      "print-ready",
+      "image-restoration"
+    ]
+  },
+  {
+    "id": "p11-english-purpose",
+    "request": "Create artwork without a background for DTF textile",
+    "deliverable": "raster",
+    "techniques": [
+      "dtf-textile"
+    ],
+    "required": [
+      "print-ready",
+      "image-restoration"
+    ]
+  },
+  {
+    "id": "p11-english-no-background",
+    "request": "Create artwork with no background for sublimation",
+    "deliverable": "raster",
+    "techniques": [
+      "sublimation"
+    ],
+    "required": [
+      "print-ready",
+      "image-restoration"
+    ]
+  },
+  {
+    "id": "p11-rejected-dtf",
+    "request": "Crea una imagen, no va para DTF textil",
+    "deliverable": "raster",
+    "techniques": [],
+    "forbidden": [
+      "print-ready"
+    ]
+  },
+  {
+    "id": "p11-rejected-via-sin",
+    "request": "Diseña una imagen sin usar DTF textil",
+    "deliverable": "raster",
+    "techniques": [],
+    "forbidden": [
+      "print-ready"
+    ]
+  },
+  {
+    "id": "p11-rejected-generic-dtf",
+    "request": "Cambia el texto del diseño, no va en DTF",
+    "attachment": true,
+    "previous": {
+      "schema_version": 1,
+      "deliverable": "raster",
+      "techniques": [
+        "dtf-uv"
+      ],
+      "features": [
+        "generation"
+      ]
+    },
+    "deliverable": "revision",
+    "techniques": [],
+    "required": [
+      "typography"
+    ],
+    "forbidden": [
+      "print-ready"
+    ]
+  },
+  {
+    "id": "p11-explicit-alternative",
+    "request": "Diseña una camiseta sin fondo para DTF o sublimación",
+    "question": "technique",
+    "deliverable": "raster",
+    "techniques": [],
+    "required": [
+      "print-ready"
+    ]
+  },
+  {
+    "id": "p11-plural-dieline",
+    "request": "Create dielines with glue tabs",
+    "deliverable": "vector",
+    "techniques": [],
+    "required": [
+      "packaging",
+      "vector-laser"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-tutorial-export",
+    "request": "¿Cómo exporto SVG en Illustrator?",
+    "deliverable": "tutorial",
+    "techniques": [],
+    "required": [
+      "vector-laser"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-tutorial-recortar",
+    "request": "¿Cómo recorto esta imagen?",
+    "deliverable": "tutorial",
+    "techniques": [],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-tutorial-english",
+    "request": "How can I remove the background from this image?",
+    "deliverable": "tutorial",
+    "techniques": [],
+    "required": [
+      "image-restoration"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-export-ask-source",
+    "request": "Exporta a PNG",
+    "question": "source file",
+    "deliverable": "raster",
+    "techniques": [],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-export-vector",
+    "request": "Exporta a SVG",
+    "attachment": true,
+    "deliverable": "vector",
+    "techniques": [],
+    "required": [
+      "vector-laser"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-export-mockup",
+    "request": "Exporta este mockup como PNG",
+    "attachment": true,
+    "deliverable": "raster",
+    "techniques": [],
+    "forbidden": [
+      "image-generation",
+      "mockups"
+    ]
+  },
+  {
+    "id": "p11-repo-logo",
+    "request": "Revisa el logo del repositorio",
+    "deliverable": "review",
+    "techniques": [],
+    "required": [
+      "quality-control"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-repo-avatar",
+    "request": "Crea un logo para GitHub",
+    "deliverable": "raster",
+    "techniques": [],
+    "required": [
+      "creative-design",
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-maint-bilingual",
+    "request": "Audit the design skills and router",
+    "status": "NO_DESIGN_MATCH"
+  },
+  {
+    "id": "p11-maintenance-review",
+    "request": "Revisa el código fuente del enrutador de diseño",
+    "status": "NO_DESIGN_MATCH"
+  },
+  {
+    "id": "p11-literal-maintenance",
+    "request": "Diseña una camiseta con el texto «Audit the design skills»",
+    "deliverable": "raster",
+    "techniques": [],
+    "required": [
+      "typography",
+      "image-generation"
+    ]
+  },
+  {
+    "id": "p11-unrelated-pdf",
+    "request": "Exporta el documento a PDF",
+    "status": "NO_DESIGN_MATCH"
   }
 ]

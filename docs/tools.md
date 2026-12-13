@@ -16,9 +16,9 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-All eight commands return JSON. The calculators use decimal strings for exact quantities or currency amounts. Exit 0 means the command ran, **not** that artwork passed production QA. Input/read errors return 2; the skill validator returns 1 for failed structural checks. No tool sends data over the network or modifies input files.
+The eight original local tools described below return JSON; the current CLI has 18 domain commands and five administrative commands. Run `bytutti commands` for the current list. The calculators use decimal strings for exact quantities or currency amounts. Exit 0 means the command ran, **not** that artwork passed production QA. Input/read errors return 2; the skill validator returns 1 for failed structural checks. The original eight local tools do not send data over the network or modify input files. Optional remote adapters in newer tools require explicit consent.
 
-Los ocho comandos devuelven JSON. Las calculadoras usan cadenas decimales para cantidades o dinero. Código 0 significa ejecución correcta, **no** aprobación del arte final; 2 indica error de entrada/lectura y 1 indica errores de estructura en el validador de skills. Las herramientas no envían datos a la red ni modifican originales.
+Las ocho herramientas locales originales descritas abajo devuelven JSON; la CLI actual tiene 18 comandos de dominio y cinco administrativos. Consultar `bytutti commands`. Las calculadoras usan cadenas decimales para cantidades o dinero. Código 0 significa ejecución correcta, **no** aprobación del arte final; 2 indica error de entrada/lectura y 1 indica errores de estructura en el validador de skills. Las ocho herramientas locales originales no envían datos a la red ni modifican originales. Los adaptadores remotos opcionales posteriores requieren consentimiento explícito.
 
 ## Coordinator / Coordinador
 

@@ -4,6 +4,14 @@ from pathlib import Path
 import re
 from .common import cli
 
+EXPECTED = {
+    "bytutti-art-direction","bytutti-creative-design","bytutti-image-generation","bytutti-image-restoration",
+    "bytutti-print-ready","bytutti-vector-laser","bytutti-vinyl","bytutti-mockups","bytutti-brand-catalog",
+    "bytutti-quality-control","bytutti-design-memory","bytutti-design-trends","bytutti-typography",
+    "bytutti-color-management","bytutti-product-design","bytutti-pattern-design","bytutti-packaging",
+    "bytutti-production-costs",
+}
+
 NAME=re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 LINK=re.compile(r"\]\(([^)]+)\)")
 META=re.compile(r'^---\nname: ([a-z0-9-]+)\ndescription: (?:"([^"\n]+)"|([^\n]+))\n---\n',re.M)
@@ -40,8 +48,12 @@ def validate_skills(root):
                 errors.append("Broken/out-of-skill link: "+target)
         report.append({"skill":p.parent.name,"errors":errors,"valid":not errors})
     missing=[p.name for p in base.iterdir() if p.is_dir() and p.name.startswith("bytutti-") and not (p/"SKILL.md").is_file()]
-    return {"skills":report,"missing_skill_files":missing,"count":len(report),
-            "valid":bool(report) and not missing and all(x["valid"] for x in report),
+    present={x["skill"] for x in report}
+    missing_expected=sorted(EXPECTED-present)
+    unexpected=sorted(present-EXPECTED)
+    return {"skills":report,"missing_skill_files":sorted(missing),"count":len(report),
+            "expected_count":len(EXPECTED),"missing_expected_skills":missing_expected,"unexpected_skills":unexpected,
+            "valid":not missing and not missing_expected and not unexpected and all(x["valid"] for x in report),
             "limitations":"Checks the project's simple frontmatter convention and required sections, not arbitrary YAML or behavior."}
 
 

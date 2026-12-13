@@ -11,7 +11,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from ._version import __version__
 from .common import emit, skills_path
 from .design_evaluation import load, obj, version, string
-from .skill_validator import validate_skills
+from .skill_validator import validate_skills, EXPECTED
 
 COMMANDS = {
     "print": "print_calculator", "image": "image_inspector", "alpha": "alpha_checker",
@@ -20,13 +20,7 @@ COMMANDS = {
     "evaluate": "design_evaluation", "inspect": "visual_inspector", "review": "visual_review",
     "creative": "creative_engine", "orchestrate": "orchestrator", "memory": "design_memory", "critique": "advanced_critique", "route": "skill_router", "identity": "design_identity",
 }
-EXPECTED = {
-    "bytutti-art-direction","bytutti-creative-design","bytutti-image-generation","bytutti-image-restoration",
-    "bytutti-print-ready","bytutti-vector-laser","bytutti-vinyl","bytutti-mockups","bytutti-brand-catalog",
-    "bytutti-quality-control","bytutti-design-memory","bytutti-design-trends","bytutti-typography",
-    "bytutti-color-management","bytutti-product-design","bytutti-pattern-design","bytutti-packaging",
-    "bytutti-production-costs",
-}
+
 
 def profile(root, override=None):
     data=load(override if override else root/"agent-profile.json")
