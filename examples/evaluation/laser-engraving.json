@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "case_id": "laser-engraving",
+  "brief": "Botella con grabado de nombre ficticio Leo y área confirmada.",
+  "profiles": [
+    "laser-engrave"
+  ],
+  "requirements": {
+    "text": "Leo escrito exactamente.",
+    "laser": "Revisar área, material y método; ajustar parámetros mediante prueba real."
+  }
+}

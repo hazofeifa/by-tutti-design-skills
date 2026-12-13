@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "case_id": "mug-sublimation",
+  "brief": "Arte para taza con área útil confirmada de 20 × 9,5 cm.",
+  "profiles": [
+    "sublimation"
+  ],
+  "requirements": {
+    "dimensions": "Confirmar área útil, no asumir que cubre toda la taza."
+  }
+}

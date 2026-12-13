@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "case_id": "glitter-vinyl",
+  "brief": "Camiseta infantil ficticia con silueta de reno, vinil escarchado; cuello libre.",
+  "profiles": [
+    "vinyl-cut"
+  ],
+  "requirements": {
+    "weed": "Revisar astas y detalles pequeños como piezas depilables; prueba en material real aparte."
+  }
+}

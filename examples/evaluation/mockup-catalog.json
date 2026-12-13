@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "case_id": "mockup-catalog",
+  "brief": "Catálogo ficticio de dos botellas con capacidades distintas; fondo marfil.",
+  "profiles": [
+    "mockup",
+    "catalog"
+  ],
+  "requirements": {
+    "catalog": "Conservar ambas capacidades verificadas; no inventar variantes.",
+    "mockup": "Mantener tapas y alturas relativas."
+  }
+}

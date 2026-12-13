@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "case_id": "laser-frame",
+  "brief": "Marco de madera contrachapada de 3 mm, montaje con pestañas.",
+  "profiles": [
+    "laser-cut",
+    "packaging"
+  ],
+  "requirements": {
+    "laser": "Revisar ranuras según kerf medido, no asumir ajuste perfecto."
+  }
+}

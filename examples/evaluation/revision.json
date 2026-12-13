@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "case_id": "revision",
+  "brief": "Cambiar solo el color de una placa del collar a lila, sin alterar la mascota.",
+  "profiles": [
+    "concept",
+    "revision"
+  ],
+  "requirements": {
+    "revision": "Todo salvo la placa debe permanecer intacto; conservar archivo base."
+  }
+}
