@@ -1,0 +1,39 @@
+# By Tutti – Skills de Diseño Gráfico
+
+Biblioteca abierta de instrucciones modulares de IA para diseño gráfico profesional, personalización de productos y producción impresa.
+
+[English](README.md) · [Contribuir](CONTRIBUTING.md) · [Licencia MIT](LICENSE)
+
+## Skills disponibles
+
+| Skill | Propósito |
+| --- | --- |
+| [`bytutti-art-direction`](skills/bytutti-art-direction/SKILL.md) | Dirección artística y coordinación |
+| [`bytutti-creative-design`](skills/bytutti-creative-design/SKILL.md) | Composición, color, tipografía e ilustración |
+| [`bytutti-image-generation`](skills/bytutti-image-generation/SKILL.md) | Generación y edición de imágenes |
+| [`bytutti-image-restoration`](skills/bytutti-image-restoration/SKILL.md) | Restauración, fondos y bordes |
+| [`bytutti-print-ready`](skills/bytutti-print-ready/SKILL.md) | Preimpresión: DTF, DTF UV, sublimación y papel |
+| [`bytutti-vector-laser`](skills/bytutti-vector-laser/SKILL.md) | Vectores para corte y grabado láser |
+| [`bytutti-vinyl`](skills/bytutti-vinyl/SKILL.md) | Corte y aprovechamiento de vinil |
+| [`bytutti-mockups`](skills/bytutti-mockups/SKILL.md) | Mockups y presentación comercial |
+| [`bytutti-brand-catalog`](skills/bytutti-brand-catalog/SKILL.md) | Identidad visual y catálogos |
+| [`bytutti-quality-control`](skills/bytutti-quality-control/SKILL.md) | Control de calidad visual y técnico |
+| [`bytutti-design-memory`](skills/bytutti-design-memory/SKILL.md) | Aprendizajes y decisiones de diseño |
+| [`bytutti-design-trends`](skills/bytutti-design-trends/SKILL.md) | Investigación de tendencias |
+
+## Uso
+
+1. Cloná o descargá el repositorio.
+2. Importá las carpetas seleccionadas de `skills/` si tu asistente admite skills. Consultá las instrucciones de la plataforma. También podés proporcionar el SKILL.md como guía de trabajo.
+3. Comenzá por dirección artística; seleccioná las skills de la técnica correspondiente y finalizá con control de calidad.
+4. Indicá producto, medidas, técnica, referencias y formato de entrega.
+
+Las skills son instrucciones de trabajo, no un motor de imágenes ni un agente instalado. La compatibilidad depende de la plataforma. No reemplazan pruebas físicas ni revisión humana.
+
+[Ejemplo ficticio de preparación para impresión](examples/print-workflow.md).
+
+## Comunidad y privacidad
+
+Aceptamos mejoras, traducciones, reportes y pull requests. No publiques datos de clientes, archivos exclusivos, precios internos, credenciales ni imágenes sin autorización.
+
+La licencia MIT cubre las instrucciones y el código del proyecto, no los derechos de marca, logotipos ni obras de terceros.

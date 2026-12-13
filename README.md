@@ -1,2 +1,45 @@
-# by-tutti-design-skills
-Open-source AI skills for professional graphic design, image generation, print production and personalized products.
+# By Tutti Design Skills
+
+Open-source, modular AI workflow instructions for professional graphic design, personalized products, and print production.
+
+[Español](README.es.md) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
+
+## What is included?
+
+12 reusable skills in Markdown, with trigger descriptions, workflows, constraints and delivery requirements. The initial skill instructions are written in Spanish; this English guide provides an overview.
+
+| Skill | Purpose |
+| --- | --- |
+| [`bytutti-art-direction`](skills/bytutti-art-direction/SKILL.md) | Art direction and workflow coordination |
+| [`bytutti-creative-design`](skills/bytutti-creative-design/SKILL.md) | Composition, color, typography and illustration |
+| [`bytutti-image-generation`](skills/bytutti-image-generation/SKILL.md) | Image generation and targeted revisions |
+| [`bytutti-image-restoration`](skills/bytutti-image-restoration/SKILL.md) | Restoration, background removal and edge review |
+| [`bytutti-print-ready`](skills/bytutti-print-ready/SKILL.md) | Print preparation: DTF, UV DTF, sublimation and paper |
+| [`bytutti-vector-laser`](skills/bytutti-vector-laser/SKILL.md) | Editable vectors for laser cutting and engraving |
+| [`bytutti-vinyl`](skills/bytutti-vinyl/SKILL.md) | Vinyl cutting and material utilization |
+| [`bytutti-mockups`](skills/bytutti-mockups/SKILL.md) | Product mockups and commercial presentation |
+| [`bytutti-brand-catalog`](skills/bytutti-brand-catalog/SKILL.md) | Brand consistency and catalog accuracy |
+| [`bytutti-quality-control`](skills/bytutti-quality-control/SKILL.md) | Visual and technical quality assurance |
+| [`bytutti-design-memory`](skills/bytutti-design-memory/SKILL.md) | Reusable decisions and privacy-aware feedback |
+| [`bytutti-design-trends`](skills/bytutti-design-trends/SKILL.md) | Evidence-based research into design trends |
+
+## Getting started
+
+1. Clone or download this repository.
+2. Select the relevant folder from `skills/`, and import it into a compatible assistant using that platform's documented skill installation method. Alternatively, provide its SKILL.md as workflow guidance.
+3. Start with art direction; select the production-specific skills and use quality control before delivery.
+4. Specify the intended product, dimensions, technique, references, and output format. Keep private customer materials outside the repository.
+
+These files provide workflow instructions, not an image engine, installed agent, or automatic validator. Compatibility and capabilities depend on your assistant. Human review and material-specific tests remain necessary.
+
+See [a fictional print example](examples/print-workflow.md).
+
+## Community
+
+We welcome pull requests, bug reports, translations and practical improvements. Use synthetic or authorized examples. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
+
+## License and attribution
+
+The instructions and repository code are distributed under the [MIT License](LICENSE). No license is granted for By Tutti trademarks, logos, customer designs or third-party assets. This project does not distribute those assets.
+
+Originally developed from By Tutti's practical graphic-design and personalized-product workflows.
