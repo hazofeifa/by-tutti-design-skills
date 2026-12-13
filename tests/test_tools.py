@@ -181,7 +181,7 @@ class FileTools(unittest.TestCase):
     def test_svg_dtd_and_malformed(self):
         p=self.dir/"invalid.svg"
         for text in ('<!DOCTYPE svg [<!ENTITY x "a">]><svg>&x;</svg>', '<svg><path></svg>', '<html/>'):
-            p.write_text(text)
+            p.write_text(text, encoding="utf-8")
             with self.assertRaises(ValueError):
                 validate(p)
 
@@ -196,14 +196,14 @@ class ProjectTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"bytutti-test"
             p.mkdir()
-            (p/"SKILL.md").write_text('---\nname: bytutti-test\ndescription: "Test"\n---\n## Entradas\n## Flujo\n[bad](references/no.md)\n## Aceptación\n')
+            (p/"SKILL.md").write_text('---\nname: bytutti-test\ndescription: "Test"\n---\n## Entradas\n## Flujo\n[bad](references/no.md)\n## Aceptación\n', encoding='utf-8')
             self.assertFalse(validate_skills(d)["valid"])
 
     def test_specializations_registered_and_referenced(self):
         skills=("typography","color-management","product-design","pattern-design","packaging","production-costs")
-        direction=(ROOT/"skills/bytutti-art-direction/SKILL.md").read_text()
-        en=(ROOT/"README.md").read_text()
-        es=(ROOT/"README.es.md").read_text()
+        direction=(ROOT/"skills/bytutti-art-direction/SKILL.md").read_text(encoding="utf-8")
+        en=(ROOT/"README.md").read_text(encoding="utf-8")
+        es=(ROOT/"README.es.md").read_text(encoding="utf-8")
         for name in skills:
             with self.subTest(skill=name):
                 key="bytutti-"+name
@@ -216,10 +216,10 @@ class ProjectTests(unittest.TestCase):
 
     def test_acceptance_cases_and_document_links(self):
         import re
-        cases=(ROOT/"tests/acceptance-cases.md").read_text()
+        cases=(ROOT/"tests/acceptance-cases.md").read_text(encoding="utf-8")
         self.assertEqual(re.findall(r"^\| A(\d{2}) \|",cases,re.M),[f"{n:02}" for n in range(1,19)])
         for path in (ROOT/"README.md",ROOT/"README.es.md",ROOT/"docs/workflows.md"):
-            for link in re.findall(r"\]\(([^)]+)\)",path.read_text()):
+            for link in re.findall(r"\]\(([^)]+)\)",path.read_text(encoding="utf-8")):
                 if "://" not in link and not link.startswith("#"):
                     self.assertTrue((path.parent/link).is_file(),f"{path}: {link}")
 

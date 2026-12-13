@@ -28,7 +28,7 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(len(paths),12)
         covered=set()
         for path in paths:
-            c=json.loads(path.read_text()); plan(c); covered.update(c["profiles"])
+            c=json.loads(path.read_text(encoding="utf-8")); plan(c); covered.update(c["profiles"])
         self.assertEqual(covered,set(PROFILES))
 
     def test_union_and_custom(self):
@@ -97,13 +97,13 @@ class EvaluationTests(unittest.TestCase):
         with self.assertRaises(ValueError):evaluate(c,assessment(c),old)
 
     def test_feedback_scopes(self):
-        d=json.loads((EXAMPLES/"sample-feedback.json").read_text())
+        d=json.loads((EXAMPLES/"sample-feedback.json").read_text(encoding="utf-8"))
         r=feedback(d)
         self.assertEqual(len(r["active_confirmed"]),1)
         self.assertEqual(r["active_confirmed"][0]["scope"],"order")
 
     def test_feedback_supersession(self):
-        d=json.loads((EXAMPLES/"sample-feedback.json").read_text())
+        d=json.loads((EXAMPLES/"sample-feedback.json").read_text(encoding="utf-8"))
         row=copy.deepcopy(d["decisions"][0]); row.update(id="new",supersedes="demo-1",rule="New rule")
         d["decisions"].append(row)
         self.assertEqual([x["id"] for x in feedback(d)["active_confirmed"]],["new"])
@@ -111,7 +111,7 @@ class EvaluationTests(unittest.TestCase):
         with self.assertRaises(ValueError):feedback(d)
 
     def test_feedback_proposed_does_not_supersede(self):
-        d=json.loads((EXAMPLES/"sample-feedback.json").read_text())
+        d=json.loads((EXAMPLES/"sample-feedback.json").read_text(encoding="utf-8"))
         row=copy.deepcopy(d["decisions"][0]); row.update(id="new",supersedes="demo-1",status="proposed")
         d["decisions"].append(row)
         self.assertEqual([x["id"] for x in feedback(d)["active_confirmed"]],["demo-1"])

@@ -15,7 +15,7 @@ from tools.creative_engine import creative_plan, validate, fit, merge, remote_ge
 ROOT=Path(__file__).resolve().parents[1]
 CASES=ROOT/"examples/creative"
 def case(name="pouch"):
-    return json.loads((CASES/f"{name}.json").read_text())
+    return json.loads((CASES/f"{name}.json").read_text(encoding="utf-8"))
 def response(im):
     b=io.BytesIO();im.save(b,format="PNG")
     return SimpleNamespace(data=[SimpleNamespace(b64_json=base64.b64encode(b.getvalue()).decode())])

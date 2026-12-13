@@ -25,7 +25,7 @@ class VisualTests(unittest.TestCase):
         im.save(self.path)
         self.im=im
     def packet(self,refs=()):
-        return prepare(json.loads(CASE.read_text()),self.path,refs)
+        return prepare(json.loads(CASE.read_text(encoding="utf-8")),self.path,refs)
     def suggestions(self,p):
         return {"observations":{x["id"]:{"status":"PASS","evidence":"Synthetic evidence","correction":"Review"} for x in p["criteria"]},
                 "directions":[dict(title="A",composition="Centered",palette="Lilac",typography="Script"),dict(title="B",composition="Asymmetric",palette="Lilac",typography="Sans")]}

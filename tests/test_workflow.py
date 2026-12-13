@@ -125,7 +125,7 @@ class WorkflowTests(unittest.TestCase):
 
     def test_quote_does_not_require_artwork(self):
         p=ROOT/"examples/workflow/quote.json"
-        r=run(json.loads(p.read_text()),p.parent,True)
+        r=run(json.loads(p.read_text(encoding="utf-8")),p.parent,True)
         self.assertEqual(r["status"],"DIGITAL_CHECKS_PASSED")
         self.assertEqual(status(r,"batch_cost"),"PASS")
         self.assertEqual(status(r,"material_layout"),"PASS")

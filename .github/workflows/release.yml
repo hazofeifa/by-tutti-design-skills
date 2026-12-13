@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  PYTHONUTF8: "1"
 jobs:
   build:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -50,7 +52,12 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" release-files/*
+            existing=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+            for file in release-files/*; do
+              if ! grep -Fxq -- "${file##*/}" <<< "$existing"; then
+                gh release upload "$TAG" "$file"
+              fi
+            done
           else
             gh release create "$TAG" release-files/* --verify-tag --generate-notes --title "By Tutti Design Skills $TAG"
           fi
