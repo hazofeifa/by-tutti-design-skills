@@ -29,3 +29,6 @@ Si el agente entrega un paquete de orquestación, conservar el contexto común (
 
 ## Aceptación
 Texto exacto, legible al tamaño final, jerarquía y espaciado intencionales, licencia y glifos confirmados cuando corresponda. Entregar la editabilidad realmente disponible y documentar cualquier fuente sustituida o verificación pendiente.
+
+## Roles de sistema visual
+Separar titular, cuerpo y acento; los roles genéricos del perfil de identidad no garantizan disponibilidad, licencia ni identidad de una fuente concreta. Verificar nombres, acentos, tamaño real y jerarquía. Mantener tipografía de marcas y texto aprobado sin alteraciones no solicitadas.

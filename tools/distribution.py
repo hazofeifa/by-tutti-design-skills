@@ -18,7 +18,7 @@ COMMANDS = {
     "compare": "design_compare", "svg": "svg_validator", "material": "material_optimizer",
     "cost": "cost_calculator", "validate": "skill_validator", "workflow": "design_workflow",
     "evaluate": "design_evaluation", "inspect": "visual_inspector", "review": "visual_review",
-    "creative": "creative_engine", "orchestrate": "orchestrator", "memory": "design_memory", "critique": "advanced_critique", "route": "skill_router",
+    "creative": "creative_engine", "orchestrate": "orchestrator", "memory": "design_memory", "critique": "advanced_critique", "route": "skill_router", "identity": "design_identity",
 }
 EXPECTED = {
     "bytutti-art-direction","bytutti-creative-design","bytutti-image-generation","bytutti-image-restoration",

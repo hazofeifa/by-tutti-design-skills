@@ -59,3 +59,6 @@ Estados sustentados con evidencia, defectos críticos corregidos o declarados y 
 
 ## Retroalimentación para diseño futuro (v2.10)
 Tras la revisión, separar hallazgo técnico, criterio estético del pedido y corrección confirmada por el usuario. Un PASS técnico o aprobación de un diseño no confirma una regla permanente. Si el usuario autoriza almacenamiento privado, pasar observaciones mínimas a design-memory; no cambiar silenciosamente la guía global.
+
+## Control de coherencia visual
+Contrastar el arte real contra la dirección elegida; una auditoría de declaraciones de `bytutti identity audit` solo compara colores y categorías tipográficas declarados. Inspeccionar composición, fidelidad, medidas, legibilidad y proceso. Excepciones requieren revisión, nunca aprobación automática. El contraste sRGB de una paleta no demuestra resultado físico.

@@ -27,3 +27,6 @@ Si el agente entrega un paquete de orquestación, conservar el contexto común (
 ## Aceptación
 Identidad original preservada, inventario de variantes rastreable, diseño coherente, datos exactos y formato solicitado. No inventar colores, capacidades, SKU, logos o características comerciales.
 
+
+## Sistema de identidad reutilizable
+Para colecciones nuevas, definir paleta por roles, jerarquía tipográfica, ritmo, alineación y reglas de composición. Consultar `bytutti identity list`, validar un perfil local con `bytutti identity validate PERFIL` y revisar declaraciones de páginas con `bytutti identity audit PERFIL COLECCION`. No inferir que el arte coincide a partir de declaraciones; verificar productos, variantes, nombres y legibilidad reales. Los perfiles públicos son propuestas genéricas, no colores oficiales. Mantener perfiles y activos privados fuera de repositorios públicos.

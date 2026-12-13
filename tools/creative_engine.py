@@ -159,12 +159,16 @@ def merge(brief,original,candidate,output):
 def png_bytes(im):
     buf=io.BytesIO();im.save(buf,format="PNG");return buf.getvalue()
 
-def remote_generate(brief,variant,output,model,*,send=False,references=(),original=None,client=None):
+def remote_generate(brief,variant,output,model,*,send=False,references=(),original=None,client=None,identity_preset=None,identity_profile=None):
     if not send:raise ValueError("Remote generation requires --send")
     string(model,"model",100)
     if Path(output).exists():raise ValueError("Output already exists")
     if Path(output).suffix.lower()!=".png":raise ValueError("Output must be PNG")
-    p=creative_plan(brief)
+    if identity_preset is not None or identity_profile is not None:
+        from .design_identity import plan as identity_plan
+        p=identity_plan(brief,preset=identity_preset,custom=identity_profile)
+    else:
+        p=creative_plan(brief)
     selected=next((v for v in p["variants"] if v["id"]==variant),None)
     if selected is None:raise ValueError("Unknown variant")
     if len(references)>3:raise ValueError("At most three reference images")
@@ -247,6 +251,8 @@ def main():
         if name=="merge":
             s.add_argument("original");s.add_argument("candidate");s.add_argument("output")
         if name=="generate":
+            identity=s.add_mutually_exclusive_group()
+            identity.add_argument("--identity-preset");identity.add_argument("--identity-profile")
             s.add_argument("variant");s.add_argument("output");s.add_argument("--model",required=True);s.add_argument("--send",action="store_true");s.add_argument("--reference",action="append",default=[]);s.add_argument("--original")
         if name=="audit":
             s.add_argument("artwork");s.add_argument("--original")
@@ -256,7 +262,7 @@ def main():
         if a.command=="plan":r=creative_plan(b)
         elif a.command=="fit":r=fit(b,a.source,a.output,allow_upscale=a.allow_upscale)
         elif a.command=="merge":r=merge(b,a.original,a.candidate,a.output)
-        elif a.command=="generate":r=remote_generate(b,a.variant,a.output,a.model,send=a.send,references=a.reference,original=a.original)
+        elif a.command=="generate":r=remote_generate(b,a.variant,a.output,a.model,send=a.send,references=a.reference,original=a.original,identity_preset=a.identity_preset,identity_profile=load(a.identity_profile) if a.identity_profile else None)
         else:r=audit(b,a.artwork,original=a.original)
         emit(r)
     except (ValueError,OSError,ArithmeticError,ImportError) as exc:p.exit(2,f"Error: {exc}\n")

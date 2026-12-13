@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "profile_id": "editorial-catalog",
+  "items": [
+    {
+      "id": "demo-page-1",
+      "palette": {
+        "primary": "#3D514B",
+        "secondary": "#D9DFD7",
+        "accent": "#B79976",
+        "neutral": "#F8F5EF",
+        "text": "#252C29"
+      },
+      "typography": {
+        "headline": "serif",
+        "body": "sans-serif",
+        "accent": "sans-serif"
+      },
+      "exception": null
+    }
+  ]
+}

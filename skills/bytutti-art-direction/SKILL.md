@@ -58,3 +58,6 @@ Entrega alineada con el brief y la técnica; dimensiones, texto, elementos bloqu
 
 ## Evaluación visual avanzada v2.7
 Definir expectativas artísticas, referencia y límites medibles justificados antes de revisar; no imponer simetría ni márgenes universales. Coordinar `bytutti critique` con control de calidad, sin sustituir juicio artístico ni pruebas físicas.
+
+## Dirección de identidad
+Cuando la intención incluye un estilo reutilizable, una marca o una serie de productos, seleccionar un perfil compatible con el brief y coordinar con brand-catalog, typography, creative-design y quality-control según corresponda. Preferir reglas confirmadas, no imponer plantillas a cada encargo ni deducir colores o fuentes oficiales. La revisión y las modificaciones acotadas no autorizan rediseño.

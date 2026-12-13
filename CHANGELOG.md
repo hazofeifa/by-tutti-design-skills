@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.11.0 — 2026-12-13
+
+- Add six reusable identity profiles, private custom-profile validation and compatible creative planning.
+- Preserve explicit colors, literal text, protected edit scope and existing design technique constraints.
+- Add declared collection consistency audit and sRGB contrast cues; no claim of aesthetic or physical approval.
+- Integrate optional identity guidance into opt-in generation and connected skill workflows.
+
 ## 2.10.0 — 2026-12-13
 
 - Add opt-in private feedback ledger, scope-aware evidence review, candidate fingerprints, proposal staging and provenance.
