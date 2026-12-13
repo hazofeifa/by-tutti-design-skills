@@ -117,22 +117,25 @@ def record_event(db,decision_id,action,evidence):
     db.execute("INSERT INTO events(decision_id,action,evidence,at) VALUES(?,?,?,?)",
                (decision_id,action,string(evidence,"evidence",1000),now()))
 
-def propose(path,data):
+def _propose(db,data):
     validate_decision(data)
-    with connection(path,True) as db:
-        if db.execute("SELECT count(*) FROM decisions").fetchone()[0]>=MAX_DECISIONS:
-            raise ValueError("Memory limit reached; archive privately before creating a new database")
-        if db.execute("SELECT 1 FROM decisions WHERE id=?",(data["id"],)).fetchone():
-            raise ValueError("Duplicate decision ID")
-        if data["supersedes"] is not None:
-            prior=_row(db,data["supersedes"])
-            if prior["status"]!="confirmed" or selector(prior)!=(data["scope"],data["scope_id"],data["product"],data["technique"],data["key"]):
-                raise ValueError("Superseded decision must be active and have identical scope, conditions and key")
-        db.execute("INSERT INTO decisions VALUES(?,?,?,?,?,?,?,?,?,?)",
-                   (data["id"],data["scope"],data["scope_id"],data["product"],data["technique"],
-                    data["key"],data["value"],data["evidence"],data["supersedes"],now()))
-        record_event(db,data["id"],"proposed",data["evidence"])
+    if db.execute("SELECT count(*) FROM decisions").fetchone()[0]>=MAX_DECISIONS:
+        raise ValueError("Memory limit reached; archive privately before creating a new database")
+    if db.execute("SELECT 1 FROM decisions WHERE id=?",(data["id"],)).fetchone():
+        raise ValueError("Duplicate decision ID")
+    if data["supersedes"] is not None:
+        prior=_row(db,data["supersedes"])
+        if prior["status"]!="confirmed" or selector(prior)!=(data["scope"],data["scope_id"],data["product"],data["technique"],data["key"]):
+            raise ValueError("Superseded decision must be active and have identical scope, conditions and key")
+    db.execute("INSERT INTO decisions VALUES(?,?,?,?,?,?,?,?,?,?)",
+               (data["id"],data["scope"],data["scope_id"],data["product"],data["technique"],
+                data["key"],data["value"],data["evidence"],data["supersedes"],now()))
+    record_event(db,data["id"],"proposed",data["evidence"])
     return {"id":data["id"],"status":"PROPOSED","note":"Not eligible for recall until explicitly approved."}
+
+def propose(path,data):
+    with connection(path,True) as db:
+        return _propose(db,data)
 
 def approve(path,decision_id,evidence):
     string(evidence,"explicit approval evidence",1000)
@@ -140,6 +143,8 @@ def approve(path,decision_id,evidence):
         row=_row(db,decision_id)
         if row["status"]!="proposed":
             raise ValueError("Only a proposed decision may be approved")
+        from .design_learning import validate_staged_approval
+        validate_staged_approval(db,decision_id)
         if row["supersedes"] is not None:
             prior=_row(db,row["supersedes"])
             if prior["status"]!="confirmed" or selector(prior)!=selector(row):
@@ -243,6 +248,8 @@ def main():
     sub=s.add_parser("history");sub.add_argument("id")
     sub=s.add_parser("recall");sub.add_argument("query")
     sub=s.add_parser("packet");sub.add_argument("state");sub.add_argument("query")
+    from . import design_learning
+    design_learning.add_commands(s)
     a=p.parse_args()
     try:
         if a.command=="init":result=init(a.db)
@@ -252,7 +259,8 @@ def main():
         elif a.command=="retire":result=retire(a.db,a.id,a.evidence)
         elif a.command=="history":result=history(a.db,a.id)
         elif a.command=="recall":result=recall(a.db,load(a.query))
-        else:result=memory_packet(a.db,load(a.state),load(a.query))
+        elif a.command=="packet":result=memory_packet(a.db,load(a.state),load(a.query))
+        else:result=design_learning.dispatch(a)
         emit(result)
     except (ValueError,OSError,sqlite3.Error,TypeError,KeyError) as exc:
         p.exit(2,f"Error: {exc}\n")

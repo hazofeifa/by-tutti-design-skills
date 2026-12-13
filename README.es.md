@@ -79,6 +79,10 @@ La herramienta 17, `bytutti route`, propone rutas de especialistas según la int
 
 Distingue revisión sin cambios, tutorial, rendimiento de material, cotización, corrección localizada, creación y continuidad. Incluye 59 casos ficticios de regresión; no equivale a una tasa de precisión del asistente. Ver [activación y pruebas](docs/skill-activation.md).
 
+## Versión 2.10: aprendizaje continuo con evidencia
+
+La extensión privada de memoria registra observaciones, distingue correcciones puntuales de preferencias duraderas, detecta contradicciones y propone reglas con evidencia de pedidos distintos. Solo una aprobación explícita habilita su uso. Ver [flujo de aprendizaje](docs/memory.md).
+
 ## Uso
 
 1. Cloná o descargá el repositorio.
