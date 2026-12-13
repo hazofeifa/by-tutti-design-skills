@@ -1,4 +1,5 @@
 import copy
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -134,7 +135,7 @@ class MemoryTests(unittest.TestCase):
         self.confirm()
         # Fresh read opens a separate connection; no in-memory state is needed.
         self.assertEqual(summary(self.db)["counts"]["confirmed"],1)
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db:
             self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0],"ok")
 
     def test_orchestration_packet(self):
