@@ -68,3 +68,7 @@ Cada control se registra por separado. Un PASS solo confirma lo comprobado; la r
 ## Follow-up / Seguimiento v2.1
 
 Use [design evaluation](evaluation.md) after the coordinator to structure manual observations and compare revisions of a case. The evaluator does not reinterpret coordinator evidence automatically; an observer must record the relevant check results. / Usar la evaluación después de la coordinación para estructurar observaciones y comparar revisiones. La evidencia digital debe registrarse explícitamente.
+
+## Follow-up / Seguimiento v2.5
+
+For multi-stage work use [orchestration](orchestration.md) to coordinate handoffs, dependencies, scoped corrections and local preflight. The original stateless coordinator remains available.

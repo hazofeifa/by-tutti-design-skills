@@ -22,5 +22,8 @@ Consultar [criterios y revisión tipográfica](references/type-check.md).
 ## Revisión visual v2.2
 Para verificar texto raster, `tools.visual_inspector --ocr --expected-text ...` permite lectura candidata local; recortar la región textual si los adornos interfieren. Revisar nombres, acentos, puntuación y glifos sobre archivo real incluso si OCR coincide.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Texto exacto, legible al tamaño final, jerarquía y espaciado intencionales, licencia y glifos confirmados cuando corresponda. Entregar la editabilidad realmente disponible y documentar cualquier fuente sustituida o verificación pendiente.

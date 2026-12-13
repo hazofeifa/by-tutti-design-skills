@@ -59,6 +59,10 @@ Briefs estructurados, tres propuestas compositivas, generación opcional, edici�
 
 Instalar herramientas Python mediante pip o el instalador multiplataforma; importar las skills empaquetadas por separado. El comando `bytutti` reúne las 13 herramientas, exporta las 18 skills y genera ZIP reproducibles. Ver [instalación y releases](docs/install.md).
 
+## Versión 2.5: orquestación inteligente
+
+La herramienta 14, `bytutti orchestrate`, crea un grafo dinámico, comparte contexto y contratos, rechaza recepciones obsoletas, coordina correcciones acotadas, registra evidencia técnica y exige revisión final manual. Ver [orquestación](docs/orchestration.md). No ejecuta agentes autónomos ni aprueba producción.
+
 ## Uso
 
 1. Cloná o descargá el repositorio.

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "case_id": "demo-pouch",
+  "context": {
+    "objective": "Cosmetiquera ficticia con mascota y nombre personalizado.",
+    "style": "Delicado, trazos finos, lavanda y motivos pequeños, composición equilibrada.",
+    "exact_text": ["Luna"],
+    "locked_elements": ["Nombre exacto Luna", "Fondo transparente", "Proporciones de la mascota"],
+    "allowed_changes": ["Distribución de los motivos", "Espaciado de tipografía", "Limpieza de bordes"],
+    "constraints": ["Arte de 20 × 12,5 cm", "300 PPI como objetivo digital", "No alterar texto ni mascota"]
+  },
+  "job": {
+    "schema_version": 1,
+    "deliverable": "raster",
+    "techniques": ["dtf-textile"],
+    "features": ["typography", "pattern", "generation", "restoration"],
+    "print": {"width_cm": 20, "height_cm": 12.5, "ppi": 300},
+    "raster": {"file": "demo.png", "require_transparency": true}
+  }
+}

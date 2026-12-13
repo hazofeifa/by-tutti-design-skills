@@ -21,6 +21,9 @@ Consultar [plantilla de decisiones](references/decision-log.md).
 ## Registro estructurado (v2.1)
 Si está disponible el repositorio completo, `python -m tools.design_evaluation feedback decisiones.json` valida estructura, alcance y reemplazos explícitos; no crea memoria ni aplica reglas. Mantener decisiones reales fuera del repositorio público. Solo considerar reglas confirmadas y pertinentes al trabajo actual; resolver contradicciones, sin promocionar excepciones de pedido a requisitos globales.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Cada aprendizaje tiene alcance y evidencia; decisiones aprobadas se preservan; solicitud actual prevalece; ningún dato privado se publica sin autorización específica.
 

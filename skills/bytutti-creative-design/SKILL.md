@@ -26,6 +26,9 @@ Al revisar propuestas, usar criterios de jerarquía y coherencia y, si está dis
 ## Motor creativo v2.3
 Usar las tres direcciones compositivas de `tools.creative_engine plan` como punto de partida: protagonista lateral, emblema central y campo decorativo. Adaptarlas al encargo, sin cambiar texto literal ni elementos bloqueados. No ofrecer variantes no solicitadas al hacer una edición puntual.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Punto focal reconocible, texto correcto y legible, composición proporcionada, adornos intencionales y ninguna interferencia con costuras, cortes o zonas de seguridad. No imponer un estilo visual único a todos los clientes.
 

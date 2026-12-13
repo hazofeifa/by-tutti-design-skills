@@ -22,6 +22,9 @@ Ejecutar `python -m tools.svg_validator archivo.svg` cuando el repositorio esté
 ## Coordinación especializada
 Para cajas o empaques rígidos, complementar con bytutti-packaging y sus criterios de dimensiones y armado; para letras y monogramas, consultar bytutti-typography.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Geometría real editable, dimensiones verificables, operaciones diferenciadas, sin duplicados o contornos inválidos conocidos; ensamble y ajuste físico pendientes si no se ensayaron. No presentar un mockup como archivo de corte.
 

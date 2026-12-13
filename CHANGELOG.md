@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.0 — 2026-12-13
+
+- Added replayable, local skill orchestration with a dependency graph, immutable context, typed handoffs and stale packet detection.
+- Added scoped upstream correction requests, selective invalidation, complete technical reports and artifact fingerprints.
+- Added final manual review criteria, fictional pouch/quote examples and orchestration regression tests.
+- Updated all 18 skill instructions and portable agent guidance; no automatic agent execution or production approval.
+
 ## 2.4.0 — 2026-12-13
 
 - Added platform-independent Python wheel packaging, unified `bytutti` CLI for 13 tools, bundled 18 skill resources and portable agent profile.

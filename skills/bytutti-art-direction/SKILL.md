@@ -45,6 +45,9 @@ Cuando exista una copia completa del repositorio, el comando `python -m tools.de
 ## Motor creativo v2.3
 Con el repositorio completo, `tools.creative_engine plan brief.json` prepara conceptos, medidas y caso de evaluación. `audit` ejecuta controles técnicos reales, pero deja observaciones visuales pendientes. Consultar `docs/creative-engine.md`; no afirmar generación si solo se construyó un prompt.
 
+## Orquestación v2.5
+Para coordinación de varias especialidades, consultar [contrato de handoff](references/handoff.md). El comando opcional `bytutti orchestrate` crea un grafo de roles, entrega un brief compartido, registra evidencia y vuelve a abrir solo las dependencias afectadas por una corrección. No ejecuta agentes ni modifica arte por sí mismo.
+
 ## Aceptación
 Entrega alineada con el brief y la técnica; dimensiones, texto, elementos bloqueados y tipo de archivo explícitos; indicar las comprobaciones reales y los pendientes. No reconstruir una aprobación previa por suposición.
 

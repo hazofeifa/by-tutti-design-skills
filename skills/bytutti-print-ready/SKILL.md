@@ -24,6 +24,9 @@ Si las herramientas del repositorio están disponibles, usar `python -m tools.pr
 ## Coordinación especializada
 Para coincidencia cromática o perfiles, consultar bytutti-color-management. Para dimensiones útiles de superficies físicas o empaques, consultar bytutti-product-design o bytutti-packaging antes de calcular PPP.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Archivo inspeccionado, medidas y técnica coherentes, parámetros confirmados o pendientes identificados. No llamar arte final apto si hay defectos críticos, falta archivo real o quedan requisitos esenciales desconocidos.
 

@@ -24,6 +24,9 @@ Para rectángulos envolventes, ejecutar `python -m tools.material_optimizer --he
 ## Coordinación especializada
 Cuando el objetivo sea cotizar, coordinar con bytutti-production-costs. Para determinar tamaño físico del estampado, consultar bytutti-product-design.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Cantidad de piezas físicamente realizable en el ancho útil, márgenes y separación explícitos, orientación consistente, consumo y compra diferenciados, costos identificados como estimados cuando corresponda.
 
