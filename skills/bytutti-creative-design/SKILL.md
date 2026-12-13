@@ -32,3 +32,5 @@ Si el agente entrega un paquete de orquestación, conservar el contexto común (
 ## Aceptación
 Punto focal reconocible, texto correcto y legible, composición proporcionada, adornos intencionales y ninguna interferencia con costuras, cortes o zonas de seguridad. No imponer un estilo visual único a todos los clientes.
 
+## Evaluación visual avanzada v2.7
+Entregar candidatos nativos para revisión comparativa con la misma rúbrica y contrato. Corregir observaciones específicas sin alterar elementos aprobados; no confundir métricas con buen diseño. Control de calidad puede usar `bytutti critique` para registrar regresiones.

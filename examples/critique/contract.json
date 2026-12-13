@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "case": {
+    "schema_version": 1,
+    "case_id": "fictional-geometric-art",
+    "brief": "A centered geometric motif on transparent canvas; preserve clear margins.",
+    "profiles": ["concept", "dtf-textile"],
+    "requirements": {"text": "No text requested; verify no unintended text."}
+  },
+  "style": "delicate",
+  "background": null,
+  "alpha_min": 16,
+  "background_tolerance": 12,
+  "print": {"width_cm": 2.54, "height_cm": 2.54, "ppi": 100, "aspect_tolerance_percent": 0.5},
+  "transparency": true,
+  "min_margin_percent": 10,
+  "coverage_range_percent": [15, 60],
+  "centroid": {"x": 0.5, "y": 0.5, "tolerance": 0.1},
+  "expected_text": null,
+  "allowed_box": null,
+  "pixel_threshold": 0
+}

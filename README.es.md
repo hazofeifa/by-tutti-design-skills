@@ -67,6 +67,10 @@ La herramienta 14, `bytutti orchestrate`, crea un grafo dinámico, comparte cont
 
 La herramienta 15, `bytutti memory`, guarda decisiones aprobadas en SQLite privado, recupera reglas según alcance, detecta conflictos e integra la memoria al orquestador sin alterar el brief. Ver [guía de memoria](docs/memory.md). No entrena modelos ni sincroniza chats automáticamente.
 
+## Versión 2.7: evaluación visual avanzada
+
+La herramienta 16, `bytutti critique`, vincula controles medibles y rúbrica artística manual al archivo exacto, detecta modificaciones fuera de zonas permitidas y compara regresiones y métricas. Ver [guía de evaluación](docs/advanced-critique.md). No automatiza el juicio estético ni aprueba producción.
+
 ## Uso
 
 1. Cloná o descargá el repositorio.

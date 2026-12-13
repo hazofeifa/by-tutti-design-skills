@@ -48,6 +48,9 @@ Si recibís un paquete del orquestador, revisar el contexto fijo y resultados up
 ## Retroalimentación v2.6
 Después de revisión real, distinguir un defecto del pedido, una excepción y una preferencia duradera. Proponer un aprendizaje con evidencia y ámbito mínimo; no confirmar ni generalizar por un PASS técnico o una sola corrección sin autorización explícita. No publicar el registro privado.
 
+## Evaluación visual avanzada v2.7
+Si está disponible, usar `bytutti critique inspect/template/assess/compare` para vincular comprobaciones y observaciones reales al contrato y archivo. Revisar jerarquía, ritmo, proporción, texto, fidelidad, bordes y artefactos; marcar NOT_CHECKED cuando no haya evidencia. Las métricas de islas y contraste son indicios, no veredictos. Corregir solo la zona autorizada, reinspeccionar y contrastar regresiones; consultar `docs/advanced-critique.md`. Nunca interpretar el informe como aprobación de producción.
+
 ## Aceptación
 Estados sustentados con evidencia, defectos críticos corregidos o declarados y revisión física distinguida de revisión digital. No usar una puntuación global como sustituto de controles esenciales.
 

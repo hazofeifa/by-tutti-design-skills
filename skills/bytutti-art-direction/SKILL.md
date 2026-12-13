@@ -54,3 +54,5 @@ Para trabajos recurrentes, seleccionar design-memory. Recuperar preferencias con
 ## Aceptación
 Entrega alineada con el brief y la técnica; dimensiones, texto, elementos bloqueados y tipo de archivo explícitos; indicar las comprobaciones reales y los pendientes. No reconstruir una aprobación previa por suposición.
 
+## Evaluación visual avanzada v2.7
+Definir expectativas artísticas, referencia y límites medibles justificados antes de revisar; no imponer simetría ni márgenes universales. Coordinar `bytutti critique` con control de calidad, sin sustituir juicio artístico ni pruebas físicas.
