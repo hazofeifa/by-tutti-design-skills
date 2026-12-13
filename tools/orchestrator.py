@@ -121,7 +121,7 @@ def _ready(nodes, active, stopped):
 
 def review_criteria(brief):
     criteria=["brief","constraints"]
-    if brief["job"]["deliverable"]!="quote":
+    if brief["job"]["deliverable"] not in {"quote","tutorial","material-estimate"}:
         criteria.append("visual_quality")
     if brief["context"]["exact_text"]:
         criteria.append("exact_text")

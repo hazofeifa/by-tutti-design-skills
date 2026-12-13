@@ -75,6 +75,10 @@ La herramienta 16, `bytutti critique`, vincula controles medibles y rúbrica art
 
 La herramienta 17, `bytutti route`, propone rutas de especialistas según la intención del pedido en español o inglés. Las 18 skills contienen disparadores naturales; un asistente compatible debe interpretar el contexto y activar solo las necesarias. Ver [activación automática](docs/skill-activation.md).
 
+## Versión 2.9: validación de intención
+
+Distingue revisión sin cambios, tutorial, rendimiento de material, cotización, corrección localizada, creación y continuidad. Incluye 59 casos ficticios de regresión; no equivale a una tasa de precisión del asistente. Ver [activación y pruebas](docs/skill-activation.md).
+
 ## Uso
 
 1. Cloná o descargá el repositorio.

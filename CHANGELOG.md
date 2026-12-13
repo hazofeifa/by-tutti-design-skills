@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.9.0 — 2026-12-13
+
+- Separate read-only review, tutorial and material estimate from artwork creation, quote and revision.
+- Strengthen bilingual colloquial requests, continuations, rejected/ambiguous techniques, negative intent and unrelated-task guards.
+- Add reusable 59-case synthetic acceptance benchmark and workflow invariants; no client data or claim of real-chat accuracy.
+- Update quality-control and art-direction guidance to prevent unsolicited edits and unnecessary skills.
+
 ## 2.8.0 — 2026-12-13
 
 - Added explainable bilingual natural-language routing and optional orchestration candidate creation.

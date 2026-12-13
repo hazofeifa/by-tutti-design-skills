@@ -9,6 +9,8 @@ description: "Calcula costos de productos personalizados, lotes, materiales, des
 Cantidad, moneda común, precios de insumos y empaque, consumo real o estimado, unidades de compra, sobrante reutilizable, desperdicio, tiempos y mano de obra, costos indirectos aplicables, impuestos/comisiones si corresponden y método de fijación de precio. No asumir precios, porcentajes ni impuestos del negocio.
 
 ## Flujo
+Distinguir rendimiento de material (cuántas piezas caben, longitud requerida) de una cotización de venta. No exigir precios, mano de obra o recargo para un cálculo exclusivamente geométrico; si luego se pide cotizar, integrar esos costos.
+
 No activar generación para una cotización pura; incluir mano de obra e indirectos y distinguir margen de recargo.
 
 1. Calcular consumo por técnica con medidas útiles, separación y rendimiento comprables; distinguir material comprado, usado, reserva, desperdicio y sobrante reutilizable. Si un sobrante se aprovecha posteriormente, separar flujo de caja y criterio de asignación de costo.

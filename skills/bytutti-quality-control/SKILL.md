@@ -15,7 +15,7 @@ Verificar evidencias y correcciones, utilizar critique si está disponible y no 
 2. Examinar a tamaño real y miniatura. Comprobar legibilidad, jerarquía, recortes, anomalías anatómicas, deformaciones, halos y detalles críticos.
 3. Elegir verificaciones técnicas según el entregable: raster (píxeles, PPP efectivo, alfa, bordes), vector (unidades, geometría, duplicados, operaciones), mockup (fidelidad, perspectiva), editable (capas y texto cuando sean necesarios).
 4. Registrar por criterio el resultado PASS, FAIL, NOT_CHECKED o N/A, la evidencia y la acción necesaria. Nunca presentar una comprobación no hecha como exitosa.
-5. Si hay defectos críticos, corregir y volver a revisar. Si una herramienta o archivo no está disponible, señalarlo; no afirmar aptitud final ni simular una prueba.
+5. Si hay defectos críticos, reportarlos y corregir solo si el usuario solicitó una modificación; en revisión de solo lectura, no editar. Si una herramienta o archivo no está disponible, señalarlo; no afirmar aptitud final ni simular una prueba.
 6. Clasificar según la tabla. Entregar archivo o propuesta con limitaciones; recomendar prueba de proveedor cuando la técnica dependa de reproducción física.
 
 | Estado | Criterio |
