@@ -65,6 +65,10 @@ Install the Python toolkit with pip or the cross-platform installer; import the 
 
 The 14th tool, `bytutti orchestrate`, builds a dynamic dependency graph, provides shared context and typed handoffs, rejects stale receipts, routes scoped corrections, records technical evidence and requires a manual final review. See [orchestration](docs/orchestration.md). No autonomous AI agents or automatic production approval.
 
+## Version 2.6: evolutive design memory
+
+The 15th tool, `bytutti memory`, stores explicitly approved local decisions in private SQLite, recalls scoped rules, detects conflicts, and integrates with orchestration without modifying the brief. See [memory guide](docs/memory.md). No automatic chat sync, training, or public data sharing.
+
 ## Getting started
 
 1. Clone or download this repository.

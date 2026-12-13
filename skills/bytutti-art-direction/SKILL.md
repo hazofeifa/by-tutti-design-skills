@@ -48,6 +48,9 @@ Con el repositorio completo, `tools.creative_engine plan brief.json` prepara con
 ## Orquestación v2.5
 Para coordinación de varias especialidades, consultar [contrato de handoff](references/handoff.md). El comando opcional `bytutti orchestrate` crea un grafo de roles, entrega un brief compartido, registra evidencia y vuelve a abrir solo las dependencias afectadas por una corrección. No ejecuta agentes ni modifica arte por sí mismo.
 
+## Memoria v2.6
+Para trabajos recurrentes, seleccionar design-memory. Recuperar preferencias confirmadas de una base privada cuando esté disponible; no alterar el brief actual ni resolver conflictos de forma silenciosa. Usar `bytutti memory packet` para el rol listo si el toolkit está instalado; registrar solo aprendizajes autorizados.
+
 ## Aceptación
 Entrega alineada con el brief y la técnica; dimensiones, texto, elementos bloqueados y tipo de archivo explícitos; indicar las comprobaciones reales y los pendientes. No reconstruir una aprobación previa por suposición.
 
