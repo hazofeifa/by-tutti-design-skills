@@ -122,3 +122,6 @@ python -m unittest discover -s tests -v
 The structural validator uses the simple frontmatter convention of this repository. Behavioral acceptance cases and physical printing/cutting tests remain separate. Synthetic image and SVG fixtures are generated in temporary directories during tests. No private files are needed.
 
 El validador comprueba la convención de metadatos de este repositorio. Los casos de aceptación conductual y las pruebas de impresión/corte físico son independientes. Las pruebas generan archivos sintéticos temporales sin datos privados.
+
+## Advanced critique (v2.7)
+`bytutti critique inspect/template/assess/compare` records local raster gates and manual evidence, with optional OCR. See [advanced critique](advanced-critique.md). No automatic production approval.

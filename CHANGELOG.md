@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.7.0 — 2026-12-13
+
+- Added local evidence-bound advanced visual critique, explicit digital gates and manual visual rubric.
+- Added bounded island, edge and contrast cues, protected-zone checks and comparable numeric deltas; no aesthetic ranking or production approval.
+- Added fictional fixture, documentation and regression tests.
+
 ## 2.6.0 — 2026-12-13
 
 - Added private local SQLite design memory with explicit proposal, approval, retirement and atomic supersession.

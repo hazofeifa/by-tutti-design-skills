@@ -69,6 +69,10 @@ The 14th tool, `bytutti orchestrate`, builds a dynamic dependency graph, provide
 
 The 15th tool, `bytutti memory`, stores explicitly approved local decisions in private SQLite, recalls scoped rules, detects conflicts, and integrates with orchestration without modifying the brief. See [memory guide](docs/memory.md). No automatic chat sync, training, or public data sharing.
 
+## Version 2.7: advanced visual critique
+
+The 16th tool, `bytutti critique`, binds explicit digital gates and a manual design rubric to exact artwork hashes, detects protected-region changes and compares measurable deltas and criterion regressions. See [advanced critique](docs/advanced-critique.md). No automated aesthetic score or production approval.
+
 ## Getting started
 
 1. Clone or download this repository.

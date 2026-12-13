@@ -67,3 +67,6 @@ Official references: [image inputs](https://developers.openai.com/api/docs/guide
 5. Confirm actual production using substrate, equipment, and supplier tests.
 
 Never interpret visual artifacts as proof that an image is AI-generated. Keep a record of observable defects instead. The local metrics, mocked remote integration and synthetic examples are tested; quality or accuracy of a live model has not been benchmarked.
+
+## Advanced local follow-up (v2.7)
+Use [advanced critique](advanced-critique.md) to bind verified observations to exact artwork and compare revisions without remote calls. Multimodal suggestions remain provisional.
