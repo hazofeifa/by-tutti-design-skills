@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "job_id": "mug-demo",
+  "operation": "create",
+  "product": "Taza",
+  "technique": "sublimation",
+  "subject": "Ilustración botánica original",
+  "text": [
+    "Día feliz"
+  ],
+  "style": "delicate",
+  "palette": [
+    "#bca4d8",
+    "#542c77",
+    "#eedff1"
+  ],
+  "motifs": [
+    "hojas verdes"
+  ],
+  "locked": [
+    "texto Día feliz"
+  ],
+  "avoid": [
+    "decoración recargada",
+    "fondo pintado"
+  ],
+  "width_cm": 20,
+  "height_cm": 9.5,
+  "ppi": 300,
+  "margin_cm": 0.2,
+  "background": "#ffffff",
+  "reference_required": false,
+  "change": null,
+  "allowed_box": null
+}

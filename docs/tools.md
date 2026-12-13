@@ -32,6 +32,10 @@ The v2.1 tenth CLI entry point records supplied human/technical observations and
 
 Version 2.2 adds two CLI entry points: local visual layout/OCR inspection and multimodal review. See [visual-review.md](visual-review.md). / Añade dos comandos de inspección y revisión visual; la API remota es opcional.
 
+## Creative engine / Motor creativo
+
+Version 2.3 adds the thirteenth CLI, a complete local creative plan, protected edit, fit and audit flow with opt-in generation. See [creative-engine.md](creative-engine.md). / Añade planificación, edición protegida, adaptación y auditoría con generación opcional.
+
 ## Command reference / Referencia de comandos
 
 Paths and dimensions below are fictional examples; substitute your own local files. Use consistent units for material layouts.

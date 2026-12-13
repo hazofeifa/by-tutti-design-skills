@@ -18,5 +18,8 @@ Fotografía o ficha autorizada, producto y variante exactos, dimensiones medidas
 
 Consultar [ficha de adaptación física](references/product-fit.md).
 
+## Motor creativo v2.3
+`tools.creative_engine fit` adapta el lienzo completo proporcionalmente al área útil y margen, sin recortar ni estirar, sin ampliar por defecto. Verificar si la composición queda físicamente pequeña; no confundir píxeles añadidos por relleno o interpolación con detalle nativo.
+
 ## Aceptación
 Producto y zona útil identificados, medidas y orientación justificadas, detalles protegidos, arte plano diferenciable de mockup y ajustes pendientes explícitos. Si faltan dimensiones esenciales, no declarar arte listo para producción.

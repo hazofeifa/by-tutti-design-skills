@@ -23,6 +23,9 @@ Derivar nombres, lettering y textos a bytutti-typography; una repetición sin ju
 ## Revisión visual v2.2
 Al revisar propuestas, usar criterios de jerarquía y coherencia y, si está disponible, `tools.visual_review` con perfiles delicado, catálogo limpio o gráfico marcado. Exigir dos composiciones genuinamente distintas, no solo cambio de colores; las direcciones textuales no equivalen a arte generado.
 
+## Motor creativo v2.3
+Usar las tres direcciones compositivas de `tools.creative_engine plan` como punto de partida: protagonista lateral, emblema central y campo decorativo. Adaptarlas al encargo, sin cambiar texto literal ni elementos bloqueados. No ofrecer variantes no solicitadas al hacer una edición puntual.
+
 ## Aceptación
 Punto focal reconocible, texto correcto y legible, composición proporcionada, adornos intencionales y ninguna interferencia con costuras, cortes o zonas de seguridad. No imponer un estilo visual único a todos los clientes.
 

@@ -22,6 +22,9 @@ Para cambios puntuales con ambos archivos raster de igual tamaño, usar `python 
 ## Revisión visual v2.2
 Revisar artefactos visuales observables (anatomía, texto, bordes, geometría) sin atribuir autoría de IA por apariencia. Si se usa revisión multimodal, mantener referencias y elementos bloqueados; las sugerencias no sustituyen edición ni verificación del original.
 
+## Motor creativo v2.3
+El motor creativo genera prompts; el comando `generate` utiliza un proveedor opcional solo con consentimiento explícito. Una máscara orienta la edición pero no garantiza conservación; `merge` en candidatos raster de igual tamaño conserva los píxeles externos de la región y marca posibles costuras. Revisar también el interior. Consultar `docs/creative-engine.md`.
+
 ## Aceptación
 El cambio solicitado es visible; no existen diferencias no autorizadas conocidas; texto verificable; proporción adecuada. Transparencia, resolución y fidelidad solo se afirman con comprobaciones reales. Una imagen generada no se considera automáticamente arte final.
 
