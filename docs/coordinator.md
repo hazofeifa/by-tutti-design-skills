@@ -37,7 +37,7 @@ Proporcionar un objeto JSON, versión 1. Se rechazan campos desconocidos o dupli
 | Field / Campo | Values / Valores |
 |---|---|
 | schema_version | Required integer 1 |
-| deliverable | concept, mockup, raster, vector, editable, revision, quote |
+| deliverable | concept, mockup, raster, vector, editable, revision, quote, review, tutorial, material-estimate |
 | techniques | Optional array: dtf-textile, dtf-uv, sublimation, paper-print, printable-vinyl, vinyl-cut, laser-cut, laser-engrave |
 | features | Optional array: typography, color, product, pattern, packaging, catalog, restoration, generation, memory, trends, costing, mockup, creative |
 | print | width_cm, height_cm, ppi required; optional aspect_tolerance_percent (default 1) |
@@ -72,3 +72,6 @@ Use [design evaluation](evaluation.md) after the coordinator to structure manual
 ## Follow-up / Seguimiento v2.5
 
 For multi-stage work use [orchestration](orchestration.md) to coordinate handoffs, dependencies, scoped corrections and local preflight. The original stateless coordinator remains available.
+
+## Intent-specific planning (v2.9)
+A review is read-only unless revision is explicitly requested. A tutorial provides instructions, not a generated artifact. A material-estimate calculates layout without requiring prices or a cost check. Missing data remains NOT_CHECKED; choosing a route is not approval.

@@ -1,0 +1,805 @@
+[
+  {
+    "id": "new-pouch",
+    "request": "Hazme un diseño para una cosmetiquera con el nombre Alma, huellitas, trazos delgados y fondo transparente listo para imprimir en DTF textil.",
+    "deliverable": "raster",
+    "techniques": [
+      "dtf-textile"
+    ],
+    "required": [
+      "image-generation",
+      "image-restoration",
+      "product-design",
+      "typography",
+      "pattern-design",
+      "print-ready"
+    ],
+    "forbidden": [
+      "production-costs",
+      "mockups"
+    ]
+  },
+  {
+    "id": "natural-extraction",
+    "request": "Sacame las hojitas de esta imagen, en HD sin fondo para imprimir",
+    "attachment": true,
+    "deliverable": "raster",
+    "required": [
+      "image-restoration",
+      "image-generation",
+      "print-ready"
+    ],
+    "forbidden": [
+      "production-costs"
+    ]
+  },
+  {
+    "id": "natural-removal",
+    "request": "Quitale el borde blanco, es para camiseta",
+    "attachment": true,
+    "deliverable": "revision",
+    "required": [
+      "image-restoration",
+      "image-generation",
+      "product-design"
+    ],
+    "forbidden": [
+      "production-costs",
+      "mockups"
+    ]
+  },
+  {
+    "id": "background-removal",
+    "request": "Quita el fondo de esta imagen sin tocar los blancos interiores",
+    "attachment": true,
+    "deliverable": "revision",
+    "required": [
+      "image-restoration",
+      "image-generation"
+    ],
+    "forbidden": [
+      "production-costs"
+    ]
+  },
+  {
+    "id": "narrow-recolor",
+    "request": "Exacto así pero solo el huesito en morado",
+    "attachment": true,
+    "deliverable": "revision",
+    "required": [
+      "color-management",
+      "image-generation"
+    ],
+    "forbidden": [
+      "production-costs",
+      "mockups"
+    ]
+  },
+  {
+    "id": "revision-continuation",
+    "request": "El collar en lila porfa, lo demás igual",
+    "previous": {
+      "schema_version": 1,
+      "deliverable": "raster",
+      "techniques": [
+        "dtf-textile"
+      ],
+      "features": [
+        "generation",
+        "typography"
+      ]
+    },
+    "deliverable": "revision",
+    "techniques": [
+      "dtf-textile"
+    ],
+    "required": [
+      "image-generation",
+      "color-management"
+    ],
+    "forbidden": [
+      "production-costs",
+      "mockups"
+    ]
+  },
+  {
+    "id": "revision-technique-negation",
+    "request": "Cambia el texto de la camiseta, no va para sublimación",
+    "attachment": true,
+    "previous": {
+      "schema_version": 1,
+      "deliverable": "raster",
+      "techniques": [
+        "sublimation"
+      ],
+      "features": [
+        "generation"
+      ]
+    },
+    "deliverable": "revision",
+    "techniques": [],
+    "required": [
+      "typography"
+    ],
+    "forbidden": [
+      "production-costs"
+    ]
+  },
+  {
+    "id": "review-only",
+    "request": "Revisa la imagen y dime si hay errores de anatomía, no la modifiques",
+    "attachment": true,
+    "deliverable": "review",
+    "required": [
+      "quality-control"
+    ],
+    "forbidden": [
+      "image-generation",
+      "image-restoration"
+    ]
+  },
+  {
+    "id": "typo-review",
+    "request": "Verifica si el nombre de la imagen tiene errores ortográficos.",
+    "attachment": true,
+    "deliverable": "review",
+    "required": [
+      "typography",
+      "quality-control"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "analysis-not-edit",
+    "request": "¿Qué opinas del diseño de esta etiqueta?",
+    "attachment": true,
+    "deliverable": "review",
+    "required": [
+      "quality-control",
+      "product-design"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "review-then-fix",
+    "request": "Revisa esta imagen y corrige los errores de los dedos",
+    "attachment": true,
+    "deliverable": "revision",
+    "required": [
+      "image-generation",
+      "quality-control"
+    ],
+    "forbidden": [
+      "production-costs"
+    ]
+  },
+  {
+    "id": "explicit-quote",
+    "request": "Cuánto debo cobrar por 17 camisetas con vinil escarchado y mano de obra",
+    "deliverable": "quote",
+    "techniques": [
+      "vinyl-cut"
+    ],
+    "required": [
+      "production-costs",
+      "vinyl",
+      "product-design"
+    ],
+    "forbidden": [
+      "image-generation",
+      "mockups"
+    ]
+  },
+  {
+    "id": "material-only",
+    "request": "¿Cuántos diseños de vinil caben en un metro de rollo de 50 cm?",
+    "deliverable": "material-estimate",
+    "required": [
+      "vinyl",
+      "product-design"
+    ],
+    "forbidden": [
+      "production-costs",
+      "image-generation"
+    ]
+  },
+  {
+    "id": "material-continuation",
+    "request": "¿Cuántos me caben entonces?",
+    "previous": {
+      "schema_version": 1,
+      "deliverable": "quote",
+      "techniques": [
+        "vinyl-cut"
+      ],
+      "features": [
+        "product",
+        "costing"
+      ]
+    },
+    "deliverable": "material-estimate",
+    "techniques": [
+      "vinyl-cut"
+    ],
+    "required": [
+      "vinyl",
+      "product-design"
+    ],
+    "forbidden": [
+      "production-costs",
+      "image-generation"
+    ]
+  },
+  {
+    "id": "pricing-continuation",
+    "request": "Y a cuánto los vendo si quiero un recargo del 30%",
+    "previous": {
+      "schema_version": 1,
+      "deliverable": "material-estimate",
+      "techniques": [
+        "vinyl-cut"
+      ],
+      "features": [
+        "product"
+      ]
+    },
+    "deliverable": "quote",
+    "techniques": [
+      "vinyl-cut"
+    ],
+    "required": [
+      "production-costs"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "quote-print",
+    "request": "Cotiza una taza sublimable, solo precio, no quiero diseño ni mockup",
+    "deliverable": "quote",
+    "techniques": [
+      "sublimation"
+    ],
+    "required": [
+      "production-costs",
+      "product-design"
+    ],
+    "forbidden": [
+      "image-generation",
+      "creative-design",
+      "mockups"
+    ]
+  },
+  {
+    "id": "price-with-quoted-text",
+    "request": "Diseña una etiqueta para una taza que diga «Precio de la felicidad»",
+    "deliverable": "raster",
+    "required": [
+      "typography",
+      "image-generation"
+    ],
+    "forbidden": [
+      "production-costs"
+    ]
+  },
+  {
+    "id": "quoted-literal",
+    "request": "Diseña un catálogo sin precios ni mockups, título: \"Vinil y costos\"",
+    "deliverable": "raster",
+    "required": [
+      "brand-catalog"
+    ],
+    "forbidden": [
+      "production-costs",
+      "mockups",
+      "vinyl"
+    ]
+  },
+  {
+    "id": "negative-coordination",
+    "request": "Diseña una taza sin nombre ni texto, no quiero mockup ni precios",
+    "deliverable": "raster",
+    "required": [
+      "image-generation",
+      "product-design"
+    ],
+    "forbidden": [
+      "typography",
+      "mockups",
+      "production-costs"
+    ]
+  },
+  {
+    "id": "export-not-generation",
+    "request": "Exporta el diseño existente como PNG transparente listo para imprimir, no generes otra imagen",
+    "attachment": true,
+    "deliverable": "raster",
+    "required": [
+      "image-restoration",
+      "print-ready"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "editable",
+    "request": "Crea una etiqueta editable en Canva para una botella con nombre",
+    "deliverable": "editable",
+    "required": [
+      "typography",
+      "product-design",
+      "creative-design"
+    ],
+    "forbidden": [
+      "production-costs",
+      "mockups"
+    ]
+  },
+  {
+    "id": "vector-cut",
+    "request": "Haz los vectores SVG de una caja para corte láser",
+    "deliverable": "vector",
+    "techniques": [
+      "laser-cut"
+    ],
+    "required": [
+      "vector-laser",
+      "packaging"
+    ],
+    "forbidden": [
+      "production-costs",
+      "image-generation"
+    ]
+  },
+  {
+    "id": "mockup",
+    "request": "Quiero ver cómo se vería el estampado sobre una camiseta blanca",
+    "deliverable": "mockup",
+    "required": [
+      "mockups",
+      "product-design"
+    ],
+    "forbidden": [
+      "production-costs"
+    ]
+  },
+  {
+    "id": "catalog",
+    "request": "Crea una página de catálogo de botellas, respeta sus colores y sin precios",
+    "deliverable": "raster",
+    "required": [
+      "brand-catalog",
+      "product-design",
+      "color-management"
+    ],
+    "forbidden": [
+      "production-costs",
+      "mockups"
+    ]
+  },
+  {
+    "id": "dtf-unknown",
+    "request": "Haz un diseño para DTF listo para imprimir",
+    "deliverable": "raster",
+    "techniques": [],
+    "required": [
+      "print-ready"
+    ],
+    "question": "textile or UV"
+  },
+  {
+    "id": "dtf-uv",
+    "request": "Diseño de adhesivo para DTF-UV",
+    "deliverable": "raster",
+    "techniques": [
+      "dtf-uv"
+    ],
+    "required": [
+      "print-ready"
+    ],
+    "forbidden": [
+      "vinyl"
+    ]
+  },
+  {
+    "id": "vinyl-typo",
+    "request": "El estampado es en vinil carchado para camisetas",
+    "deliverable": "concept",
+    "techniques": [
+      "vinyl-cut"
+    ],
+    "required": [
+      "vinyl",
+      "product-design"
+    ],
+    "forbidden": [
+      "production-costs",
+      "print-ready"
+    ]
+  },
+  {
+    "id": "unrelated-database",
+    "request": "Diseña una base de datos Oracle con tablas y llaves primarias",
+    "status": "NO_DESIGN_MATCH"
+  },
+  {
+    "id": "unrelated-docker",
+    "request": "Genera una imagen Docker para el servidor de SQL",
+    "status": "NO_DESIGN_MATCH"
+  },
+  {
+    "id": "unrelated-finance",
+    "request": "Cuánto cuesta bitcoin",
+    "status": "NO_DESIGN_MATCH"
+  },
+  {
+    "id": "unrelated-sql-context",
+    "request": "Configura SQL Server y cambia el puerto",
+    "previous": {
+      "schema_version": 1,
+      "deliverable": "raster",
+      "techniques": [
+        "dtf-textile"
+      ],
+      "features": [
+        "generation"
+      ]
+    },
+    "status": "NO_DESIGN_MATCH"
+  },
+  {
+    "id": "unrelated-camera",
+    "request": "¿Cómo cambiar el color de la imagen de mi monitor Windows?",
+    "status": "NO_DESIGN_MATCH"
+  },
+  {
+    "id": "unrelated-print",
+    "request": "Cómo imprimir un estado de cuenta del banco",
+    "status": "NO_DESIGN_MATCH"
+  },
+  {
+    "id": "unrelated-general",
+    "request": "Genera un plan de migración de servidores",
+    "status": "NO_DESIGN_MATCH"
+  },
+  {
+    "id": "orphan-followup",
+    "request": "dale seguí",
+    "status": "CONTEXT_REQUIRED"
+  },
+  {
+    "id": "followup",
+    "request": "dale sigamos",
+    "previous": {
+      "schema_version": 1,
+      "deliverable": "editable",
+      "techniques": [
+        "sublimation"
+      ],
+      "features": [
+        "product",
+        "typography"
+      ]
+    },
+    "deliverable": "editable",
+    "techniques": [
+      "sublimation"
+    ],
+    "required": [
+      "product-design",
+      "typography"
+    ],
+    "forbidden": [
+      "production-costs"
+    ]
+  },
+  {
+    "id": "approval-only",
+    "request": "Está perfecto, gracias",
+    "previous": {
+      "schema_version": 1,
+      "deliverable": "raster",
+      "techniques": [],
+      "features": [
+        "generation"
+      ]
+    },
+    "status": "NO_ACTION"
+  },
+  {
+    "id": "new-not-inherit",
+    "request": "Diseña una caja en SVG para láser",
+    "previous": {
+      "schema_version": 1,
+      "deliverable": "raster",
+      "techniques": [
+        "sublimation"
+      ],
+      "features": [
+        "generation"
+      ]
+    },
+    "deliverable": "vector",
+    "techniques": [],
+    "required": [
+      "vector-laser",
+      "packaging"
+    ],
+    "forbidden": [
+      "print-ready"
+    ]
+  },
+  {
+    "id": "private-memory",
+    "request": "Diseño para taza como siempre",
+    "memory_authorized": false,
+    "deliverable": "concept",
+    "required": [
+      "product-design"
+    ],
+    "forbidden": [
+      "design-memory"
+    ]
+  },
+  {
+    "id": "authorized-memory",
+    "request": "Diseño para taza como siempre",
+    "memory_authorized": true,
+    "deliverable": "concept",
+    "required": [
+      "design-memory",
+      "product-design"
+    ]
+  },
+  {
+    "id": "english-review",
+    "request": "Inspect this artwork for halos, do not edit it",
+    "attachment": true,
+    "deliverable": "review",
+    "required": [
+      "quality-control",
+      "image-restoration"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "english-edit",
+    "request": "Only change the name on the mug to \"Avery\"",
+    "attachment": true,
+    "deliverable": "revision",
+    "required": [
+      "image-generation",
+      "typography",
+      "product-design"
+    ],
+    "forbidden": [
+      "production-costs"
+    ]
+  },
+  {
+    "id": "english-material",
+    "request": "How many vinyl designs fit per meter of a roll?",
+    "deliverable": "material-estimate",
+    "required": [
+      "vinyl",
+      "product-design"
+    ],
+    "forbidden": [
+      "production-costs",
+      "image-generation"
+    ]
+  },
+  {
+    "id": "english-negation",
+    "request": "Create a product label without a name or text and no mockup",
+    "deliverable": "raster",
+    "required": [
+      "image-generation"
+    ],
+    "forbidden": [
+      "typography",
+      "mockups"
+    ]
+  },
+  {
+    "id": "helpful-tutorial",
+    "request": "Cómo quitar el fondo de una imagen en Photoshop paso a paso",
+    "deliverable": "tutorial",
+    "required": [
+      "image-restoration"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "technical-tutorial",
+    "request": "Cómo exportar SVG en Illustrator para corte láser",
+    "deliverable": "tutorial",
+    "techniques": [
+      "laser-cut"
+    ],
+    "required": [
+      "vector-laser"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "real-reference-not-instruction",
+    "request": "Haz un diseño de camiseta con el texto «no quiero un mockup ni vinil»",
+    "deliverable": "raster",
+    "required": [
+      "typography",
+      "image-generation"
+    ],
+    "forbidden": [
+      "mockups",
+      "vinyl"
+    ]
+  },
+  {
+    "id": "single-attachment-transform",
+    "request": "Sin fondo en HD porfa",
+    "attachment": true,
+    "deliverable": "revision",
+    "required": [
+      "image-restoration",
+      "image-generation"
+    ],
+    "forbidden": [
+      "production-costs"
+    ]
+  },
+  {
+    "id": "plain-design",
+    "request": "Diseño coqueto de una cosmetiquera con un perrito y el nombre Mia",
+    "deliverable": "concept",
+    "required": [
+      "creative-design",
+      "typography",
+      "product-design"
+    ],
+    "forbidden": [
+      "production-costs",
+      "mockups"
+    ]
+  },
+  {
+    "id": "catalog-no-invention",
+    "request": "Revisa el catálogo, no inventes colores ni variantes y no cambies productos",
+    "attachment": true,
+    "deliverable": "review",
+    "required": [
+      "brand-catalog",
+      "color-management",
+      "quality-control"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "explicit-correction-without-attachment",
+    "request": "Cambia el color del nombre en el diseño para camiseta",
+    "deliverable": "revision",
+    "required": [
+      "image-generation",
+      "typography",
+      "color-management"
+    ],
+    "question": "original"
+  },
+  {
+    "id": "uncertain-technique",
+    "request": "Haz el diseño para una camiseta en DTF o sublimación",
+    "deliverable": "raster",
+    "techniques": [],
+    "required": [
+      "print-ready"
+    ],
+    "question": "technique"
+  },
+  {
+    "id": "cost-conflict",
+    "request": "Haz un diseño para camiseta y luego calcula el precio de venta",
+    "deliverable": "raster",
+    "required": [
+      "image-generation",
+      "production-costs"
+    ],
+    "forbidden": [
+      "mockups"
+    ]
+  },
+  {
+    "id": "explicit-no-print",
+    "request": "Crea un diseño de botella, no para imprimir, solo presentación digital",
+    "deliverable": "raster",
+    "required": [
+      "image-generation"
+    ],
+    "forbidden": [
+      "print-ready"
+    ]
+  },
+  {
+    "id": "review-scope",
+    "request": "Revisa el diseño, no hagas cambios",
+    "attachment": true,
+    "deliverable": "review",
+    "required": [
+      "quality-control"
+    ],
+    "forbidden": [
+      "image-generation"
+    ]
+  },
+  {
+    "id": "catalog-variants",
+    "request": "Hazme un catálogo de tumblers, sin logos inventados ni SKU",
+    "deliverable": "raster",
+    "required": [
+      "brand-catalog",
+      "product-design"
+    ],
+    "forbidden": [
+      "production-costs"
+    ]
+  },
+  {
+    "id": "new-specific-product",
+    "request": "Ahora hazme una para una taza con un nombre distinto",
+    "previous": {
+      "schema_version": 1,
+      "deliverable": "raster",
+      "techniques": [
+        "dtf-textile"
+      ],
+      "features": [
+        "generation"
+      ]
+    },
+    "deliverable": "raster",
+    "techniques": [],
+    "required": [
+      "typography",
+      "image-generation",
+      "product-design"
+    ]
+  },
+  {
+    "id": "disjoint-instruction",
+    "request": "Dame el diseño de una camiseta, pero no uses vinil escarchado, va en DTF textil.",
+    "techniques": [
+      "dtf-textile"
+    ],
+    "required": [
+      "print-ready"
+    ],
+    "forbidden": [
+      "vinyl"
+    ]
+  },
+  {
+    "id": "explicit-dtf-hyphen",
+    "request": "Create artwork for DTF-textile printing on a shirt",
+    "deliverable": "raster",
+    "techniques": [
+      "dtf-textile"
+    ],
+    "required": [
+      "print-ready",
+      "product-design"
+    ]
+  }
+]

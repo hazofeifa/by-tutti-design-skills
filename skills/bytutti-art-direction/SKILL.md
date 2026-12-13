@@ -9,9 +9,9 @@ description: "Coordina proyectos de diseño gráfico, personalización y producc
 Identificar producto y área imprimible real, objetivo, audiencia, técnica, referencias autorizadas, texto exacto, formato de salida y elementos aprobados. Distinguir dimensiones del producto y del arte. Si falta un dato imprescindible para un arte final, preguntar; si solo se solicita una propuesta, trabajar con una suposición reversible y declararla.
 
 ## Flujo
-Interpretar intención y contexto actual; seleccionar únicamente especialistas necesarios, no pedir sus nombres. Usar el enrutador `bytutti route` si existe. Distinguir creación, revisión, cotización y salida final.
+Interpretar intención y contexto actual; seleccionar únicamente especialistas necesarios, no pedir sus nombres. Usar el enrutador `bytutti route` si existe. Distinguir creación, revisión de solo lectura, tutorial, rendimiento de material, cotización y corrección localizada. No ejecutar si solo hay un agradecimiento. Conservar el contexto únicamente cuando el usuario continúe el mismo trabajo; no heredar técnicas rechazadas.
 
-1. Clasificar el entregable: concepto, mockup, arte final, editable o revisión.
+1. Clasificar el entregable: concepto, mockup, arte final, editable, revisión sin edición, tutorial, corrección, cálculo de rendimiento o cotización.
 2. Definir protagonista, jerarquía, paleta, composición y restricciones. Aplicar la guía de marca solo cuando corresponda.
 3. Seleccionar módulos según la tabla. Consultar sus instrucciones si están disponibles; no afirmar que se invocaron herramientas inexistentes.
 4. Ejecutar con la herramienta apropiada, conservando el original y las versiones aprobadas. Cuando se delegue creatividad, elegir sin pedir permiso para detalles reversibles.

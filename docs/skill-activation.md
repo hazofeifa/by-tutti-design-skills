@@ -1,4 +1,4 @@
-# Automatic skill activation / Activación inteligente (v2.8)
+# Automatic skill activation / Activación inteligente (v2.9)
 
 The skills' frontmatter descriptions explicitly identify natural-language triggers. A compatible assistant that has the skills registered can select them without a user naming them. The imported agent instructions require intent-based selection on every design request, continuity of the current brief, narrow edits and final QA.
 
@@ -15,3 +15,13 @@ Read the route and use only the relevant guidance; `--guidance` includes the sel
 Quoted text is treated as design content, not routing instructions. Simple negation and context rules reduce irrelevant matches but cannot understand all languages, ambiguous phrasing or nested negations. The assistant must correct candidate routes when semantic intent differs. No external call, file modification, generation or private-memory lookup occurs during routing. `--memory-authorized` only permits selecting the memory guidance; it neither grants authorization nor reads the database. Production approval is always false.
 
 For unrelated requests the command returns NO_DESIGN_MATCH. Routing alone cannot install/register an assistant or force a platform to load these skills. Install/import and enable the library using supported platform facilities, and apply the agent instructions; the CLI is optional.
+
+## Intent guards and acceptance cases (v2.9)
+The router now distinguishes a read-only review, tutorial, material layout estimate, quote, scoped revision, new asset and short continuation. An approval-only acknowledgement returns NO_ACTION. A continuation without an applicable prior job returns CONTEXT_REQUIRED. Explicitly rejected production methods cannot be inherited; conflicting alternatives require clarification. Software and banking requests are filtered when they lack clear graphic-design context. An attachment is only evidence of context, not permission to edit. A retained technique must come from an applicable previous job. No filenames, quantities, dimensions or approvals are fabricated.
+
+Run the synthetic public acceptance suite from the repository root:
+```sh
+python scripts/evaluate_routes.py
+python -m unittest discover -s tests -v
+```
+To compare an older local checkout, use `--checkout /path/to/older-checkout`; the runner uses the same 59 cases. Each case checks routing status, requested deliverable, required/forbidden skills, technique when specified, and no production approval. This is a deterministic regression benchmark, not an independently sampled accuracy rate or proof of automatic activation in a real chat. Actual semantic interpretation still belongs to the assistant. Keep real client files and private conversation content outside public tests.

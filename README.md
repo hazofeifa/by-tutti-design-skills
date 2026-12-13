@@ -77,6 +77,10 @@ The 16th tool, `bytutti critique`, binds explicit digital gates and a manual des
 
 The 17th tool, `bytutti route`, proposes context-aware specialist routes from Spanish or English requests. All 18 skill descriptions now include natural-language activation triggers. See [automatic activation](docs/skill-activation.md). Installation and compatible assistant support are still required.
 
+## Version 2.9: intent-aware acceptance validation
+
+The router distinguishes read-only review, tutorial, material-only estimate, quote, scoped edit, new work and continuation. A public synthetic 59-case benchmark guards routing, exclusions and unknown techniques; it does not measure model accuracy. See [activation and acceptance](docs/skill-activation.md).
+
 ## Getting started
 
 1. Clone or download this repository.

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TECHNIQUES = {"dtf-textile", "dtf-uv", "sublimation", "paper-print", "printable-vinyl", "vinyl-cut", "laser-cut", "laser-engrave"}
 PRINT = {"dtf-textile", "dtf-uv", "sublimation", "paper-print", "printable-vinyl"}
 VECTOR = {"vinyl-cut", "laser-cut", "laser-engrave"}
-DELIVERABLES = {"concept", "mockup", "raster", "vector", "editable", "revision", "quote"}
+DELIVERABLES = {"concept", "mockup", "raster", "vector", "editable", "revision", "quote", "review", "tutorial", "material-estimate"}
 FEATURES = {
     "typography": "typography", "color": "color-management", "product": "product-design",
     "pattern": "pattern-design", "packaging": "packaging", "catalog": "brand-catalog",
@@ -150,6 +150,9 @@ def plan(job):
         add("print-ready","print dimensions/technique")
         add("color-management","print color review")
         add("product-design","printable area")
+    if d=="material-estimate":
+        add("product-design","piece dimensions and fit")
+        add("vinyl","material layout estimate")
     if techniques & {"vinyl-cut","printable-vinyl"} or "material" in job:
         add("vinyl","material/cut planning")
     if d=="quote" or "costs" in job:
@@ -159,15 +162,15 @@ def plan(job):
     for feature in job.get("features",[]):
         add(FEATURES[feature],"explicit feature: "+feature)
     checks=["skill_structure"]
-    if (d!="quote" and techniques & PRINT) or "print" in job or "print-preparation" in job.get("features",[]):
+    if (d not in {"quote","tutorial","material-estimate","review"} and (techniques & PRINT or "print-preparation" in job.get("features",[]))) or "print" in job:
         checks.append("print_target")
-    if d in {"raster","revision"} or "raster" in job or (d!="quote" and techniques & PRINT):
+    if d in {"raster","revision"} or "raster" in job or (d not in {"quote","tutorial","material-estimate","review"} and techniques & PRINT):
         checks.extend(["raster_inspection","alpha_review"])
     if d=="revision" or "revision" in job:
         checks.append("revision_comparison")
-    if d=="vector" or "svg" in job or (d!="quote" and techniques & VECTOR):
+    if d=="vector" or "svg" in job or (d not in {"quote","tutorial","material-estimate","review"} and techniques & VECTOR):
         checks.append("svg_preflight")
-    if "material" in job or "vinyl-cut" in techniques:
+    if "material" in job or d=="material-estimate" or (d!="tutorial" and "vinyl-cut" in techniques):
         checks.append("material_layout")
     if d=="quote" or "costs" in job or "costing" in job.get("features",[]):
         checks.append("batch_cost")
