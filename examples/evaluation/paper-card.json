@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "case_id": "paper-card",
+  "brief": "Tarjeta de 12 × 8 cm, texto breve y espacio de corte acordado.",
+  "profiles": [
+    "paper-print",
+    "editable"
+  ],
+  "requirements": {
+    "text": "Texto exacto del brief, sin glifos improvisados."
+  }
+}

@@ -45,6 +45,10 @@ Typography, color management, physical product adaptation, pattern design, packa
 
 A local coordinator plans the relevant selection of all 18 skills and optionally executes the eight existing tools, producing evidence, per-check states and manual review requirements. Start with [the coordinator guide](docs/coordinator.md) and three fictional runnable briefs. This is a deterministic CLI, not an automatically installed conversational AI agent.
 
+## Version 2.1: quality evaluation and regression
+
+An evidence-based evaluator with 17 combinable profiles, 19 criteria, 12 fictional reference cases, regression comparisons and scoped feedback validation. See [evaluation guide](docs/evaluation.md). The CLI does not inspect artwork or authenticate observations; physical approval is always separate.
+
 ## Getting started
 
 1. Clone or download this repository.

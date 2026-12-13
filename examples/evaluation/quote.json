@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "case_id": "quote",
+  "brief": "Presupuesto ficticio: 10 unidades, 1000 costo total incluyendo mano de obra, recargo de 30%.",
+  "profiles": [
+    "quote"
+  ],
+  "requirements": {
+    "costs": "Precio unitario 130, margen sobre venta 23,08%; no confundir recargo con margen."
+  }
+}

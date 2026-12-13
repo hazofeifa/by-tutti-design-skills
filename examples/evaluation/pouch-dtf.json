@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "case_id": "pouch-dtf",
+  "brief": "Cosmetiquera ficticia de 20 × 12,5 cm útiles, mascota ilustrada y nombre Ada; motivos pequeños delicados. DTF textil, fondo transparente.",
+  "profiles": [
+    "dtf-textile",
+    "reference",
+    "pattern"
+  ],
+  "requirements": {
+    "text": "Nombre exacto Ada; no añadir palabras.",
+    "style": "Trazos delicados, motivos pequeños y espaciados; evitar adornos pesados.",
+    "dimensions": "20 × 12,5 cm útiles, a 300 PPP: mínimo 2363 × 1477 px.",
+    "pattern": "Huellas, huesos y corazones distribuidos sin saturar ni competir con el nombre."
+  }
+}

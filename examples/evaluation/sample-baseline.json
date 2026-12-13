@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "case_fingerprint": "54175ae37553ac570318f83fc9e1af3cf38c035402e19de1d256ea63943c101a",
+  "artifact_id": "synthetic-baseline",
+  "observations": {
+    "alpha": {
+      "status": "PASS",
+      "evidence": "SIMULACIÓN de entrada: criterio supuesto conforme; no se inspeccionó arte."
+    },
+    "brief": {
+      "status": "PASS",
+      "evidence": "SIMULACIÓN de entrada: criterio supuesto conforme; no se inspeccionó arte."
+    },
+    "color": {
+      "status": "PASS",
+      "evidence": "SIMULACIÓN de entrada: criterio supuesto conforme; no se inspeccionó arte."
+    },
+    "composition": {
+      "status": "PASS",
+      "evidence": "SIMULACIÓN de entrada: criterio supuesto conforme; no se inspeccionó arte."
+    },
+    "dimensions": {
+      "status": "PASS",
+      "evidence": "SIMULACIÓN de entrada: criterio supuesto conforme; no se inspeccionó arte."
+    },
+    "pattern": {
+      "status": "PASS",
+      "evidence": "SIMULACIÓN de entrada: criterio supuesto conforme; no se inspeccionó arte."
+    },
+    "raster": {
+      "status": "PASS",
+      "evidence": "SIMULACIÓN de entrada: criterio supuesto conforme; no se inspeccionó arte."
+    },
+    "reference": {
+      "status": "PASS",
+      "evidence": "SIMULACIÓN de entrada: criterio supuesto conforme; no se inspeccionó arte."
+    },
+    "style": {
+      "status": "PASS",
+      "evidence": "SIMULACIÓN de entrada: criterio supuesto conforme; no se inspeccionó arte."
+    },
+    "text": {
+      "status": "PASS",
+      "evidence": "SIMULACIÓN de entrada: criterio supuesto conforme; no se inspeccionó arte."
+    }
+  }
+}

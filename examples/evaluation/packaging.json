@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "case_id": "packaging",
+  "brief": "Caja tipo regalo con medidas internas acordadas y cierre por pestaña.",
+  "profiles": [
+    "packaging"
+  ],
+  "requirements": {
+    "packaging": "Separar corte y doblez; confirmar prototipo antes de fabricar."
+  }
+}

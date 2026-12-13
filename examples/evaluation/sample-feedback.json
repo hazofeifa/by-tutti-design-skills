@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decisions": [
+    {
+      "id": "demo-1",
+      "scope": "order",
+      "scope_id": "fictional-order",
+      "status": "confirmed",
+      "rule": "Cambiar solo el color de una placa a lila.",
+      "evidence": "SIMULACIÓN de confirmación, no aprobación real.",
+      "supersedes": null
+    },
+    {
+      "id": "demo-2",
+      "scope": "brand",
+      "scope_id": "fictional-brand",
+      "status": "proposed",
+      "rule": "Preferir ornamentos finos para esta colección.",
+      "evidence": "SIMULACIÓN de propuesta pendiente.",
+      "supersedes": null
+    }
+  ]
+}

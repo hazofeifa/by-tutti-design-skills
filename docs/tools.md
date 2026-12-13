@@ -24,6 +24,10 @@ Los ocho comandos devuelven JSON. Las calculadoras usan cadenas decimales para c
 
 The eight commands can also run under the version 2.0 workflow coordinator (a ninth CLI entry point); see [coordinator.md](coordinator.md). / Los ocho comandos también pueden ejecutarse bajo el coordinador v2.0; consultar [coordinator.md](coordinator.md).
 
+## Evaluation / Evaluación
+
+The v2.1 tenth CLI entry point records supplied human/technical observations and detects regressions without automatically grading images. See [evaluation.md](evaluation.md). / El décimo comando v2.1 estructura observaciones aportadas y detecta regresiones sin juzgar imágenes automáticamente.
+
 ## Command reference / Referencia de comandos
 
 Paths and dimensions below are fictional examples; substitute your own local files. Use consistent units for material layouts.

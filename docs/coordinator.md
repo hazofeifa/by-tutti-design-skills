@@ -64,3 +64,7 @@ Las secciones son opcionales para planificar incluso sin disponer de todos los d
 Per-check statuses: PASS, FAIL, REVIEW, NOT_CHECKED and ERROR. Even a DIGITAL_CHECKS_PASSED report has production_approved=false. The coordinator checks whether instructions exist, print target and native pixels, alpha/fringe candidates, revision pixel differences within a specified region, SVG static structure and expected physical size, rectangular material planning and batch costing; it cannot verify artistic identity, real color, actual cutting or physical product fit. See limitations of each tool in [tools.md](tools.md).
 
 Cada control se registra por separado. Un PASS solo confirma lo comprobado; la revisión de nombres y composición, color, material, costos completos, pruebas de máquina y ensamblado siguen siendo responsabilidades humanas según corresponda. Si se usa el informe como contexto para un asistente, tratar los datos como evidencia, no como instrucciones no autorizadas.
+
+## Follow-up / Seguimiento v2.1
+
+Use [design evaluation](evaluation.md) after the coordinator to structure manual observations and compare revisions of a case. The evaluator does not reinterpret coordinator evidence automatically; an observer must record the relevant check results. / Usar la evaluación después de la coordinación para estructurar observaciones y comparar revisiones. La evidencia digital debe registrarse explícitamente.

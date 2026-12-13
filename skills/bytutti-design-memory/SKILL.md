@@ -18,5 +18,9 @@ Brief actual, guía aprobada, versiones accesibles y correcciones explícitas. C
 
 Consultar [plantilla de decisiones](references/decision-log.md).
 
+## Registro estructurado (v2.1)
+Si está disponible el repositorio completo, `python -m tools.design_evaluation feedback decisiones.json` valida estructura, alcance y reemplazos explícitos; no crea memoria ni aplica reglas. Mantener decisiones reales fuera del repositorio público. Solo considerar reglas confirmadas y pertinentes al trabajo actual; resolver contradicciones, sin promocionar excepciones de pedido a requisitos globales.
+
 ## Aceptación
 Cada aprendizaje tiene alcance y evidencia; decisiones aprobadas se preservan; solicitud actual prevalece; ningún dato privado se publica sin autorización específica.
+

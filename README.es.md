@@ -43,6 +43,10 @@ Tipografía, gestión del color, adaptación de productos físicos, patrones, em
 
 Un coordinador local selecciona las instrucciones pertinentes de las 18 skills y ejecuta de forma opcional las ocho herramientas existentes, con evidencia, estados y pendientes de revisión. Consultar [la guía del coordinador](docs/coordinator.md) y tres briefs ficticios ejecutables. Es un comando determinista, no un agente conversacional instalado.
 
+## Versión 2.1: evaluación y mejora continua
+
+Evaluador basado en evidencia con 17 perfiles combinables, 19 criterios, 12 casos ficticios, detección de regresiones y validación de correcciones con alcance. Ver [guía de evaluación](docs/evaluation.md). No inspecciona arte por sí mismo ni autentica observaciones; la aprobación física permanece separada.
+
 ## Uso
 
 1. Cloná o descargá el repositorio.

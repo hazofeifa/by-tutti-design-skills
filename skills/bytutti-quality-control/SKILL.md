@@ -33,6 +33,9 @@ Cuando corresponda, añadir las pruebas de tipografía, color, adaptación físi
 ## Informe coordinado
 Si está disponible la copia completa del repositorio, `python -m tools.design_workflow brief.json --run` recoge evidencia de los controles planificados. Solo PASS confirma la comprobación digital correspondiente; los estados ERROR, FAIL, REVIEW y NOT_CHECKED requieren corrección o revisión. Incluso DIGITAL_CHECKS_PASSED no implica aprobación física. Integrar manualmente los controles visuales, del proveedor y las pruebas reales.
 
+## Evaluación reproducible (v2.1)
+Cuando exista un caso local, usar `python -m tools.design_evaluation plan caso.json` para seleccionar criterios y `evaluate caso.json observaciones.json --baseline anterior.json` para contrastar versiones del mismo caso. Registrar evidencia real por criterio, incluido el informe técnico pertinente; omisiones son NOT_CHECKED. No usar un promedio para ocultar defectos. Una regresión de PASS a NOT_CHECKED exige recuperar evidencia; REVIEW_PASSED solo refleja observaciones aportadas y no autoriza producción. Ver `docs/evaluation.md` en la copia completa.
+
 ## Aceptación
 Estados sustentados con evidencia, defectos críticos corregidos o declarados y revisión física distinguida de revisión digital. No usar una puntuación global como sustituto de controles esenciales.
 

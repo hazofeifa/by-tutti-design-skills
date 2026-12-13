@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 — 2026-12-13
+
+- Added the tenth local CLI entry point: evidence-based quality rubric, 17 combinable profiles, 19 criteria and 12 fictional reference cases.
+- Added case fingerprints, explicit missing evidence, failure and regression comparisons; no averaged score or physical approval.
+- Added scoped feedback validation with confirmed/proposed/retired records and same-scope supersession. No automatic memory or learning.
+- Added bilingual guide, synthetic assessments and 20 new tests.
+
 ## 2.0.0 — 2026-12-13
 
 - Added a local deterministic coordinator with structured brief validation, selection of all 18 skills, optional guidance bodies and orchestration of the eight existing tools.

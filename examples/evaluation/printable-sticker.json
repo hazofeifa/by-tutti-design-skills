@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "case_id": "printable-sticker",
+  "brief": "Sticker impreso, contorno y margen de corte definidos por proveedor.",
+  "profiles": [
+    "printable-vinyl"
+  ],
+  "requirements": {
+    "dimensions": "Confirmar sangrado y línea de corte según proveedor."
+  }
+}

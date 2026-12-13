@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "case_id": "uv-label",
+  "brief": "Etiqueta DTF UV 6 × 3 cm para superficie rígida, nombre ficticio Vera.",
+  "profiles": [
+    "dtf-uv"
+  ],
+  "requirements": {
+    "dimensions": "Confirmar 6 × 3 cm, margen del proveedor y superficie."
+  }
+}
