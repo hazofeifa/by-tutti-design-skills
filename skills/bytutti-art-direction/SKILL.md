@@ -1,6 +1,6 @@
 ---
 name: bytutti-art-direction
-description: "Coordina proyectos de diseño gráfico, personalización y producción. Usar al recibir briefs, pedidos de clientes, referencias visuales, revisiones o solicitudes de arte final; selecciona las skills necesarias."
+description: "Coordina proyectos de diseño gráfico, personalización y producción. Usar al recibir briefs, pedidos de clientes, referencias visuales, revisiones o solicitudes de arte final; selecciona las skills necesarias. Activar automáticamente ante cualquier encargo de diseño de productos, incluso coloquial, imagen adjunta con solicitud o continuidad de un diseño; no ante tareas ajenas."
 ---
 
 # art-direction
@@ -9,6 +9,8 @@ description: "Coordina proyectos de diseño gráfico, personalización y producc
 Identificar producto y área imprimible real, objetivo, audiencia, técnica, referencias autorizadas, texto exacto, formato de salida y elementos aprobados. Distinguir dimensiones del producto y del arte. Si falta un dato imprescindible para un arte final, preguntar; si solo se solicita una propuesta, trabajar con una suposición reversible y declararla.
 
 ## Flujo
+Interpretar intención y contexto actual; seleccionar únicamente especialistas necesarios, no pedir sus nombres. Usar el enrutador `bytutti route` si existe. Distinguir creación, revisión, cotización y salida final.
+
 1. Clasificar el entregable: concepto, mockup, arte final, editable o revisión.
 2. Definir protagonista, jerarquía, paleta, composición y restricciones. Aplicar la guía de marca solo cuando corresponda.
 3. Seleccionar módulos según la tabla. Consultar sus instrucciones si están disponibles; no afirmar que se invocaron herramientas inexistentes.

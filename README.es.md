@@ -71,6 +71,10 @@ La herramienta 15, `bytutti memory`, guarda decisiones aprobadas en SQLite priva
 
 La herramienta 16, `bytutti critique`, vincula controles medibles y rúbrica artística manual al archivo exacto, detecta modificaciones fuera de zonas permitidas y compara regresiones y métricas. Ver [guía de evaluación](docs/advanced-critique.md). No automatiza el juicio estético ni aprueba producción.
 
+## Versión 2.8: activación inteligente
+
+La herramienta 17, `bytutti route`, propone rutas de especialistas según la intención del pedido en español o inglés. Las 18 skills contienen disparadores naturales; un asistente compatible debe interpretar el contexto y activar solo las necesarias. Ver [activación automática](docs/skill-activation.md).
+
 ## Uso
 
 1. Cloná o descargá el repositorio.

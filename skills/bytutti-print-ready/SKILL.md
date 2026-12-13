@@ -1,6 +1,6 @@
 ---
 name: bytutti-print-ready
-description: "Prepara y verifica artes finales para DTF textil, DTF UV, sublimación, vinil imprimible e impresión en papel. Usar ante solicitudes de archivos imprimibles, dimensiones físicas, PPP, sangrado, perfiles o transparencias."
+description: "Prepara y verifica artes finales para DTF textil, DTF UV, sublimación, vinil imprimible e impresión en papel. Usar ante solicitudes de archivos imprimibles, dimensiones físicas, PPP, sangrado, perfiles o transparencias. Activar ante listo para imprimir, alta resolución para producción, DTF, sublimación, PPP, área útil o fondo transparente para estampado."
 ---
 
 # print-ready
@@ -9,6 +9,8 @@ description: "Prepara y verifica artes finales para DTF textil, DTF UV, sublimac
 Técnica, medidas finales del arte y área útil, resolución objetivo, sustrato, requisitos de proveedor, formato y fondo. Confirmar instrucciones de espejo, sangrado y color según el proceso; no universalizarlas.
 
 ## Flujo
+Recibir arte y dimensiones, identificar técnica incierta y ejecutar comprobaciones disponibles antes de entregar.
+
 1. Calcular dimensiones mínimas: ceil(cm / 2.54 × PPP), por eje. Calcular PPP efectivo con los píxeles nativos y las dimensiones finales. No confundir metadatos PPP con detalle real ni el PPP de imagen con resolución del dispositivo (DPI).
 2. Comprobar proporción y decidir con el usuario si un cambio significativo requiere recorte, expansión o márgenes. No deformar.
 3. Examinar resolución, transparencia, defectos de borde, legibilidad, perfil de color y detalles mínimos reproducibles según la técnica. Inspeccionar el archivo exportado, no únicamente una vista previa.

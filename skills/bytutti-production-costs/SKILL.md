@@ -1,6 +1,6 @@
 ---
 name: bytutti-production-costs
-description: "Calcula costos de productos personalizados, lotes, materiales, desperdicio, mano de obra, recargo y margen para cotizaciones de impresión, vinil, láser o packaging. Usar al estimar consumo, costos unitarios, rentabilidad o precio de venta."
+description: "Calcula costos de productos personalizados, lotes, materiales, desperdicio, mano de obra, recargo y margen para cotizaciones de impresión, vinil, láser o packaging. Usar al estimar consumo, costos unitarios, rentabilidad o precio de venta. Activar ante cuánto cobrar, costo de material, mano de obra, presupuesto, recargo o precio de venta de productos personalizados."
 ---
 
 # production-costs
@@ -9,6 +9,8 @@ description: "Calcula costos de productos personalizados, lotes, materiales, des
 Cantidad, moneda común, precios de insumos y empaque, consumo real o estimado, unidades de compra, sobrante reutilizable, desperdicio, tiempos y mano de obra, costos indirectos aplicables, impuestos/comisiones si corresponden y método de fijación de precio. No asumir precios, porcentajes ni impuestos del negocio.
 
 ## Flujo
+No activar generación para una cotización pura; incluir mano de obra e indirectos y distinguir margen de recargo.
+
 1. Calcular consumo por técnica con medidas útiles, separación y rendimiento comprables; distinguir material comprado, usado, reserva, desperdicio y sobrante reutilizable. Si un sobrante se aprovecha posteriormente, separar flujo de caja y criterio de asignación de costo.
 2. Incluir producto base, transporte atribuible, insumos por color y empaque, consumibles, mano de obra y gastos indirectos. Evitar duplicar un componente ya incluido; incluir mano de obra aunque la realice el propietario si corresponde al método de costos.
 3. Separar costo del lote C, costo unitario c=C/n, recargo m sobre costo y precio objetivo c×(1+m). Si se pide margen sobre venta g, precio objetivo c/(1-g), con 0≤g<1, no confundir ambos porcentajes.

@@ -1,6 +1,6 @@
 ---
 name: bytutti-image-restoration
-description: "Restaura imágenes, elimina fondos y limpia bordes para personalización, DTF, sublimación y otros usos. Usar ante halos, cuadrículas falsas, recortes, baja resolución, máscaras o fondo transparente."
+description: "Restaura imágenes, elimina fondos y limpia bordes para personalización, DTF, sublimación y otros usos. Usar ante halos, cuadrículas falsas, recortes, baja resolución, máscaras o fondo transparente. Activar ante sin fondo, HD, quita fondo, se ve pixelado, borde blanco, halo o extraer elementos para imprimir."
 ---
 
 # image-restoration
@@ -9,6 +9,8 @@ description: "Restaura imágenes, elimina fondos y limpia bordes para personaliz
 Original disponible, sujeto que debe conservarse, fondo a retirar, técnica y tamaño final. Mantener intacta una copia.
 
 ## Flujo
+Usar restauración no destructiva; respetar blancos interiores y transferir a impresión si se requiere arte final.
+
 1. Inspeccionar resolución nativa, modo de color, alfa, compresión y defectos visibles. Distinguir contenido blanco interno de fondo externo; no eliminar todo blanco indiscriminadamente.
 2. Usar edición con máscara o herramienta apropiada para aislar el sujeto. Refinar bordes sin mutilar detalles finos; revisar pelo, trazos, extremos y cavidades.
 3. Cuando el original tiene baja resolución, restaurar lo recuperable y declarar si hubo reconstrucción o remuestreo. No inventar precisión ni recuperar información inexistente.

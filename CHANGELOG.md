@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.0 — 2026-12-13
+
+- Added explainable bilingual natural-language routing and optional orchestration candidate creation.
+- Updated triggers and contextual handoffs across 18 skills; short follow-ups, scoped revisions, negation and missing requirements are handled conservatively.
+- Added automatic selection regression tests and installation guidance. No background agents or automatic platform registration.
+
 ## 2.7.0 — 2026-12-13
 
 - Added local evidence-bound advanced visual critique, explicit digital gates and manual visual rubric.

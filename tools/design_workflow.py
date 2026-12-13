@@ -23,6 +23,7 @@ FEATURES = {
     "restoration": "image-restoration", "generation": "image-generation",
     "memory": "design-memory", "trends": "design-trends", "costing": "production-costs",
     "mockup": "mockups", "creative": "creative-design",
+    "print-preparation": "print-ready", "vector-preparation": "vector-laser", "vinyl-preparation": "vinyl",
 }
 ORDER = ("art-direction","design-memory","design-trends","creative-design","product-design",
          "packaging","typography","pattern-design","color-management","brand-catalog",
@@ -145,7 +146,7 @@ def plan(job):
         add("image-generation","targeted revision")
     if d=="vector" or "svg" in job or techniques & {"laser-cut","laser-engrave"}:
         add("vector-laser","vector/laser geometry")
-    if techniques & PRINT or "print" in job:
+    if techniques & PRINT or "print" in job or "print-preparation" in job.get("features",[]):
         add("print-ready","print dimensions/technique")
         add("color-management","print color review")
         add("product-design","printable area")
@@ -158,7 +159,7 @@ def plan(job):
     for feature in job.get("features",[]):
         add(FEATURES[feature],"explicit feature: "+feature)
     checks=["skill_structure"]
-    if (d!="quote" and techniques & PRINT) or "print" in job:
+    if (d!="quote" and techniques & PRINT) or "print" in job or "print-preparation" in job.get("features",[]):
         checks.append("print_target")
     if d in {"raster","revision"} or "raster" in job or (d!="quote" and techniques & PRINT):
         checks.extend(["raster_inspection","alpha_review"])

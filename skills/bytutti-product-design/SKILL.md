@@ -1,6 +1,6 @@
 ---
 name: bytutti-product-design
-description: "Adapta diseños personalizados a productos físicos como tazas, vasos, botellas, textiles, cartucheras, llaveros y placas. Usar al definir zona imprimible, escala, orientación, curvatura, costuras, plantilla o colocación de un arte."
+description: "Adapta diseños personalizados a productos físicos como tazas, vasos, botellas, textiles, cartucheras, llaveros y placas. Usar al definir zona imprimible, escala, orientación, curvatura, costuras, plantilla o colocación de un arte. Activar ante cosmetiquera, camisa, taza, botella, llavero, dimensiones o adaptación a una superficie."
 ---
 
 # product-design
@@ -9,6 +9,8 @@ description: "Adapta diseños personalizados a productos físicos como tazas, va
 Fotografía o ficha autorizada, producto y variante exactos, dimensiones medidas, superficie útil real, técnica, orientación, plantilla del proveedor y elementos físicos que deben permanecer visibles. Distinguir tamaño externo del área de producción.
 
 ## Flujo
+Dar área útil, orientación y restricciones de fabricación a especialistas; no inventar medidas.
+
 1. Identificar geometría: plana, cilíndrica, cónica, irregular o textil deformable. Confirmar zona útil, costuras, asas, cremalleras, bordes, tapas, agujeros y tolerancias de máquina.
 2. Si existe plantilla de producción verificada, usarla. Si no existe, medir el área útil; para cilindro ideal, estimar perímetro como π × diámetro medido, solo como punto de partida; no tratarlo como ancho útil sin márgenes y restricciones. No aplicar fórmula cilíndrica a formas cónicas o irregulares.
 3. Definir posición del punto focal, cara frontal, dirección de lectura, área segura y límites; evitar cortes de nombres o detalles. Adaptar proporción sin deformar. Para objetos curvos, separar el arte plano de su representación en mockup.
