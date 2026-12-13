@@ -32,3 +32,6 @@ Si el agente entrega un paquete de orquestación, conservar el contexto común (
 ## Aceptación
 Cada aprendizaje tiene alcance y evidencia; decisiones aprobadas se preservan; solicitud actual prevalece; ningún dato privado se publica sin autorización específica.
 
+
+## Aprendizaje continuo v2.10
+Ante retroalimentación, separar ajuste puntual del pedido, indicio recurrente y preferencia duradera explícita. Si hay almacenamiento privado autorizado y toolkit actual, habilitar `memory learning-init` una vez; registrar observaciones mínimas con `feedback`, revisar candidatos con `learning-review`, y crear propuesta con `learning-stage` solo después de revisar evidencia y alcance. Dos pedidos distintos coincidentes del mismo producto/técnica o una preferencia permanente explícita permiten proponer; no confirman. `learning-provenance` muestra fuentes; una aprobación explícita del valor y alcance permite `approve`. Si hay contradicción o evidencia reciente, no reutilizar ni forzar la aprobación. El brief actual gana. No registrar datos de clientes ni afirmar acceso persistente si no existe.

@@ -56,3 +56,6 @@ Si está disponible, usar `bytutti critique inspect/template/assess/compare` par
 ## Aceptación
 Estados sustentados con evidencia, defectos críticos corregidos o declarados y revisión física distinguida de revisión digital. No usar una puntuación global como sustituto de controles esenciales.
 
+
+## Retroalimentación para diseño futuro (v2.10)
+Tras la revisión, separar hallazgo técnico, criterio estético del pedido y corrección confirmada por el usuario. Un PASS técnico o aprobación de un diseño no confirma una regla permanente. Si el usuario autoriza almacenamiento privado, pasar observaciones mínimas a design-memory; no cambiar silenciosamente la guía global.

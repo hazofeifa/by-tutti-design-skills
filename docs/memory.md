@@ -66,3 +66,34 @@ The query order must be null or equal to the orchestration case ID; supplied tec
 - CLI commands print JSON to stdout; reports may contain private rules, scope IDs and evidence. Do not publish these outputs or DB files. All public examples are fictional.
 - No new dependencies or API key required; no network calls. No direct integration with ChatGPT's persistent memory or other chats. To use another device, deliberately transfer a private backup and select it with --db.
 - The tool records evidence of user-reported decisions, not model fine-tuning or automatic creative learning.
+
+## Continuous learning / Aprendizaje continuo (v2.10)
+
+Enable the additive learning extension explicitly on a private database (after making a private backup if it already contains real data). Existing v1 decisions and events are untouched; the base schema version remains 1. New databases also require this opt-in. Use the current toolkit for all writes: older versions do not enforce stale-learning approval guards.
+
+```bash
+bytutti memory learning-init
+bytutti memory feedback examples/memory/feedback-1.json
+bytutti memory feedback examples/memory/feedback-2.json
+bytutti memory learning-review fictional-brand
+# Copy the current candidate_id from the report, review its actual source,
+# and provide a fresh identifier for the proposed memory rule.
+bytutti memory learning-stage fictional-brand CANDIDATE_SHA256 demo-strokes
+bytutti memory learning-provenance demo-strokes
+# Only when the user explicitly confirms the scope/value:
+bytutti memory approve demo-strokes --evidence "Actual explicit approval of this exact scope and value"
+bytutti memory learning-history fictional-brand
+```
+
+Feedback is a **user-reported observation**, not a rule or an authorization to store customer data. The strict JSON fields are schema_version (1), id, case_id, brand_id, product, technique, key, value, kind, reuse, evidence. IDs are non-sensitive; product and technique can be null. Record the intended correction or accepted criterion as value, not the unwanted error. Use minimal evidence or a private reference, not full chats, client names, photos, invoice data or credentials.
+
+| Classification | Meaning |
+|---|---|
+| order-only | A one-off correction or approval. Never generalized. |
+| potential | A correction/approval explicitly selected for learning review; requires matching value across at least two distinct cases with known product and technique. |
+| explicit | A reported, explicitly enduring preference; kind must be preference. Can propose even with one case or a broad brand scope if truly requested. |
+| rejection | A reported objection to reuse of the value; flagged as conflicting evidence. No automatic deletion. |
+
+Only the latest reusable observation per case and exact selector counts; multiple attempts in a single order cannot inflate support. Compare exact brand, product, technique and rule key; competing values or matching-value rejection block a candidate. A known active different rule requires an explicitly named supersedes ID; multiple active rules require manual review. No global rules are generated. One proposal is staged per evidence fingerprint. New evidence or changed active decisions invalidate a stale candidate or pending approval. Provenance retrieves the exact supporting private observations. An explicitly approved durable instruction can provide approval evidence without asking again if scope and value were already authorized; ordinary approval of an individual design cannot.
+
+Candidate statuses are READY_FOR_REVIEW, INSUFFICIENT_EVIDENCE, CONFLICT_REVIEW, REPLACEMENT_REVIEW, ALREADY_CONFIRMED and STAGED. Staging is a proposal, not confirmation. If feedback conflicts, reconcile it with the user and use the existing explicit decision workflow when a durable choice has actually been made. Retain rejected/obsolete proposals as history. The current brief and locked elements still prevail at recall. The extension is local, optional, unencrypted, not model training and not a background listener. No private state is published or retrieved from other chats automatically.

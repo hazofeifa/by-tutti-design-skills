@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.10.0 — 2026-12-13
+
+- Add opt-in private feedback ledger, scope-aware evidence review, candidate fingerprints, proposal staging and provenance.
+- Distinct case evidence, conflict detection, explicit durable preference, no automatic promotion and stale-approval guards.
+- Keep existing SQLite decisions intact; add fictional examples and regression tests.
+
 ## 2.9.0 — 2026-12-13
 
 - Separate read-only review, tutorial and material estimate from artwork creation, quote and revision.

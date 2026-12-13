@@ -81,6 +81,10 @@ The 17th tool, `bytutti route`, proposes context-aware specialist routes from Sp
 
 The router distinguishes read-only review, tutorial, material-only estimate, quote, scoped edit, new work and continuation. A public synthetic 59-case benchmark guards routing, exclusions and unknown techniques; it does not measure model accuracy. See [activation and acceptance](docs/skill-activation.md).
 
+## Version 2.10: evidence-led continuous learning
+
+The optional private memory extension groups reported corrections and approvals by distinct case, detects conflicting evidence, and stages only scoped proposals. Explicit approval remains mandatory; no automatic model training or access to previous chats. See [learning workflow](docs/memory.md).
+
 ## Getting started
 
 1. Clone or download this repository.
