@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "deliverable": "vector",
+  "techniques": ["laser-cut"],
+  "features": ["packaging", "product"],
+  "svg": {"file": "cut-demo.svg", "width_mm": 100, "height_mm": 50, "tolerance_mm": 0.1}
+}

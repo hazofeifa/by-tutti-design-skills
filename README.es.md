@@ -39,6 +39,10 @@ Ocho comandos Python para inspección raster, análisis de alfa y posibles resid
 
 Tipografía, gestión del color, adaptación de productos físicos, patrones, empaques y costos de producción amplían las 12 skills originales. Cada módulo incorpora referencias y dirección artística las selecciona cuando corresponde. Ver [flujos combinados](docs/workflows.md) para ejemplos ficticios.
 
+## Versión 2.0: sistema integral de diseño
+
+Un coordinador local selecciona las instrucciones pertinentes de las 18 skills y ejecuta de forma opcional las ocho herramientas existentes, con evidencia, estados y pendientes de revisión. Consultar [la guía del coordinador](docs/coordinator.md) y tres briefs ficticios ejecutables. Es un comando determinista, no un agente conversacional instalado.
+
 ## Uso
 
 1. Cloná o descargá el repositorio.

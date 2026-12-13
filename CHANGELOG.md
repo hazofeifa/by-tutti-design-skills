@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0 — 2026-12-13
+
+- Added a local deterministic coordinator with structured brief validation, selection of all 18 skills, optional guidance bodies and orchestration of the eight existing tools.
+- Added per-check evidence and statuses, aggregate blocking/review rules, safe relative-file handling and explicit manual review with no production approval.
+- Added runnable fictional raster, SVG and quote briefs and synthetic fixture generation; bilingual coordinator documentation and regression tests.
+- No external AI agent, generation engine, network requests or physical approval claimed.
+
 ## 1.3.0 — 2026-12-13
 
 - Added six specialized skills: typography, color management, physical product design, pattern design, packaging and production costing (18 total).
