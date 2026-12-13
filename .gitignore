@@ -11,3 +11,13 @@ build/
 dist/
 *.egg-info/
 .installed-test/
+# Local design memory must never be committed.
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+*.sqlite-wal
+*.sqlite3-wal
+*.sqlite-shm
+*.sqlite3-shm
+private-memory/

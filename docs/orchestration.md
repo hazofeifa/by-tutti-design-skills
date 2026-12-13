@@ -81,3 +81,7 @@ For a correction request, use kind revise, result as a text description of the i
 Valid commands exit 0 even if technical checks report BLOCKED or REVIEW_REQUIRED; inspect the JSON status. Invalid input exits 2. Missing or invalid assets cannot unlock final review. The journal is replayed on every command to check dependencies and fingerprints; SHA-256 detects incompatible packets and ordinary file changes, but is not a signature or security audit trail. Do not trust a journal that someone could manually rewrite. Journal limits: 120 events, 2 MB; three correction requests. Commands do not write files themselves, execute user-provided shell instructions, or send data externally.
 
 All state snapshots and reports are private local working materials. Do not upload real customer data, report file paths, licensed artwork or private costs to public GitHub. The repo contains only synthetic examples and tests. Every physical sample, visual observation and delivery still requires actual review.
+
+## Local memory integration (v2.6)
+
+When the job explicitly includes memory, [private memory](memory.md) can generate an advisory packet for the ready design-memory role. This does not change the immutable brief or complete the role. Only confirmed matching rules are recalled; report conflicts and current requirements.

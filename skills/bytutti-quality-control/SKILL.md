@@ -45,6 +45,9 @@ Usar `tools.visual_inspector` para métricas de distribución y OCR local cuando
 ## Revisión cruzada v2.5
 Si recibís un paquete del orquestador, revisar el contexto fijo y resultados upstream. Registrar cada criterio requerido con evidencia real; no completar con FAIL o NOT_CHECKED. Si un defecto procede de una etapa anterior, solicitar corrección acotada a un cambio permitido. Repetir controles técnicos si cambia el archivo. El estado de revisión completada es un registro de observaciones, no aprobación de producción.
 
+## Retroalimentación v2.6
+Después de revisión real, distinguir un defecto del pedido, una excepción y una preferencia duradera. Proponer un aprendizaje con evidencia y ámbito mínimo; no confirmar ni generalizar por un PASS técnico o una sola corrección sin autorización explícita. No publicar el registro privado.
+
 ## Aceptación
 Estados sustentados con evidencia, defectos críticos corregidos o declarados y revisión física distinguida de revisión digital. No usar una puntuación global como sustituto de controles esenciales.
 

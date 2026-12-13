@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.0 — 2026-12-13
+
+- Added private local SQLite design memory with explicit proposal, approval, retirement and atomic supersession.
+- Added scoped recall, deterministic priority, conflict detection, current-brief overrides, event history and optional orchestration packet.
+- Added fictional examples, privacy documentation and regression tests. No automatic model training, chat synchronization or public memory export.
+
 ## 2.5.0 — 2026-12-13
 
 - Added replayable, local skill orchestration with a dependency graph, immutable context, typed handoffs and stale packet detection.

@@ -63,6 +63,10 @@ Instalar herramientas Python mediante pip o el instalador multiplataforma; impor
 
 La herramienta 14, `bytutti orchestrate`, crea un grafo dinámico, comparte contexto y contratos, rechaza recepciones obsoletas, coordina correcciones acotadas, registra evidencia técnica y exige revisión final manual. Ver [orquestación](docs/orchestration.md). No ejecuta agentes autónomos ni aprueba producción.
 
+## Versión 2.6: memoria evolutiva
+
+La herramienta 15, `bytutti memory`, guarda decisiones aprobadas en SQLite privado, recupera reglas según alcance, detecta conflictos e integra la memoria al orquestador sin alterar el brief. Ver [guía de memoria](docs/memory.md). No entrena modelos ni sincroniza chats automáticamente.
+
 ## Uso
 
 1. Cloná o descargá el repositorio.
