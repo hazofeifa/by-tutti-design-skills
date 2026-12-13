@@ -9,7 +9,7 @@ description: "Audita resultados gráficos y arte final antes de entregar: fideli
 Brief, referencias autorizadas, elementos aprobados, archivo final real, técnica y requisitos. Distinguir inspección de archivo, revisión visual y prueba física.
 
 ## Flujo
-Verificar evidencias y correcciones, utilizar critique si está disponible y no presentar PASS sin pruebas reales.
+Verificar evidencias y correcciones, utilizar critique si está disponible y no presentar PASS sin pruebas reales. Para una instalación completa, verificar la presencia de las 18 skills esperadas con el validador; una traza de activación no acredita ejecución.
 
 1. Comparar texto, nombres, acentos, composición, estilo, dimensiones y cambios solicitados. Revisar zonas bloqueadas y elementos no pedidos.
 2. Examinar a tamaño real y miniatura. Comprobar legibilidad, jerarquía, recortes, anomalías anatómicas, deformaciones, halos y detalles críticos.

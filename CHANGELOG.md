@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.12.0 — 2026-12-13
+
+- Phase 11: fix purpose-scoped negation, packaging/composition requests, first-person tutorials, export-only intent and repository-maintenance exclusions.
+- Reject generic negated DTF inheritance, distinguish read-only exports and provide deterministic routing traces with detected, rejected and inherited techniques.
+- Validate the complete canonical set of 18 skills, reporting missing and unexpected entries.
+- Expand fictional acceptance benchmark from 59 to 94 cases and add 10 regression tests; all 94 cases pass locally (73 passed on v2.11.0 against the same expanded benchmark). No model-accuracy or production claim.
+
 ## 2.11.0 — 2026-12-13
 
 - Add six reusable identity profiles, private custom-profile validation and compatible creative planning.

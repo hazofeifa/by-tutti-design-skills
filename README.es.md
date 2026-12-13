@@ -103,3 +103,7 @@ La licencia MIT cubre las instrucciones y el código del proyecto, no los derech
 
 ## Versión 2.11: identidad visual reutilizable
 La herramienta 18, `bytutti identity`, propone seis perfiles, valida perfiles locales privados, orienta sobre contraste y audita la consistencia declarada de colecciones. Conserva el brief y protege las ediciones puntuales. Ver [guía de identidad](docs/identity.md). Los perfiles son propuestas genéricas, no identidad oficial ni aprobación de producción.
+
+## Versión 2.12: activación contextual e integridad
+
+La fase 11 separa ausencia de fondo y rechazo de técnica, reconoce troqueles y composiciones, distingue tutoriales y exportaciones, y evita activar diseño durante mantenimiento del repositorio. La traza explica las técnicas detectadas, rechazadas y heredadas. El validador exige las 18 skills esperadas. El banco ficticio se amplía a 94 casos; ver [activación y pruebas](docs/skill-activation.md). No equivale a un modelo semántico ni a agentes autónomos.

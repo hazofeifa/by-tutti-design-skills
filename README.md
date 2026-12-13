@@ -109,3 +109,7 @@ Originally developed from By Tutti's practical graphic-design and personalized-p
 
 ## Version 2.11: reusable visual identity
 The 18th tool, `bytutti identity`, proposes six compatible style profiles, validates private local profiles, reports palette contrast cues and audits declared collection consistency. Creative planning retains the exact brief and protected edits. See [identity guide](docs/identity.md). Generic profiles are not approved brand assets or production guarantees.
+
+## Version 2.12: contextual routing and integrity
+
+Phase 11 strengthens bilingual intent routing: separate missing backgrounds from rejected production methods, handle troqueles and compositions, distinguish tutorials and exports, and skip repository maintenance. Routing traces explain detected, rejected and inherited techniques. The validator now requires all 18 expected skills. The expanded synthetic benchmark has 94 cases; see [activation and acceptance](docs/skill-activation.md). It is not a semantic model or autonomous agent.
