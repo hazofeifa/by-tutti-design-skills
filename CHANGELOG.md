@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0 — 2026-12-13
+
+- Added platform-independent Python wheel packaging, unified `bytutti` CLI for 13 tools, bundled 18 skill resources and portable agent profile.
+- Added safe skill ZIP/export commands, individual import ZIPs, MIT license and checksum manifest; cross-platform isolated installer and release builder.
+- Added GitHub Actions CI matrix and tagged-release workflow plus 16 distribution/installer tests. Local Linux installation validated; remote CI results are separate. No automatic assistant registration or API activation.
+
 ## 2.3.0 — 2026-12-13
 
 - Added creative engine CLI: structured print briefs, three composition templates, optional consent-gated image generation/edit adapter, protected equal-size raster merge, proportional fitting and integrated audit.

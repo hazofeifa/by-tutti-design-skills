@@ -21,3 +21,8 @@
 - Abrí un pull request explicando el cambio y sus consideraciones de privacidad y licencia.
 - No compartás datos de clientes, fotografías, diseños privados, credenciales ni recursos sin derecho de distribución.
 - Las contribuciones se realizan bajo la licencia MIT del repositorio.
+
+
+## Distribution and releases
+
+Run `python -m unittest discover -s tests -v` and `python -m tools.distribution doctor` before a PR. Update `tools/_version.py` and CHANGELOG.md together for a versioned release; build locally with `python scripts/build_release.py dist/release` (new directory). Only maintainers should create matching release tags. Keep generated wheels, build directories, customer files and secrets out of commits. The CI matrix tests the installed package as well as source.

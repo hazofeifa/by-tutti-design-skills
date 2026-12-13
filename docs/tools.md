@@ -36,6 +36,10 @@ Version 2.2 adds two CLI entry points: local visual layout/OCR inspection and mu
 
 Version 2.3 adds the thirteenth CLI, a complete local creative plan, protected edit, fit and audit flow with opt-in generation. See [creative-engine.md](creative-engine.md). / Añade planificación, edición protegida, adaptación y auditoría con generación opcional.
 
+## Unified CLI / Comando unificado
+
+Version 2.4 packages all 13 existing commands under `bytutti` and includes the skill resources. See [install.md](install.md). / v2.4 empaqueta los 13 comandos en `bytutti` con las skills incluidas.
+
 ## Command reference / Referencia de comandos
 
 Paths and dimensions below are fictional examples; substitute your own local files. Use consistent units for material layouts.

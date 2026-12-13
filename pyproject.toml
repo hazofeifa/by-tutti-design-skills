@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "by-tutti-design-skills"
+dynamic = ["version"]
+description = "Portable graphic design skills and local production workflow toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["Pillow>=11.3,<14"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+vision = ["openai>=1.66,<3"]
+
+[project.urls]
+Repository = "https://github.com/hazofeifa/by-tutti-design-skills"
+
+[project.scripts]
+bytutti = "bytutti_design.distribution:main"
+
+[tool.setuptools]
+packages = ["bytutti_design", "bytutti_assets"]
+package-dir = {bytutti_design = "tools", bytutti_assets = "skills"}
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "bytutti_design._version.__version__"}
+
+[tool.setuptools.package-data]
+bytutti_assets = ["*/SKILL.md", "*/references/*.md", "agent-profile.json", "agent-instructions.md", "LICENSE"]

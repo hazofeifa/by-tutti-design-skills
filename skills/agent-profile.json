@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "name": "By Tutti - Diseño Gráfico",
+  "language": "es",
+  "preferred_style": "delicate",
+  "default_ppi": 300,
+  "entry_skill": "bytutti-art-direction",
+  "final_skill": "bytutti-quality-control",
+  "remote_policy": "explicit-consent-only",
+  "physical_approval": "manual-only"
+}

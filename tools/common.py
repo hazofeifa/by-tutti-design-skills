@@ -57,3 +57,15 @@ def read_text_limited(path, limit=5_000_000):
     if len(data) > limit:
         raise ValueError(f"File exceeds {limit} bytes")
     return data.decode("utf-8-sig")
+
+
+def skills_path(root=None):
+    """Resolve resources in a source checkout or an installed wheel."""
+    base = Path(root).resolve() if root is not None else Path(__file__).resolve().parents[1]
+    if __package__ == "bytutti_design" and (base / "bytutti_assets").is_dir():
+        return base / "bytutti_assets"
+    if (base / "skills").is_dir():
+        return base / "skills"
+    if (base / "bytutti_assets").is_dir():
+        return base / "bytutti_assets"
+    raise ValueError("Skill resources not found in checkout or installed package")
