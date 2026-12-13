@@ -21,6 +21,9 @@ Consultar [cálculo rectangular de rendimiento](references/layout.md).
 ## Herramientas opcionales
 Para rectángulos envolventes, ejecutar `python -m tools.material_optimizer --help` y suministrar dimensiones, márgenes, cantidad y rotación permitida. Para costos, usar `python -m tools.cost_calculator --help`. El optimizador no prueba anidado libre ni calcula reserva automática; declarar suposiciones.
 
+## Coordinación especializada
+Cuando el objetivo sea cotizar, coordinar con bytutti-production-costs. Para determinar tamaño físico del estampado, consultar bytutti-product-design.
+
 ## Aceptación
 Cantidad de piezas físicamente realizable en el ancho útil, márgenes y separación explícitos, orientación consistente, consumo y compra diferenciados, costos identificados como estimados cuando corresponda.
 

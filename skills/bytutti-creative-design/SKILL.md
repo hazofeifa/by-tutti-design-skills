@@ -17,5 +17,9 @@ Brief, proporción física, público, tono, textos exactos, referencias y métod
 6. Si se piden alternativas, cambiar estructura, estilo o jerarquía, no solo color. Mantener constantes el brief y las características aprobadas.
 7. Revisar a tamaño real y en miniatura; derivar a quality-control y al módulo de producción.
 
+## Coordinación especializada
+Derivar nombres, lettering y textos a bytutti-typography; una repetición sin juntas a bytutti-pattern-design; decisiones cromáticas dependientes del perfil o sustrato a bytutti-color-management.
+
 ## Aceptación
 Punto focal reconocible, texto correcto y legible, composición proporcionada, adornos intencionales y ninguna interferencia con costuras, cortes o zonas de seguridad. No imponer un estilo visual único a todos los clientes.
+

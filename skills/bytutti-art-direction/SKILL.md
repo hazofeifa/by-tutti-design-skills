@@ -27,7 +27,15 @@ Identificar producto y área imprimible real, objetivo, audiencia, técnica, ref
 | Marca o catálogo | bytutti-brand-catalog |
 | Preferencias aprobadas | bytutti-design-memory |
 | Investigación creativa actual | bytutti-design-trends |
+| Tipografía, nombres, lettering | bytutti-typography |
+| Perfil, tinta, sustrato y color | bytutti-color-management |
+| Zona útil, forma y posición en un producto | bytutti-product-design |
+| Motivos repetitivos o fondos decorativos | bytutti-pattern-design |
+| Empaque, etiqueta, troquel y armado | bytutti-packaging |
+| Costos, mano de obra y precio | bytutti-production-costs |
 | Revisión final | bytutti-quality-control |
+
+Aplicar solo módulos relevantes; por ejemplo, para una cartuchera con nombre y patrón, seleccionar product-design, typography y pattern-design, además de las skills de creación y de producción que correspondan. Las áreas especializadas amplían creative-design, print-ready y vinyl sin reemplazar su alcance.
 
 Consultar [brief y estados de entrega](references/brief.md) para encargos complejos.
 

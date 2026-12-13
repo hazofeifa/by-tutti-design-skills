@@ -15,5 +15,9 @@ Fotografía autorizada del producto, medidas, materiales, acabados, arte aprobad
 4. En una serie, fijar encuadre, escala, iluminación y fondo. Comparar variantes con sus fotografías; no homogeneizar características reales.
 5. Revisar el mockup al lado de las referencias; distinguir representación simulada de fotografía real. Si faltan imágenes del producto, etiquetar como conceptual.
 
+## Coordinación especializada
+Para establecer zona útil, curvatura y escala física, consultar bytutti-product-design; para composición de packaging y armado, consultar bytutti-packaging.
+
 ## Aceptación
 Producto reconocible y fiel a características autorizadas, arte correcto, sombras y perspectiva verosímiles, sin variantes o accesorios inventados. No etiquetar una simulación como fotografía real.
+
