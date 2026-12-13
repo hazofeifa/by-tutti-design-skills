@@ -1,0 +1,23 @@
+---
+name: bytutti-typography
+description: "Diseña y revisa tipografía, nombres personalizados, monogramas, textos y lettering. Usar al seleccionar fuentes, corregir acentos, ajustar espaciado, preparar texto editable o convertir letras en contornos para impresión, vinil o láser."
+---
+
+# typography
+
+## Entradas
+Texto literal, idioma, estilo, público, área útil, tamaño final y técnica. Conocer fuente disponible, licencia de uso y si se requiere texto editable o curvas. Mantener nombres, mayúsculas, acentos y grafías aprobados; no corregir un nombre propio por suposición.
+
+## Flujo
+1. Transcribir y confirmar texto exacto. Separar contenido y forma; en nombres personalizados, verificar letras y diacríticos antes de diseñar.
+2. Definir jerarquía y función de cada nivel: protagonista, información secundaria, texto auxiliar. Elegir tipografías coherentes con la temática, evitando mezclar estilos sin propósito.
+3. Revisar cobertura de glifos del idioma, licencia para uso previsto y disponibilidad en el programa de destino. No prometer una fuente comercial o redistribuir su archivo sin derecho.
+4. Ajustar kerning, tracking, interlineado, alineación y proporción óptica. Verificar conexiones de cursiva y espacios entre caracteres; no estirar texto para llenar un hueco. Si es necesario, elegir otro tamaño o composición.
+5. Para producción, comprobar legibilidad a tamaño real y detalles mínimos del proveedor. En corte, revisar islas, uniones, agujeros y puentes según diseño; no unir letras alterando su lectura. Para impresión, mantener detalle y contraste.
+6. Si se necesita tipografía fiable, componer texto como elemento editable en una herramienta adecuada, en lugar de depender del generador de imágenes. Si solo se dispone de raster, reconocerlo.
+7. Conservar una fuente maestra editable. Generar una copia en curvas si el flujo lo requiere y revisar que coincida visualmente con el texto fuente; no llamar editable a contornos o imágenes planas.
+
+Consultar [criterios y revisión tipográfica](references/type-check.md).
+
+## Aceptación
+Texto exacto, legible al tamaño final, jerarquía y espaciado intencionales, licencia y glifos confirmados cuando corresponda. Entregar la editabilidad realmente disponible y documentar cualquier fuente sustituida o verificación pendiente.

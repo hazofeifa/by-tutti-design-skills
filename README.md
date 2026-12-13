@@ -6,7 +6,7 @@ Open-source, modular AI workflow instructions for professional graphic design, p
 
 ## What is included?
 
-12 reusable skills in Markdown, with trigger descriptions, workflows, constraints and delivery requirements. The initial skill instructions are written in Spanish; this English guide provides an overview.
+18 reusable skills in Markdown, with trigger descriptions, workflows, constraints and delivery requirements. The skill instructions are written in Spanish; this English guide provides an overview.
 
 | Skill | Purpose |
 | --- | --- |
@@ -22,6 +22,12 @@ Open-source, modular AI workflow instructions for professional graphic design, p
 | [`bytutti-quality-control`](skills/bytutti-quality-control/SKILL.md) | Visual and technical quality assurance |
 | [`bytutti-design-memory`](skills/bytutti-design-memory/SKILL.md) | Reusable decisions and privacy-aware feedback |
 | [`bytutti-design-trends`](skills/bytutti-design-trends/SKILL.md) | Evidence-based research into design trends |
+| [`bytutti-typography`](skills/bytutti-typography/SKILL.md) | Typography, lettering and editable text |
+| [`bytutti-color-management`](skills/bytutti-color-management/SKILL.md) | Color profiles, palettes and print color verification |
+| [`bytutti-product-design`](skills/bytutti-product-design/SKILL.md) | Physical product adaptation and printable areas |
+| [`bytutti-pattern-design`](skills/bytutti-pattern-design/SKILL.md) | Decorative compositions and seamless repeat tiles |
+| [`bytutti-packaging`](skills/bytutti-packaging/SKILL.md) | Packaging, dielines and assembly checks |
+| [`bytutti-production-costs`](skills/bytutti-production-costs/SKILL.md) | Batch costs, labor, markup and sales margins |
 
 ## Version 1.1: production-oriented workflows
 
@@ -30,6 +36,10 @@ Each skill now specifies inputs, actionable steps and acceptance criteria. Selec
 ## Version 1.2: executable technical toolkit
 
 Eight Python command-line tools provide raster inspection, alpha/edge candidate analysis, pixel comparisons, print sizing, static SVG preflight, rectangular material planning, batch costing and skill structure validation. See [Technical toolkit](docs/tools.md) for installation, examples, limits and tests. A command result is not proof of physical production readiness.
+
+## Version 1.3: six new specializations
+
+Typography, color management, physical product adaptation, pattern design, packaging and production costing extend the original 12 skills. Each includes an on-demand reference guide; art direction routes to them when pertinent. See [combined workflows](docs/workflows.md) for realistic fictional examples.
 
 ## Getting started
 

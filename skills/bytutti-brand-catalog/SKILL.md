@@ -16,5 +16,9 @@ Guía de marca autorizada, logo original, paleta, fuentes, formatos, fotografía
 5. Crear editable si se pide y la herramienta existe. Verificar que texto y elementos sean editables cuando corresponda; no confundir una imagen plana con editable.
 6. Revisar consistencia página a página, nombres exactos, legibilidad, márgenes y ausencia de datos internos no autorizados.
 
+## Coordinación especializada
+Usar bytutti-typography para sistemas tipográficos y bytutti-color-management para colores de marca dependientes de salida. Derivar empaques a bytutti-packaging si corresponde.
+
 ## Aceptación
 Identidad original preservada, inventario de variantes rastreable, diseño coherente, datos exactos y formato solicitado. No inventar colores, capacidades, SKU, logos o características comerciales.
+

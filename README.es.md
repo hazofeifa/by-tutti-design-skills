@@ -4,7 +4,7 @@ Biblioteca abierta de instrucciones modulares de IA para diseño gráfico profes
 
 [English](README.md) · [Contribuir](CONTRIBUTING.md) · [Licencia MIT](LICENSE)
 
-## Skills disponibles
+## Skills disponibles (18)
 
 | Skill | Propósito |
 | --- | --- |
@@ -20,6 +20,12 @@ Biblioteca abierta de instrucciones modulares de IA para diseño gráfico profes
 | [`bytutti-quality-control`](skills/bytutti-quality-control/SKILL.md) | Control de calidad visual y técnico |
 | [`bytutti-design-memory`](skills/bytutti-design-memory/SKILL.md) | Aprendizajes y decisiones de diseño |
 | [`bytutti-design-trends`](skills/bytutti-design-trends/SKILL.md) | Investigación de tendencias |
+| [`bytutti-typography`](skills/bytutti-typography/SKILL.md) | Tipografía, lettering y texto editable |
+| [`bytutti-color-management`](skills/bytutti-color-management/SKILL.md) | Gestión del color, perfiles y pruebas cromáticas |
+| [`bytutti-product-design`](skills/bytutti-product-design/SKILL.md) | Adaptación a productos físicos y área imprimible |
+| [`bytutti-pattern-design`](skills/bytutti-pattern-design/SKILL.md) | Composiciones decorativas y patrones repetibles |
+| [`bytutti-packaging`](skills/bytutti-packaging/SKILL.md) | Empaques, troqueles y verificación de armado |
+| [`bytutti-production-costs`](skills/bytutti-production-costs/SKILL.md) | Costos por lote, mano de obra, recargo y margen |
 
 ## Versión 1.1: flujos orientados a producción
 
@@ -28,6 +34,10 @@ Cada skill incluye entradas, procedimiento y criterios de aceptación. Las refer
 ## Versión 1.2: herramientas técnicas ejecutables
 
 Ocho comandos Python para inspección raster, análisis de alfa y posibles residuos, comparación de imágenes, cálculo de impresión, prechequeo SVG, distribución rectangular, costos y validación de skills. Consultar [herramientas técnicas](docs/tools.md) para instalación, ejemplos, límites y pruebas. La ejecución no demuestra aptitud física de producción.
+
+## Versión 1.3: seis nuevas especializaciones
+
+Tipografía, gestión del color, adaptación de productos físicos, patrones, empaques y costos de producción amplían las 12 skills originales. Cada módulo incorpora referencias y dirección artística las selecciona cuando corresponde. Ver [flujos combinados](docs/workflows.md) para ejemplos ficticios.
 
 ## Uso
 

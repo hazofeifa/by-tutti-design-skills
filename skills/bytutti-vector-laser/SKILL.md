@@ -19,6 +19,9 @@ Medida y unidad, material, espesor medido, herramienta, tipo de operación, jueg
 ## Herramientas opcionales
 Ejecutar `python -m tools.svg_validator archivo.svg` cuando el repositorio esté disponible. Tratar hallazgos como advertencias estáticas; incluso NO_STATIC_FLAGS requiere inspección geométrica y de escala en el programa de corte.
 
+## Coordinación especializada
+Para cajas o empaques rígidos, complementar con bytutti-packaging y sus criterios de dimensiones y armado; para letras y monogramas, consultar bytutti-typography.
+
 ## Aceptación
 Geometría real editable, dimensiones verificables, operaciones diferenciadas, sin duplicados o contornos inválidos conocidos; ensamble y ajuste físico pendientes si no se ensayaron. No presentar un mockup como archivo de corte.
 

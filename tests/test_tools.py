@@ -190,7 +190,7 @@ class ProjectTests(unittest.TestCase):
     def test_all_skills(self):
         r=validate_skills(ROOT/"skills")
         self.assertTrue(r["valid"],r)
-        self.assertEqual(r["count"],12)
+        self.assertEqual(r["count"],18)
 
     def test_validator_broken_reference(self):
         with tempfile.TemporaryDirectory() as d:
@@ -198,6 +198,30 @@ class ProjectTests(unittest.TestCase):
             p.mkdir()
             (p/"SKILL.md").write_text('---\nname: bytutti-test\ndescription: "Test"\n---\n## Entradas\n## Flujo\n[bad](references/no.md)\n## Aceptación\n')
             self.assertFalse(validate_skills(d)["valid"])
+
+    def test_specializations_registered_and_referenced(self):
+        skills=("typography","color-management","product-design","pattern-design","packaging","production-costs")
+        direction=(ROOT/"skills/bytutti-art-direction/SKILL.md").read_text()
+        en=(ROOT/"README.md").read_text()
+        es=(ROOT/"README.es.md").read_text()
+        for name in skills:
+            with self.subTest(skill=name):
+                key="bytutti-"+name
+                path=ROOT/"skills"/key
+                self.assertTrue((path/"SKILL.md").is_file())
+                self.assertEqual(len(list((path/"references").glob("*.md"))),1)
+                self.assertIn(key,direction)
+                for doc in (en,es):
+                    self.assertIn("skills/"+key+"/SKILL.md",doc)
+
+    def test_acceptance_cases_and_document_links(self):
+        import re
+        cases=(ROOT/"tests/acceptance-cases.md").read_text()
+        self.assertEqual(re.findall(r"^\| A(\d{2}) \|",cases,re.M),[f"{n:02}" for n in range(1,19)])
+        for path in (ROOT/"README.md",ROOT/"README.es.md",ROOT/"docs/workflows.md"):
+            for link in re.findall(r"\]\(([^)]+)\)",path.read_text()):
+                if "://" not in link and not link.startswith("#"):
+                    self.assertTrue((path.parent/link).is_file(),f"{path}: {link}")
 
     def test_cli_all_modules(self):
         with tempfile.TemporaryDirectory() as d:

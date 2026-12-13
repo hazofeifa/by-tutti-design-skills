@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 — 2026-12-13
+
+- Added six specialized skills: typography, color management, physical product design, pattern design, packaging and production costing (18 total).
+- Added six on-demand reference guides, six behavioral acceptance scenarios and bilingual combined workflow documentation.
+- Extended art-direction routing and seven existing skills; kept the tested v1.2 toolkit unchanged.
+- Updated regression coverage for all 18 skills and cross-references. No physical production or behavioral assistant tests are claimed.
+
 ## 1.2.0 — 2026-12-13
 
 - Added eight executable Python CLI tools: print calculator, image inspector, alpha checker, design compare, SVG preflight, rectangular material optimizer, cost calculator and skill validator.
