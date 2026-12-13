@@ -25,6 +25,9 @@ Revisar artefactos visuales observables (anatomía, texto, bordes, geometría) s
 ## Motor creativo v2.3
 El motor creativo genera prompts; el comando `generate` utiliza un proveedor opcional solo con consentimiento explícito. Una máscara orienta la edición pero no garantiza conservación; `merge` en candidatos raster de igual tamaño conserva los píxeles externos de la región y marca posibles costuras. Revisar también el interior. Consultar `docs/creative-engine.md`.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 El cambio solicitado es visible; no existen diferencias no autorizadas conocidas; texto verificable; proporción adecuada. Transparencia, resolución y fidelidad solo se afirman con comprobaciones reales. Una imagen generada no se considera automáticamente arte final.
 

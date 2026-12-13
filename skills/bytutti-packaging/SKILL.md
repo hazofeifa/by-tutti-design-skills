@@ -19,5 +19,8 @@ Contenido y medidas reales, orientación, material y espesor/calibre, dimensione
 
 Consultar [verificación de troquel](references/dieline-check.md). Si está disponible el repositorio, usar `python -m tools.svg_validator archivo.svg` como prechequeo, nunca como validación mecánica.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Caras y operaciones identificadas, medidas y escala coherentes, textos orientados correctamente, zonas de pegado/pliegue protegidas y prototipo confirmado o pendiente. No afirmar estabilidad, ajuste, resistencia ni inocuidad sin prueba apropiada.

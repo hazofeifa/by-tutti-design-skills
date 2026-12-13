@@ -21,5 +21,8 @@ Consultar [ficha de adaptación física](references/product-fit.md).
 ## Motor creativo v2.3
 `tools.creative_engine fit` adapta el lienzo completo proporcionalmente al área útil y margen, sin recortar ni estirar, sin ampliar por defecto. Verificar si la composición queda físicamente pequeña; no confundir píxeles añadidos por relleno o interpolación con detalle nativo.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Producto y zona útil identificados, medidas y orientación justificadas, detalles protegidos, arte plano diferenciable de mockup y ajustes pendientes explícitos. Si faltan dimensiones esenciales, no declarar arte listo para producción.

@@ -19,6 +19,9 @@ Guía de marca autorizada, logo original, paleta, fuentes, formatos, fotografía
 ## Coordinación especializada
 Usar bytutti-typography para sistemas tipográficos y bytutti-color-management para colores de marca dependientes de salida. Derivar empaques a bytutti-packaging si corresponde.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Identidad original preservada, inventario de variantes rastreable, diseño coherente, datos exactos y formato solicitado. No inventar colores, capacidades, SKU, logos o características comerciales.
 

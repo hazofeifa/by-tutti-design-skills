@@ -19,5 +19,8 @@ Tema, estilo, motivos autorizados, paleta, superficie y tamaño final, destino d
 
 Consultar [prueba de repetición](references/repeat-check.md).
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Motivos coherentes, escala reproducible, distribución equilibrada, orientación correcta y juntas revisadas si se pidió repetición sin costuras. Archivo tile separado del mockup; no afirmar seamless sin verificar.

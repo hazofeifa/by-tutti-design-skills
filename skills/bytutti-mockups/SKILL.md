@@ -18,6 +18,9 @@ Fotografía autorizada del producto, medidas, materiales, acabados, arte aprobad
 ## Coordinación especializada
 Para establecer zona útil, curvatura y escala física, consultar bytutti-product-design; para composición de packaging y armado, consultar bytutti-packaging.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Producto reconocible y fiel a características autorizadas, arte correcto, sombras y perspectiva verosímiles, sin variantes o accesorios inventados. No etiquetar una simulación como fotografía real.
 

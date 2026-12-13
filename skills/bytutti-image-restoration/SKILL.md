@@ -21,6 +21,9 @@ Consultar [inspección raster y alfa](references/raster-review.md).
 ## Herramientas opcionales
 Si está disponible la copia completa del proyecto, ejecutar `python -m tools.image_inspector archivo.png` y `python -m tools.alpha_checker archivo.png`. Revisar visualmente los candidatos; los indicadores de alfa no demuestran ausencia de halos. Si no hay herramientas, registrar verificaciones no realizadas.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Fondo realmente transparente cuando sea requerido, sujeto íntegro, blancos internos preservados, sin halos visibles conocidos y resolución informada. Las métricas automáticas son indicios, no sustituyen revisión visual.
 

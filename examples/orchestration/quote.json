@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "case_id": "demo-quote",
+  "context": {
+    "objective": "Cotizar diez camisetas ficticias, incluyendo mano de obra.",
+    "style": "Silueta sencilla de vinil.",
+    "exact_text": [],
+    "locked_elements": ["Cantidad de diez productos"],
+    "allowed_changes": ["Distribución de piezas en el rollo"],
+    "constraints": ["Recargo 30% sobre costo, no margen bruto", "Sin datos de cliente"]
+  },
+  "job": {
+    "schema_version": 1,
+    "deliverable": "quote",
+    "techniques": ["vinyl-cut"],
+    "features": ["costing"],
+    "material": {"roll_width": 50, "piece_width": 20, "piece_height": 22, "quantity": 10, "unit": "cm", "gap": 1, "side_margin": 1, "end_margin": 1, "increment": 50},
+    "costs": {"quantity": 10, "currency": "CRC", "materials": 5000, "consumables": 1000, "labor": 2000, "overhead": 1000, "markup": 30}
+  }
+}

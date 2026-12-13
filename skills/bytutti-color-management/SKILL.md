@@ -19,5 +19,8 @@ Paleta aprobada o referencia autorizada, valores con su espacio de color, destin
 
 Consultar [registro cromático](references/color-record.md). La herramienta opcional `python -m tools.image_inspector archivo.png` informa presencia de ICC, pero no realiza conversión ni prueba cromática.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Paleta fiel al brief, contraste adecuado, perfiles y conversiones trazables cuando correspondan; incertidumbres y pruebas físicas indicadas. No garantizar una coincidencia de color sin evidencia adecuada.

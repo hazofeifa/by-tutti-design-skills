@@ -17,5 +17,8 @@ Cantidad, moneda común, precios de insumos y empaque, consumo real o estimado, 
 6. Si está disponible el repositorio, usar `python -m tools.material_optimizer --help` para rectangular y `python -m tools.cost_calculator --help` para totales con recargo. El calculador usa dos decimales y no calcula impuestos/comisiones automáticamente; para objetivo de margen usar la fórmula anterior. Consultar [plantilla de costos](references/cost-sheet.md).
 7. Mantener costos, precios de proveedores y márgenes reales privados, salvo autorización expresa para compartirlos. Utilizar ejemplos ficticios en documentación pública.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Supuestos transparentes, unidades y moneda coherentes, trabajo remunerado contemplado, consumo y compra diferenciados, recargo/margen sin confusión, cálculos comprobados y costos pendientes declarados. No presentar un estimado como cotización definitiva sin requisitos confirmados.

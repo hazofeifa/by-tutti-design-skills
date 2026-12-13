@@ -61,6 +61,10 @@ Structured creative briefs, three distinct composition prompts, optional image g
 
 Install the Python toolkit with pip or the cross-platform installer; import the packaged skills separately. One `bytutti` command dispatches all 13 tools, exports 18 individual skills and produces deterministic bundles. See [installation and release guide](docs/install.md).
 
+## Version 2.5: intelligent skill orchestration
+
+The 14th tool, `bytutti orchestrate`, builds a dynamic dependency graph, provides shared context and typed handoffs, rejects stale receipts, routes scoped corrections, records technical evidence and requires a manual final review. See [orchestration](docs/orchestration.md). No autonomous AI agents or automatic production approval.
+
 ## Getting started
 
 1. Clone or download this repository.

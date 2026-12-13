@@ -42,6 +42,9 @@ Usar `tools.visual_inspector` para métricas de distribución y OCR local cuando
 ## Motor creativo v2.3
 `tools.creative_engine audit` usa el coordinador y una medición aproximada de margen, y devuelve plantilla humana pendiente. Revisar candidato nativo además del lienzo adaptado, fidelidad, texto y prueba física. Un lienzo con dimensiones correctas no garantiza calidad de la imagen original.
 
+## Revisión cruzada v2.5
+Si recibís un paquete del orquestador, revisar el contexto fijo y resultados upstream. Registrar cada criterio requerido con evidencia real; no completar con FAIL o NOT_CHECKED. Si un defecto procede de una etapa anterior, solicitar corrección acotada a un cambio permitido. Repetir controles técnicos si cambia el archivo. El estado de revisión completada es un registro de observaciones, no aprobación de producción.
+
 ## Aceptación
 Estados sustentados con evidencia, defectos críticos corregidos o declarados y revisión física distinguida de revisión digital. No usar una puntuación global como sustituto de controles esenciales.
 

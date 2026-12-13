@@ -16,5 +16,9 @@ Producto, mercado, público, técnica, fecha de referencia, identidad de marca y
 5. Si no hay acceso a fuentes, declarar que el criterio no está actualizado y evitar inventar títulos, fechas, citas o actualizaciones automáticas.
 6. Proponer opciones originales en lugar de copiar obras, logos o recursos sin autorización; revisar derechos de uso de fuentes y assets.
 
+## Handoff coordinado
+Si el agente entrega un paquete de orquestación, conservar el contexto común (texto exacto, elementos bloqueados, alcance permitido, medidas y restricciones). Consumir los resultados upstream pertinentes y entregar únicamente el resultado propio solicitado con evidencia o limitaciones explícitas. Si detectás un conflicto anterior, pedir corrección acotada sin modificar lo bloqueado. También funciona de forma independiente; no afirmar que se ejecutó una herramienta o revisión que no se realizó.
+
 ## Aceptación
 Investigación trazable cuando se haya realizado; recomendaciones aplicables al brief y a la técnica; ninguna afirmación de actualización sin evidencia.
+
