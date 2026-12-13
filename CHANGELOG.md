@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0 — 2026-12-13
+
+- Added creative engine CLI: structured print briefs, three composition templates, optional consent-gated image generation/edit adapter, protected equal-size raster merge, proportional fitting and integrated audit.
+- Added evaluation case and all-NOT_CHECKED assessment template; native and adapted resolution must remain distinct.
+- Added three fictional briefs, bilingual guide and 23 automated tests, including actual synthetic local file operations and mocked provider responses. No live API generation or physical approval.
+
 ## 2.2.0 — 2026-12-13
 
 - Added local visual inspector (foreground geometry, approximate palette, optional Tesseract OCR and crop).

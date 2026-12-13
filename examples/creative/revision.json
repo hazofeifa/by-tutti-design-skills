@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "job_id": "collar-demo",
+  "operation": "edit",
+  "product": "Cosmetiquera",
+  "technique": "dtf-textile",
+  "subject": "Mascota ficticia con placa",
+  "text": [
+    "Ada"
+  ],
+  "style": "delicate",
+  "palette": [
+    "#bca4d8",
+    "#542c77",
+    "#eedff1"
+  ],
+  "motifs": [
+    "huellas pequeñas",
+    "huesitos",
+    "corazones"
+  ],
+  "locked": [
+    "composición",
+    "mascota",
+    "nombre Ada",
+    "fondo"
+  ],
+  "avoid": [
+    "decoración recargada",
+    "fondo pintado"
+  ],
+  "width_cm": 20,
+  "height_cm": 12.5,
+  "ppi": 300,
+  "margin_cm": 0.3,
+  "background": "transparent",
+  "reference_required": true,
+  "change": "Cambiar únicamente el color de la placa a lila",
+  "allowed_box": [
+    20,
+    20,
+    40,
+    40
+  ]
+}

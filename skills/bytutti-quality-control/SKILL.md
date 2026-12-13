@@ -39,6 +39,9 @@ Cuando exista un caso local, usar `python -m tools.design_evaluation plan caso.j
 ## Revisión visual v2.2
 Usar `tools.visual_inspector` para métricas de distribución y OCR local cuando corresponda; nunca inferir calidad estética o autoría de IA por métricas. `tools.visual_review` prepara una rúbrica multimodal y sugerencias provisionales; verificar contra originales antes de pasar evidencia a la evaluación. Consultar `docs/visual-review.md`.
 
+## Motor creativo v2.3
+`tools.creative_engine audit` usa el coordinador y una medición aproximada de margen, y devuelve plantilla humana pendiente. Revisar candidato nativo además del lienzo adaptado, fidelidad, texto y prueba física. Un lienzo con dimensiones correctas no garantiza calidad de la imagen original.
+
 ## Aceptación
 Estados sustentados con evidencia, defectos críticos corregidos o declarados y revisión física distinguida de revisión digital. No usar una puntuación global como sustituto de controles esenciales.
 

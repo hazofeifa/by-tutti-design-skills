@@ -53,6 +53,10 @@ An evidence-based evaluator with 17 combinable profiles, 19 criteria, 12 fiction
 
 Local composition measurements, optional OCR, multimodal review packets, three aesthetic profiles and an opt-in OpenAI vision adapter. See [visual review](docs/visual-review.md). Model suggestions are unverified, not image generation or approval.
 
+## Version 2.3: creative engine
+
+Structured creative briefs, three distinct composition prompts, optional image generation, protected raster edits, uniform fitting and integrated technical audit. See [creative engine](docs/creative-engine.md). No autonomous artistic or production approval.
+
 ## Getting started
 
 1. Clone or download this repository.

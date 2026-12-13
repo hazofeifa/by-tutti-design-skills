@@ -42,6 +42,9 @@ Consultar [brief y estados de entrega](references/brief.md) para encargos comple
 ## Herramientas opcionales
 Cuando exista una copia completa del repositorio, el comando `python -m tools.design_workflow brief.json` permite seleccionar instrucciones desde un brief JSON estructurado; añadir `--run` para efectuar controles técnicos locales, y `--include-guidance` para incorporar instrucciones seleccionadas. Consultar `docs/coordinator.md`. El coordinador no ejecuta asistentes creativos ni aprueba producción. Cuando exista una copia completa del repositorio, consultar la guía `docs/tools.md` y elegir las herramientas técnicas de apoyo según la técnica. Una skill instalada de forma independiente puede no disponer de ellas; no fingir ejecución.
 
+## Motor creativo v2.3
+Con el repositorio completo, `tools.creative_engine plan brief.json` prepara conceptos, medidas y caso de evaluación. `audit` ejecuta controles técnicos reales, pero deja observaciones visuales pendientes. Consultar `docs/creative-engine.md`; no afirmar generación si solo se construyó un prompt.
+
 ## Aceptación
 Entrega alineada con el brief y la técnica; dimensiones, texto, elementos bloqueados y tipo de archivo explícitos; indicar las comprobaciones reales y los pendientes. No reconstruir una aprobación previa por suposición.
 

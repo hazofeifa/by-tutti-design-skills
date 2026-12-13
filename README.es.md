@@ -51,6 +51,10 @@ Evaluador basado en evidencia con 17 perfiles combinables, 19 criterios, 12 caso
 
 Mediciones de composición, OCR opcional, paquetes de revisión multimodal, tres perfiles estéticos e integración OpenAI opcional con consentimiento explícito. Ver [inteligencia visual](docs/visual-review.md). Las sugerencias requieren comprobación; no generan imágenes ni certifican producción.
 
+## Versión 2.3: motor creativo
+
+Briefs estructurados, tres propuestas compositivas, generación opcional, edición raster protegida, adaptación proporcional y auditoría técnica integrada. Ver [motor creativo](docs/creative-engine.md). No aprueba arte ni producción automáticamente.
+
 ## Uso
 
 1. Cloná o descargá el repositorio.
