@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0 — 2026-12-13
+
+- Added local visual inspector (foreground geometry, approximate palette, optional Tesseract OCR and crop).
+- Added multimodal packet, exact preview export, three aesthetic profiles, validated suggestion import and optional explicit-consent OpenAI adapter.
+- Added two textual creative directions per review and unverified assessment templates; no image generation, provenance detection or production approval.
+- Added 22 tests, local synthetic OCR demonstration, mock API request tests and bilingual documentation. No live API call.
+
 ## 2.1.0 — 2026-12-13
 
 - Added the tenth local CLI entry point: evidence-based quality rubric, 17 combinable profiles, 19 criteria and 12 fictional reference cases.

@@ -49,6 +49,10 @@ A local coordinator plans the relevant selection of all 18 skills and optionally
 
 An evidence-based evaluator with 17 combinable profiles, 19 criteria, 12 fictional reference cases, regression comparisons and scoped feedback validation. See [evaluation guide](docs/evaluation.md). The CLI does not inspect artwork or authenticate observations; physical approval is always separate.
 
+## Version 2.2: visual intelligence
+
+Local composition measurements, optional OCR, multimodal review packets, three aesthetic profiles and an opt-in OpenAI vision adapter. See [visual review](docs/visual-review.md). Model suggestions are unverified, not image generation or approval.
+
 ## Getting started
 
 1. Clone or download this repository.

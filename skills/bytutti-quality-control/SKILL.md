@@ -36,6 +36,9 @@ Si está disponible la copia completa del repositorio, `python -m tools.design_w
 ## Evaluación reproducible (v2.1)
 Cuando exista un caso local, usar `python -m tools.design_evaluation plan caso.json` para seleccionar criterios y `evaluate caso.json observaciones.json --baseline anterior.json` para contrastar versiones del mismo caso. Registrar evidencia real por criterio, incluido el informe técnico pertinente; omisiones son NOT_CHECKED. No usar un promedio para ocultar defectos. Una regresión de PASS a NOT_CHECKED exige recuperar evidencia; REVIEW_PASSED solo refleja observaciones aportadas y no autoriza producción. Ver `docs/evaluation.md` en la copia completa.
 
+## Revisión visual v2.2
+Usar `tools.visual_inspector` para métricas de distribución y OCR local cuando corresponda; nunca inferir calidad estética o autoría de IA por métricas. `tools.visual_review` prepara una rúbrica multimodal y sugerencias provisionales; verificar contra originales antes de pasar evidencia a la evaluación. Consultar `docs/visual-review.md`.
+
 ## Aceptación
 Estados sustentados con evidencia, defectos críticos corregidos o declarados y revisión física distinguida de revisión digital. No usar una puntuación global como sustituto de controles esenciales.
 

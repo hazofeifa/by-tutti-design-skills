@@ -19,5 +19,8 @@ Texto literal, idioma, estilo, público, área útil, tamaño final y técnica. 
 
 Consultar [criterios y revisión tipográfica](references/type-check.md).
 
+## Revisión visual v2.2
+Para verificar texto raster, `tools.visual_inspector --ocr --expected-text ...` permite lectura candidata local; recortar la región textual si los adornos interfieren. Revisar nombres, acentos, puntuación y glifos sobre archivo real incluso si OCR coincide.
+
 ## Aceptación
 Texto exacto, legible al tamaño final, jerarquía y espaciado intencionales, licencia y glifos confirmados cuando corresponda. Entregar la editabilidad realmente disponible y documentar cualquier fuente sustituida o verificación pendiente.

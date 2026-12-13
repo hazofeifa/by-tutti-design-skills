@@ -5,3 +5,5 @@ __pycache__/
 coverage.xml
 .coverage
 examples/workflow/pouch-demo.png
+examples/vision/demo.png
+examples/vision/previews/

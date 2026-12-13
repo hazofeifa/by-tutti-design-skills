@@ -65,3 +65,7 @@ python -m unittest discover -s tests -v
 ```
 
 Tests cover profile selection, case compatibility, evidence gaps, blockers, regressions, feedback scope and command behavior. They do not test actual artistic quality or physical manufacturing.
+
+## v2.2 visual review / Revisión visual
+
+[Visual review](visual-review.md) adds provisional AI suggestions and an all-NOT_CHECKED assessment template. Independently verify model observations and digital evidence before assigning PASS. / Las sugerencias de IA no se incorporan automáticamente como evidencia aprobada.
