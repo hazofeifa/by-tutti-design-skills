@@ -106,3 +106,6 @@ The instructions and repository code are distributed under the [MIT License](LIC
 
 Originally developed from By Tutti's practical graphic-design and personalized-product workflows.
 
+
+## Version 2.11: reusable visual identity
+The 18th tool, `bytutti identity`, proposes six compatible style profiles, validates private local profiles, reports palette contrast cues and audits declared collection consistency. Creative planning retains the exact brief and protected edits. See [identity guide](docs/identity.md). Generic profiles are not approved brand assets or production guarantees.

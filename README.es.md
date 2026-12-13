@@ -100,3 +100,6 @@ Aceptamos mejoras, traducciones, reportes y pull requests. No publiques datos de
 
 La licencia MIT cubre las instrucciones y el código del proyecto, no los derechos de marca, logotipos ni obras de terceros.
 
+
+## Versión 2.11: identidad visual reutilizable
+La herramienta 18, `bytutti identity`, propone seis perfiles, valida perfiles locales privados, orienta sobre contraste y audita la consistencia declarada de colecciones. Conserva el brief y protege las ediciones puntuales. Ver [guía de identidad](docs/identity.md). Los perfiles son propuestas genéricas, no identidad oficial ni aprobación de producción.

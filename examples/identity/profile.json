@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "editorial-catalog",
+  "label": "Editorial catalog",
+  "family": "clean-catalog",
+  "palette": {
+    "primary": "#3D514B",
+    "secondary": "#D9DFD7",
+    "accent": "#B79976",
+    "neutral": "#F8F5EF",
+    "text": "#252C29"
+  },
+  "typography": {
+    "headline": "serif",
+    "body": "sans-serif",
+    "accent": "sans-serif"
+  },
+  "layout": {
+    "focal": "Faithful product as focal point",
+    "spacing": "Consistent grid and margins",
+    "motifs": "Restrained recurring accents"
+  },
+  "principles": [
+    "Preserve verified product colors and shapes",
+    "Never invent product variants"
+  ]
+}

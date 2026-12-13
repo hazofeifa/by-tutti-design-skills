@@ -36,3 +36,6 @@ Punto focal reconocible, texto correcto y legible, composición proporcionada, a
 
 ## Evaluación visual avanzada v2.7
 Entregar candidatos nativos para revisión comparativa con la misma rúbrica y contrato. Corregir observaciones específicas sin alterar elementos aprobados; no confundir métricas con buen diseño. Control de calidad puede usar `bytutti critique` para registrar regresiones.
+
+## Identidad y propuestas
+En encargos nuevos con identidad o coherencia de colección, usar `bytutti identity plan BRIEF` para sugerir un perfil compatible, o un perfil local autorizado. Si la paleta viene explícita, no reemplazarla. Conservar texto, referencias, fondo, medidas y las propuestas realmente distintas. En ediciones puntuales, no aplicar una identidad nueva. Los perfiles son guía, no arte generado ni aprobación.

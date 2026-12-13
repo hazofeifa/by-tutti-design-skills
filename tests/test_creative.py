@@ -62,6 +62,22 @@ class CreativeTests(unittest.TestCase):
         self.assertFalse(r["production_approved"]);self.assertEqual(client.images.generate.call_args.kwargs["n"],1)
         self.assertEqual(client.images.generate.call_args.kwargs["size"],"1536x1024")
         self.assertEqual(client.images.generate.call_args.kwargs["background"],"transparent")
+    def test_identity_remote_matches_local_plan(self):
+        from tools.design_identity import plan
+        client=Mock();client.images.generate.return_value=response(self.im)
+        brief=case();preset="playful-personalization"
+        remote_generate(brief,"hero",self.output,"model",send=True,client=client,identity_preset=preset)
+        self.assertEqual(client.images.generate.call_args.kwargs["prompt"],plan(brief,preset=preset)["variants"][0]["prompt"])
+    def test_identity_remote_requires_send(self):
+        client=Mock()
+        with self.assertRaises(ValueError):
+            remote_generate(case(),"hero",self.output,"model",client=client,identity_preset="playful-personalization")
+        client.images.generate.assert_not_called()
+    def test_identity_remote_edit_unchanged(self):
+        client=Mock();client.images.edit.return_value=response(self.alt)
+        brief=case("revision")
+        remote_generate(brief,"edit",self.output,"model",send=True,original=self.original,client=client,identity_preset="playful-personalization")
+        self.assertEqual(client.images.edit.call_args.kwargs["prompt"],creative_plan(brief)["variants"][0]["prompt"])
     def test_provider_mask(self):
         client=Mock();client.images.edit.return_value=response(self.alt)
         remote_generate(case("revision"),"edit",self.output,"model",send=True,original=self.original,client=client)
