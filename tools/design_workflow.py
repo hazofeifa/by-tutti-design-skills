@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from .common import decimal, emit, read_text_limited
+from .common import decimal, emit, read_text_limited, skills_path
 from .print_calculator import calculate
 from .image_inspector import inspect_image
 from .alpha_checker import check_alpha
@@ -181,7 +181,7 @@ def run(job, base, execute=False, include_guidance=False, root=ROOT):
     result=plan(job)
     if include_guidance:
         for s in result["skills"]:
-            s["guidance"]=read_text_limited(root/s["path"],limit=100_000)
+            s["guidance"]=read_text_limited(skills_path(root)/Path(s["path"]).relative_to("skills"),limit=100_000)
     result["mode"]="check" if execute else "plan"
     result["checks"]=[]
     result["manual_review"]=[
@@ -222,7 +222,7 @@ def run(job, base, execute=False, include_guidance=False, root=ROOT):
 
     # Call fixed local functions only; no dynamic command execution or network.
     def check_skills():
-        a=validate_skills(root/"skills")
+        a=validate_skills(skills_path(root))
         expected={f"bytutti-{n}" for n in ORDER}
         present={s["skill"] for s in a["skills"]}
         ok=a["valid"] and expected<=present

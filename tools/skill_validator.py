@@ -48,10 +48,11 @@ def validate_skills(root):
 def main():
     from .common import emit
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--root",default="skills")
+    p.add_argument("--root",default=None)
     a=p.parse_args()
     try:
-        result=validate_skills(a.root)
+        from .common import skills_path
+        result=validate_skills(a.root if a.root is not None else skills_path())
         emit(result)
     except (OSError,ValueError) as e:
         p.exit(2,f"Error: {e}\n")

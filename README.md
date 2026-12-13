@@ -57,6 +57,10 @@ Local composition measurements, optional OCR, multimodal review packets, three a
 
 Structured creative briefs, three distinct composition prompts, optional image generation, protected raster edits, uniform fitting and integrated technical audit. See [creative engine](docs/creative-engine.md). No autonomous artistic or production approval.
 
+## Version 2.4: portable distribution
+
+Install the Python toolkit with pip or the cross-platform installer; import the packaged skills separately. One `bytutti` command dispatches all 13 tools, exports 18 individual skills and produces deterministic bundles. See [installation and release guide](docs/install.md).
+
 ## Getting started
 
 1. Clone or download this repository.

@@ -1,0 +1,56 @@
+name: Build tagged release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify tag matches code version
+        run: python -c "import os; from tools._version import __version__; assert os.environ['GITHUB_REF_NAME'] == 'v'+__version__"
+      - run: python -m pip install . wheel "setuptools>=68"
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/build_release.py dist/release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: |
+            dist/release/*.whl
+            dist/release/*.zip
+            dist/release/install.py
+            dist/release/LICENSE
+            dist/release/SHA256SUMS.txt
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+          path: release-files
+      - name: Publish release if absent; attach only new assets if release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-files/*
+          else
+            gh release create "$TAG" release-files/* --verify-tag --generate-notes --title "By Tutti Design Skills $TAG"
+          fi

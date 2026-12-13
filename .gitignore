@@ -7,3 +7,7 @@ coverage.xml
 examples/workflow/pouch-demo.png
 examples/vision/demo.png
 examples/vision/previews/
+build/
+dist/
+*.egg-info/
+.installed-test/
