@@ -22,7 +22,7 @@ class DistributionTests(unittest.TestCase):
     def test_assets_and_license(self):
         files=resources(ROOT/"skills")
         self.assertEqual(len([k for k in files if k.endswith("SKILL.md")]),18)
-        self.assertEqual(files["LICENSE"],(ROOT/"LICENSE").read_bytes())
+        self.assertEqual(files["LICENSE"].decode("utf-8").strip(), (ROOT/"LICENSE").read_text(encoding="utf-8").strip())
         self.assertIn("agent-profile.json",files)
     def test_zip_manifest(self):
         path=self.base/"skills.zip";r=bundle(path)
@@ -53,12 +53,12 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(len(list((dest/"skills").glob("*/SKILL.md"))),18)
         with self.assertRaises(FileExistsError):export_skills(dest)
     def test_invalid_profile(self):
-        src=json.loads((ROOT/"skills/agent-profile.json").read_text())
+        src=json.loads((ROOT/"skills/agent-profile.json").read_text(encoding="utf-8"))
         for change in [dict(default_ppi=True),dict(remote_policy="always"),dict(final_skill="bytutti-creative-design"),dict(entry_skill=[])]:
             merged={**src,**change};p=self.base/"profile.json";p.write_text(json.dumps(merged))
             with self.assertRaises(ValueError):profile(ROOT/"skills",p)
     def test_profile_override(self):
-        src=json.loads((ROOT/"skills/agent-profile.json").read_text());src["preferred_style"]="bold-graphic"
+        src=json.loads((ROOT/"skills/agent-profile.json").read_text(encoding="utf-8"));src["preferred_style"]="bold-graphic"
         p=self.base/"profile.json";p.write_text(json.dumps(src))
         self.assertEqual(profile(ROOT/"skills",p)["preferred_style"],"bold-graphic")
     def test_missing_skill(self):
