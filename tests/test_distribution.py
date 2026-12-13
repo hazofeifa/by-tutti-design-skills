@@ -22,7 +22,7 @@ class DistributionTests(unittest.TestCase):
     def test_assets_and_license(self):
         files=resources(ROOT/"skills")
         self.assertEqual(len([k for k in files if k.endswith("SKILL.md")]),18)
-        self.assertEqual(files["LICENSE"].decode("utf-8").strip(), (ROOT/"LICENSE").read_text(encoding="utf-8").strip())
+        self.assertEqual(files["LICENSE"].decode("utf-8").strip().splitlines(), (ROOT/"LICENSE").read_text(encoding="utf-8").strip().splitlines())
         self.assertIn("agent-profile.json",files)
     def test_zip_manifest(self):
         path=self.base/"skills.zip";r=bundle(path)
