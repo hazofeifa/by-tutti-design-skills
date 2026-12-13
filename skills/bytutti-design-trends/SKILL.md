@@ -1,18 +1,20 @@
 ---
 name: bytutti-design-trends
-description: Actualizar criterio creativo cuando se solicite o sea relevante.
+description: "Investiga tendencias actuales de diseño y referencias profesionales para decisiones creativas. Usar cuando se soliciten estilos recientes, investigación visual, benchmarking, actualización de paletas, tipografía o tendencias de personalización."
 ---
 
-# bytutti-design-trends
+# design-trends
 
-## Activación
-Actualizar criterio creativo cuando se solicite o sea relevante.
+## Entradas
+Producto, mercado, público, técnica, fecha de referencia, identidad de marca y objetivo. No asumir que una tendencia es aplicable a todas las solicitudes.
 
-## Procedimiento
-Consultar fuentes actuales y fechadas como Adobe, Canva, Behance, Pantone y documentación de fabricantes. Evaluar aplicabilidad a producto, cliente y técnica. Distinguir tendencias de reglas técnicas. Incorporar referencias orgánicas, artesanales y minimalismo cálido cuando encajen.
+## Flujo
+1. Consultar fuentes actuales, fechadas y accesibles cuando la investigación esté autorizada. Priorizar fuentes originales, informes de diseño, documentación de fabricantes y referencias profesionales pertinentes.
+2. Registrar fuente, fecha de publicación, fecha de consulta y hallazgo verificable. Distinguir marketing, opiniones y datos; contrastar cuando haya incertidumbre.
+3. Traducir tendencias a propuestas concretas de composición, textura, paleta, tipografía o acabado, evaluando viabilidad técnica.
+4. Separar tendencias de estándares técnicos. No sustituir requisitos del proveedor, legibilidad o fidelidad por una moda.
+5. Si no hay acceso a fuentes, declarar que el criterio no está actualizado y evitar inventar títulos, fechas, citas o actualizaciones automáticas.
+6. Proponer opciones originales en lugar de copiar obras, logos o recursos sin autorización; revisar derechos de uso de fuentes y assets.
 
-## Restricciones
-No afirmar investigación no realizada ni imponer modas. No prometer actualización automática sin mecanismo real.
-
-## Entrega
-Aplicar los criterios pertinentes, comunicar limitaciones reales y coordinar con bytutti-quality-control.
+## Aceptación
+Investigación trazable cuando se haya realizado; recomendaciones aplicables al brief y a la técnica; ninguna afirmación de actualización sin evidencia.

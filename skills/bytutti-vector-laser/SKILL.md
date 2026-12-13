@@ -1,18 +1,20 @@
 ---
 name: bytutti-vector-laser
-description: Crear vectores reales para corte y grabado.
+description: "Crea y revisa vectores editables para corte y grabado láser, SVG, ensambles de madera o acrílico, piezas con ranuras y formas conectadas. Usar al solicitar plantillas de corte, tolerancias, piezas, grabados o validación geométrica."
 ---
 
-# bytutti-vector-laser
+# vector-laser
 
-## Activación
-Crear vectores reales para corte y grabado.
+## Entradas
+Medida y unidad, material, espesor medido, herramienta, tipo de operación, juego o ajuste deseado, kerf de prueba, tipo de unión y formato. No asumir espesor nominal equivalente al real.
 
-## Procedimiento
-Definir unidades mm, espesor real, tolerancia y kerf según prueba. Separar corte y grabado. Revisar contornos cerrados, duplicados, uniones, estabilidad, puentes y puntas. Entregar SVG editable cuando se solicite.
+## Flujo
+1. Definir documento en milímetros con escala coherente entre width/height y viewBox. Crear geometría editable y conservar una versión fuente.
+2. Separar corte, marcado y grabado por capas o convenciones explícitas del flujo. Convertir texto a curvas para producción solo si corresponde; conservar el original editable.
+3. Verificar contornos que deban estar cerrados, líneas duplicadas, autointersecciones, segmentos perdidos, elementos superpuestos, transformaciones, referencias externas e imágenes embebidas. Líneas de grabado abiertas pueden ser válidas.
+4. Evaluar elementos unidos, puentes, puntos frágiles, orientación, ranuras y estabilidad física. Distinguir diseño visual de prueba estructural.
+5. Usar kerf medido y tolerancia específica; evitar compensación doble entre SVG y controlador. No inventar velocidad, potencia ni parámetros de máquina. Seguir restricciones de seguridad del equipo/material; no cortar materiales desconocidos.
+6. Exportar SVG o formato requerido, verificar escala, rutas y vista previa. Recomendar probeta o ensamble de muestra antes de fabricar lotes.
 
-## Restricciones
-No inventar tolerancias verificadas ni sustituir geometría por raster. Recomendar prueba física de ensamble.
-
-## Entrega
-Aplicar los criterios pertinentes, comunicar limitaciones reales y coordinar con bytutti-quality-control.
+## Aceptación
+Geometría real editable, dimensiones verificables, operaciones diferenciadas, sin duplicados o contornos inválidos conocidos; ensamble y ajuste físico pendientes si no se ensayaron. No presentar un mockup como archivo de corte.

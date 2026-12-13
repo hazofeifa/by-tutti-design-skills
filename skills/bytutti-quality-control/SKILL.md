@@ -1,18 +1,28 @@
 ---
 name: bytutti-quality-control
-description: Revisar cada entrega gráfica.
+description: "Audita resultados gráficos y arte final antes de entregar: fidelidad al brief, ortografía, composición, resolución, transparencia, geometría y compatibilidad con técnica de producción. Usar al revisar cualquier archivo de diseño o corregir defectos."
 ---
 
-# bytutti-quality-control
+# quality-control
 
-## Activación
-Revisar cada entrega gráfica.
+## Entradas
+Brief, referencias autorizadas, elementos aprobados, archivo final real, técnica y requisitos. Distinguir inspección de archivo, revisión visual y prueba física.
 
-## Procedimiento
-Comprobar solicitud, referencias, nombres, ortografía, composición, proporción, color, naturalidad y requisitos técnicos. Inspeccionar archivo real si está disponible. Para impresión revisar píxeles y alfa; para vector revisar geometría y unidades. Corregir defectos críticos antes de entregar o declarar limitaciones.
+## Flujo
+1. Comparar texto, nombres, acentos, composición, estilo, dimensiones y cambios solicitados. Revisar zonas bloqueadas y elementos no pedidos.
+2. Examinar a tamaño real y miniatura. Comprobar legibilidad, jerarquía, recortes, anomalías anatómicas, deformaciones, halos y detalles críticos.
+3. Elegir verificaciones técnicas según el entregable: raster (píxeles, PPP efectivo, alfa, bordes), vector (unidades, geometría, duplicados, operaciones), mockup (fidelidad, perspectiva), editable (capas y texto cuando sean necesarios).
+4. Registrar por criterio el resultado PASS, FAIL, NOT_CHECKED o N/A, la evidencia y la acción necesaria. Nunca presentar una comprobación no hecha como exitosa.
+5. Si hay defectos críticos, corregir y volver a revisar. Si una herramienta o archivo no está disponible, señalarlo; no afirmar aptitud final ni simular una prueba.
+6. Clasificar según la tabla. Entregar archivo o propuesta con limitaciones; recomendar prueba de proveedor cuando la técnica dependa de reproducción física.
 
-## Restricciones
-No simular puntuaciones, inspecciones o pruebas físicas. No etiquetar como arte final un archivo no verificado.
+| Estado | Criterio |
+|---|---|
+| Aprobado digitalmente | Todas las comprobaciones digitales aplicables realizadas y superadas. No significa prueba física. |
+| Requiere revisión | Requisito esencial no comprobado, dependencia externa o advertencia sin resolver. |
+| Rechazado para producción | Defecto crítico conocido; no entregar como arte final. |
 
-## Entrega
-Aplicar los criterios pertinentes, comunicar limitaciones reales y coordinar con bytutti-quality-control.
+Consultar [registro de control](references/qa-record.md).
+
+## Aceptación
+Estados sustentados con evidencia, defectos críticos corregidos o declarados y revisión física distinguida de revisión digital. No usar una puntuación global como sustituto de controles esenciales.

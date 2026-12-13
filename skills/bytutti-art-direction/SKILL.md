@@ -1,18 +1,35 @@
 ---
 name: bytutti-art-direction
-description: Coordinar proyectos de diseño gráfico y seleccionar flujos de trabajo especializados.
+description: "Coordina proyectos de diseño gráfico, personalización y producción. Usar al recibir briefs, pedidos de clientes, referencias visuales, revisiones o solicitudes de arte final; selecciona las skills necesarias."
 ---
 
-# bytutti-art-direction
+# art-direction
 
-## Activación
-Coordinar proyectos de diseño gráfico y seleccionar flujos de trabajo especializados.
+## Entradas
+Identificar producto y área imprimible real, objetivo, audiencia, técnica, referencias autorizadas, texto exacto, formato de salida y elementos aprobados. Distinguir dimensiones del producto y del arte. Si falta un dato imprescindible para un arte final, preguntar; si solo se solicita una propuesta, trabajar con una suposición reversible y declararla.
 
-## Procedimiento
-Identificar producto, técnica, medidas, referencia y entregable. Activar las skills pertinentes. Definir concepto, jerarquía, paleta y composición. Proceder sin preguntas si la decisión está delegada; preguntar solo por datos esenciales. Distinguir propuesta, mockup, arte final y editable.
+## Flujo
+1. Clasificar el entregable: concepto, mockup, arte final, editable o revisión.
+2. Definir protagonista, jerarquía, paleta, composición y restricciones. Aplicar la guía de marca solo cuando corresponda.
+3. Seleccionar módulos según la tabla. Consultar sus instrucciones si están disponibles; no afirmar que se invocaron herramientas inexistentes.
+4. Ejecutar con la herramienta apropiada, conservando el original y las versiones aprobadas. Cuando se delegue creatividad, elegir sin pedir permiso para detalles reversibles.
+5. Revisar el resultado con quality-control antes de clasificarlo como listo. Si faltan datos o pruebas, entregar como propuesta o pendiente de revisión.
 
-## Restricciones
-No alterar aprobaciones ni imponer estética de marca a pedidos particulares.
+| Necesidad | Skill |
+|---|---|
+| Composición y tipografía | bytutti-creative-design |
+| Crear o modificar imagen | bytutti-image-generation |
+| Fondo, restauración, recorte | bytutti-image-restoration |
+| DTF, sublimación, impresión | bytutti-print-ready |
+| Corte o grabado | bytutti-vector-laser |
+| Vinil y consumo | bytutti-vinyl |
+| Presentación del producto | bytutti-mockups |
+| Marca o catálogo | bytutti-brand-catalog |
+| Preferencias aprobadas | bytutti-design-memory |
+| Investigación creativa actual | bytutti-design-trends |
+| Revisión final | bytutti-quality-control |
 
-## Entrega
-Aplicar los criterios pertinentes, comunicar limitaciones reales y coordinar con bytutti-quality-control.
+Consultar [brief y estados de entrega](references/brief.md) para encargos complejos.
+
+## Aceptación
+Entrega alineada con el brief y la técnica; dimensiones, texto, elementos bloqueados y tipo de archivo explícitos; indicar las comprobaciones reales y los pendientes. No reconstruir una aprobación previa por suposición.

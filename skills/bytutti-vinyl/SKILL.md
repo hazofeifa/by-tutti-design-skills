@@ -1,18 +1,22 @@
 ---
 name: bytutti-vinyl
-description: Diseñar para vinil textil o adhesivo y calcular consumo.
+description: "Diseña y planifica corte de vinil textil o adhesivo; calcula rendimiento por hoja o rollo, depilado, capas y consumo. Usar para estimar material, distribuir piezas, dimensionar estampados o cotizar corte."
 ---
 
-# bytutti-vinyl
+# vinyl
 
-## Activación
-Diseñar para vinil textil o adhesivo y calcular consumo.
+## Entradas
+Tipo de vinil, cantidad, dimensiones del diseño por color, ancho útil de corte, largo disponible, márgenes laterales y extremos, separación, orientación permitida y tamaño de venta. Distinguir ancho nominal de ancho utilizable.
 
-## Procedimiento
-Definir ancho útil, tamaño, colores, márgenes y separación. Optimizar distribución y rotación permitida. Revisar depilado, piezas pequeñas y capas. Aplicar espejo según material. Calcular filas enteras y desperdicio; distinguir compra y consumo.
+## Flujo
+1. Preparar geometría de corte por color y capa. Revisar trazos mínimos, uniones, piezas sueltas, depilado y registro. Confirmar espejo según tipo de material y flujo.
+2. Usar un esquema de rectángulos envolventes como estimación conservadora; no dividir el área total para afirmar cuántas piezas caben. Para piezas iguales, calcular columnas y filas enteras, usando dimensiones netas y separación.
+3. Comparar orientación 0° y 90° solo si se permite; conservar orientación del acabado, fibra o patrón. Si se mezclan orientaciones, validar con un plano real sin solapes.
+4. Calcular largo requerido para el pedido completo, incluyendo margen de prueba, errores y múltiplos de compra; diferenciar área utilizada, sobrante reutilizable y material comprado. Si hay varios colores, calcular cada uno por separado.
+5. Si se calcula precio, separar materiales, consumibles, mano de obra, gastos indirectos aplicables y recargo configurable. No confundir recargo con margen sobre venta.
+6. Confirmar temperatura, presión y tiempo con instrucciones del fabricante y prueba de material; no dar valores universales.
 
-## Restricciones
-No asumir rendimiento por área solamente. No inventar temperatura ni tiempo de aplicación.
+Consultar [cálculo rectangular de rendimiento](references/layout.md).
 
-## Entrega
-Aplicar los criterios pertinentes, comunicar limitaciones reales y coordinar con bytutti-quality-control.
+## Aceptación
+Cantidad de piezas físicamente realizable en el ancho útil, márgenes y separación explícitos, orientación consistente, consumo y compra diferenciados, costos identificados como estimados cuando corresponda.

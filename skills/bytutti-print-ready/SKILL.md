@@ -1,18 +1,22 @@
 ---
 name: bytutti-print-ready
-description: Preparar arte para DTF, DTF UV, sublimación y papel.
+description: "Prepara y verifica artes finales para DTF textil, DTF UV, sublimación, vinil imprimible e impresión en papel. Usar ante solicitudes de archivos imprimibles, dimensiones físicas, PPP, sangrado, perfiles o transparencias."
 ---
 
-# bytutti-print-ready
+# print-ready
 
-## Activación
-Preparar arte para DTF, DTF UV, sublimación y papel.
+## Entradas
+Técnica, medidas finales del arte y área útil, resolución objetivo, sustrato, requisitos de proveedor, formato y fondo. Confirmar instrucciones de espejo, sangrado y color según el proceso; no universalizarlas.
 
-## Procedimiento
-Calcular píxeles objetivo = cm / 2.54 × PPP; usar 300 PPP como objetivo cuando proceda. Verificar dimensiones, proporción, resolución efectiva, alfa y bordes. Ajustar perfil de color, sangrado y espejo según proveedor y técnica. Distinguir remuestreo de detalle real.
+## Flujo
+1. Calcular dimensiones mínimas: ceil(cm / 2.54 × PPP), por eje. Calcular PPP efectivo con los píxeles nativos y las dimensiones finales. No confundir metadatos PPP con detalle real ni el PPP de imagen con resolución del dispositivo (DPI).
+2. Comprobar proporción y decidir con el usuario si un cambio significativo requiere recorte, expansión o márgenes. No deformar.
+3. Examinar resolución, transparencia, defectos de borde, legibilidad, perfil de color y detalles mínimos reproducibles según la técnica. Inspeccionar el archivo exportado, no únicamente una vista previa.
+4. Para DTF y DTF UV, revisar alfa cuando corresponda y componentes blancos intencionales. Para sublimación, verificar sustrato, orientación y configuración del operador. Para papel, revisar sangrado y márgenes si aplica. Para vinil imprimible, verificar contornos y registro conforme al proveedor.
+5. Exportar de acuerdo con el flujo real; si requiere color específico, perfil ICC, blanco de apoyo, espejo, sangrado o marcas, confirmar con quien produce. No prometer equivalencia de color sin prueba.
+6. Registrar píxeles, tamaño, PPP efectivo, formato, alfa, comprobaciones, ajustes y pendientes. Remuestrear puede cambiar dimensiones, no prueba que aumentó el detalle.
 
-## Restricciones
-No declarar listo para producción si faltan verificaciones; no aplicar espejo universalmente.
+Consultar [perfiles y cálculo de impresión](references/production.md).
 
-## Entrega
-Aplicar los criterios pertinentes, comunicar limitaciones reales y coordinar con bytutti-quality-control.
+## Aceptación
+Archivo inspeccionado, medidas y técnica coherentes, parámetros confirmados o pendientes identificados. No llamar arte final apto si hay defectos críticos, falta archivo real o quedan requisitos esenciales desconocidos.
