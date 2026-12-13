@@ -18,5 +18,9 @@ Original disponible, sujeto que debe conservarse, fondo a retirar, técnica y ta
 
 Consultar [inspección raster y alfa](references/raster-review.md).
 
+## Herramientas opcionales
+Si está disponible la copia completa del proyecto, ejecutar `python -m tools.image_inspector archivo.png` y `python -m tools.alpha_checker archivo.png`. Revisar visualmente los candidatos; los indicadores de alfa no demuestran ausencia de halos. Si no hay herramientas, registrar verificaciones no realizadas.
+
 ## Aceptación
 Fondo realmente transparente cuando sea requerido, sujeto íntegro, blancos internos preservados, sin halos visibles conocidos y resolución informada. Las métricas automáticas son indicios, no sustituyen revisión visual.
+

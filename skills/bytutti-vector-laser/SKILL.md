@@ -16,5 +16,9 @@ Medida y unidad, material, espesor medido, herramienta, tipo de operación, jueg
 5. Usar kerf medido y tolerancia específica; evitar compensación doble entre SVG y controlador. No inventar velocidad, potencia ni parámetros de máquina. Seguir restricciones de seguridad del equipo/material; no cortar materiales desconocidos.
 6. Exportar SVG o formato requerido, verificar escala, rutas y vista previa. Recomendar probeta o ensamble de muestra antes de fabricar lotes.
 
+## Herramientas opcionales
+Ejecutar `python -m tools.svg_validator archivo.svg` cuando el repositorio esté disponible. Tratar hallazgos como advertencias estáticas; incluso NO_STATIC_FLAGS requiere inspección geométrica y de escala en el programa de corte.
+
 ## Aceptación
 Geometría real editable, dimensiones verificables, operaciones diferenciadas, sin duplicados o contornos inválidos conocidos; ensamble y ajuste físico pendientes si no se ensayaron. No presentar un mockup como archivo de corte.
+

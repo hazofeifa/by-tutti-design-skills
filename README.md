@@ -27,6 +27,10 @@ Open-source, modular AI workflow instructions for professional graphic design, p
 
 Each skill now specifies inputs, actionable steps and acceptance criteria. Selected skills contain on-demand references for calculations, QA records and revision decisions. See [behavioral acceptance cases](tests/acceptance-cases.md); these are test scenarios, not evidence of completed production tests.
 
+## Version 1.2: executable technical toolkit
+
+Eight Python command-line tools provide raster inspection, alpha/edge candidate analysis, pixel comparisons, print sizing, static SVG preflight, rectangular material planning, batch costing and skill structure validation. See [Technical toolkit](docs/tools.md) for installation, examples, limits and tests. A command result is not proof of physical production readiness.
+
 ## Getting started
 
 1. Clone or download this repository.
@@ -34,7 +38,7 @@ Each skill now specifies inputs, actionable steps and acceptance criteria. Selec
 3. Start with art direction; select the production-specific skills and use quality control before delivery.
 4. Specify the intended product, dimensions, technique, references, and output format. Keep private customer materials outside the repository.
 
-These files provide workflow instructions, not an image engine, installed agent, or automatic validator. Compatibility and capabilities depend on your assistant. Human review and material-specific tests remain necessary.
+The skills provide workflow instructions; the optional technical toolkit supports specific digital checks. Neither is an image engine or automatically installed agent. Compatibility and capabilities depend on your assistant. Human review and material-specific tests remain necessary.
 
 See [a fictional print example](examples/print-workflow.md).
 
@@ -47,3 +51,4 @@ We welcome pull requests, bug reports, translations and practical improvements. 
 The instructions and repository code are distributed under the [MIT License](LICENSE). No license is granted for By Tutti trademarks, logos, customer designs or third-party assets. This project does not distribute those assets.
 
 Originally developed from By Tutti's practical graphic-design and personalized-product workflows.
+

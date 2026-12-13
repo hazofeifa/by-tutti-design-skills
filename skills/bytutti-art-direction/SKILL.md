@@ -31,5 +31,9 @@ Identificar producto y área imprimible real, objetivo, audiencia, técnica, ref
 
 Consultar [brief y estados de entrega](references/brief.md) para encargos complejos.
 
+## Herramientas opcionales
+Cuando exista una copia completa del repositorio, consultar la guía `docs/tools.md` y elegir las herramientas técnicas de apoyo según la técnica. Una skill instalada de forma independiente puede no disponer de ellas; no fingir ejecución.
+
 ## Aceptación
 Entrega alineada con el brief y la técnica; dimensiones, texto, elementos bloqueados y tipo de archivo explícitos; indicar las comprobaciones reales y los pendientes. No reconstruir una aprobación previa por suposición.
+
