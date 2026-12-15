@@ -113,3 +113,9 @@
 - Added bilingual overview, contribution guidelines and a fictional print workflow.
 - MIT-licensed instructions; no customer assets, tools or automatic installation included.
 
+## 2.13.0 — Phase 12
+
+- Local raster restoration: border-connected white background removal, protected regions, bounded opt-in alpha halo cleanup, alpha crop and proportional resizing.
+- Effective source PPI distinguished from resampled output PPI; exclusive PNG output preserves original files.
+- CLI `restore`, restoration skill guidance and synthetic regression coverage. Retains 18 skills. No remote image calls.
+
