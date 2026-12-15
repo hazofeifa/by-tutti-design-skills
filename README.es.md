@@ -107,3 +107,7 @@ La herramienta 18, `bytutti identity`, propone seis perfiles, valida perfiles lo
 ## Versión 2.12: activación contextual e integridad
 
 La fase 11 separa ausencia de fondo y rechazo de técnica, reconoce troqueles y composiciones, distingue tutoriales y exportaciones, y evita activar diseño durante mantenimiento del repositorio. La traza explica las técnicas detectadas, rechazadas y heredadas. El validador exige las 18 skills esperadas. El banco ficticio se amplía a 94 casos; ver [activación y pruebas](docs/skill-activation.md). No equivale a un modelo semántico ni a agentes autónomos.
+
+## Fase 12 — v2.13.0
+
+Motor raster local: `bytutti restore original.png salida.png --remove-background --crop`. Conserva el original e informa PPI efectivo. Consultar [máscaras, opciones y limitaciones](docs/local-raster.md). Se mantienen las 18 skills y se añade el comando 19.

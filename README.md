@@ -113,3 +113,7 @@ The 18th tool, `bytutti identity`, proposes six compatible style profiles, valid
 ## Version 2.12: contextual routing and integrity
 
 Phase 11 strengthens bilingual intent routing: separate missing backgrounds from rejected production methods, handle troqueles and compositions, distinguish tutorials and exports, and skip repository maintenance. Routing traces explain detected, rejected and inherited techniques. The validator now requires all 18 expected skills. The expanded synthetic benchmark has 94 cases; see [activation and acceptance](docs/skill-activation.md). It is not a semantic model or autonomous agent.
+
+## Phase 12 — v2.13.0
+
+Local, non-destructive raster processing: `bytutti restore input.png output.png --remove-background --crop`. See [options, protection masks, effective PPI and limitations](docs/local-raster.md). The library retains 18 skills; the toolkit now has 19 commands.

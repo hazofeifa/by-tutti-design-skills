@@ -14,6 +14,7 @@ from .design_evaluation import load, obj, version, string
 from .skill_validator import validate_skills, EXPECTED
 
 COMMANDS = {
+    "restore": "image_restoration",
     "print": "print_calculator", "image": "image_inspector", "alpha": "alpha_checker",
     "compare": "design_compare", "svg": "svg_validator", "material": "material_optimizer",
     "cost": "cost_calculator", "validate": "skill_validator", "workflow": "design_workflow",
