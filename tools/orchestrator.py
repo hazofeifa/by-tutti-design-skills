@@ -276,8 +276,14 @@ def handoff(state, role):
     return _packet(state,nodes,active,revisions,role)
 
 def artifact_paths(job):
-    return {f"{section}.{key}": job[section][key] for section,key in
+    paths = {f"{section}.{key}": job[section][key] for section,key in
             (("raster","file"),("revision","before"),("svg","file")) if section in job}
+    for index, operation in enumerate(job.get('operations', [])):
+        for key in ('input', 'output'):
+            paths[f'operations.{index}.{key}'] = operation[key]
+        if operation.get('options', {}).get('protect_mask'):
+            paths[f'operations.{index}.protect_mask'] = operation['options']['protect_mask']
+    return paths
 
 def artifact_manifest(job,base):
     base=Path(base).resolve()

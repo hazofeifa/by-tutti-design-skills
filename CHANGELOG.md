@@ -125,3 +125,9 @@
 - Exact polygon/polyline simplification with retained curves, styles, transforms, duplicates and polygon dash origins; active/referenced SVG rejected.
 - New `vectorize` and `svg-optimize` commands, laser/vinyl/QA integration, synthetic regression tests. Retains 18 skills; no image services or customer assets.
 
+## 2.14.1 — Coordinator integration
+
+- Explicit local processing pipeline in workflow briefs; validation before writing, exclusive outputs and artifact checks after processing.
+- Orchestration binds operation sources, outputs and masks without running transformations during technical review.
+- Resampling requests retain a native-detail review gate. No phase 14 features, extra skills or external image calls.
+

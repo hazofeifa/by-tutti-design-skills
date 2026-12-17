@@ -75,3 +75,6 @@ For multi-stage work use [orchestration](orchestration.md) to coordinate handoff
 
 ## Intent-specific planning (v2.9)
 A review is read-only unless revision is explicitly requested. A tutorial provides instructions, not a generated artifact. A material-estimate calculates layout without requiring prices or a cost check. Missing data remains NOT_CHECKED; choosing a route is not approval.
+# Explicit local processing
+
+Version 2.14.1 adds optional `operations` and `--run --process` for restoration and vector engines. Existing planning/checking remains read-only without `--process`. See [pipeline schema and example](local-processing.md).

@@ -121,3 +121,6 @@ Local, non-destructive raster processing: `bytutti restore input.png output.png 
 ## Phase 13 — v2.14.0
 
 Local monochrome vectorization: `bytutti vectorize input.png output.svg --width-mm 100`. Conservative polygon simplification: `bytutti svg-optimize input.svg optimized.svg`. Preserves sources, closed silhouette holes and physical proportions. Retains 18 skills, now 21 commands. See [scope, regression contract and manufacturing limitations](docs/local-vector.md).
+## Coordinator integration — v2.14.1
+
+Run restoration → vectorization → SVG optimization explicitly with `bytutti workflow job.json --run --process`, then inspect the generated artifacts. Planning and ordinary checks remain read-only. See [local processing](docs/local-processing.md). Retains 18 skills and 21 commands.

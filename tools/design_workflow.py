@@ -1,4 +1,4 @@
-"""Local, deterministic design workflow coordinator. Plans and checks; does not generate artwork."""
+"""Local workflow coordinator with explicitly requested raster/vector processing."""
 import argparse
 import json
 from pathlib import Path
@@ -11,6 +11,7 @@ from .svg_validator import validate
 from .material_optimizer import optimize
 from .cost_calculator import calculate_cost
 from .skill_validator import validate_skills
+from .local_processing import validate_operations, process_operations
 
 ROOT = Path(__file__).resolve().parents[1]
 TECHNIQUES = {"dtf-textile", "dtf-uv", "sublimation", "paper-print", "printable-vinyl", "vinyl-cut", "laser-cut", "laser-engrave"}
@@ -29,7 +30,7 @@ ORDER = ("art-direction","design-memory","design-trends","creative-design","prod
          "packaging","typography","pattern-design","color-management","brand-catalog",
          "image-generation","image-restoration","print-ready","vector-laser","vinyl",
          "production-costs","mockups","quality-control")
-JOB_FIELDS = {"schema_version","deliverable","techniques","features","print","raster","revision","svg","material","costs"}
+JOB_FIELDS = {"schema_version","deliverable","techniques","features","print","raster","revision","svg","material","costs","operations"}
 SECTIONS = {
     "print": {"width_cm","height_cm","ppi","aspect_tolerance_percent"},
     "raster": {"file","require_transparency","first_frame"},
@@ -75,6 +76,8 @@ def validate_job(job):
         raise ValueError("Specify a known deliverable")
     _choice_list(job.get("techniques",[]), TECHNIQUES, "techniques")
     _choice_list(job.get("features",[]), set(FEATURES), "features")
+    if "operations" in job:
+        validate_operations(job['operations'])
     for section, fields in SECTIONS.items():
         if section not in job:
             continue
@@ -159,6 +162,8 @@ def plan(job):
         add("production-costs","quote or cost inputs")
     if "raster" in job and job["raster"].get("require_transparency"):
         add("image-restoration","required transparency")
+    for operation in job.get('operations', []):
+        add('image-restoration' if operation['engine'] == 'restore' else 'vector-laser', 'explicit local processing')
     for feature in job.get("features",[]):
         add(FEATURES[feature],"explicit feature: "+feature)
     checks=["skill_structure"]
@@ -174,12 +179,20 @@ def plan(job):
         checks.append("material_layout")
     if d=="quote" or "costs" in job or "costing" in job.get("features",[]):
         checks.append("batch_cost")
+    if job.get('operations'):
+        final_engine = job['operations'][-1]['engine']
+        for check in (('raster_inspection', 'alpha_review') if final_engine == 'restore' else ('svg_preflight',)):
+            if check not in checks:
+                checks.append(check)
     return {"schema_version":1,"deliverable":d,"techniques":sorted(techniques),
             "skills":[{"name":"bytutti-"+n,"path":f"skills/bytutti-{n}/SKILL.md","reasons":selected[n]} for n in ORDER if n in selected],
-            "planned_checks":checks,"note":"Selected skills are reading guidance, not executed AI agents."}
+            "planned_checks":checks,"planned_operations":job.get('operations', []),
+            "note":"Selected skills are reading guidance, not executed AI agents."}
 
 
-def run(job, base, execute=False, include_guidance=False, root=ROOT):
+def run(job, base, execute=False, include_guidance=False, root=ROOT, process=False):
+    if process and not execute:
+        raise ValueError('Processing requires explicit execution')
     base=Path(base).resolve()
     root=Path(root).resolve()
     result=plan(job)
@@ -232,9 +245,39 @@ def run(job, base, execute=False, include_guidance=False, root=ROOT):
         ok=a["valid"] and expected<=present
         return ("PASS" if ok else "FAIL","Skill files and reference structure; not behavioral validation.",a)
     action("skill_structure",check_skills)
+    if process and job.get('operations'):
+        if result['checks'][0]['status'] != 'PASS':
+            result.update(status='BLOCKED', production_approved=False)
+            return result
+        try:
+            result['processing'] = process_operations(job['operations'], base)
+            resampled = any(step['evidence'].get('resampled') for step in result['processing'])
+            record('local_processing', 'REVIEW' if resampled else 'PASS',
+                   'Local outputs created. Resampling never certifies native detail.', result['processing'])
+        except (ValueError, OSError, ArithmeticError, ImportError) as exc:
+            record('local_processing', 'ERROR', str(exc))
+            result.update(status='BLOCKED', production_approved=False)
+            return result
     pd=job.get("print")
     rd=job.get("raster")
     svg=job.get("svg")
+    if job.get('operations'):
+        def processing_files():
+            for operation in job['operations']:
+                for key in ('input', 'output'):
+                    _safe_file(base, operation[key])
+                mask = operation.get('options', {}).get('protect_mask')
+                if mask:
+                    _safe_file(base, mask)
+            return 'PASS', 'Declared local processing files exist; this check does not execute or authenticate their creation.', None
+        action('processing_files', processing_files)
+        final = job['operations'][-1]
+        if final['engine'] == 'restore' and not rd:
+            rd = {'file': final['output']}
+        elif final['engine'] != 'restore' and not svg:
+            svg = {'file': final['output']}
+        if any('width_px' in step.get('options', {}) for step in job['operations'] if step['engine'] == 'restore'):
+            record('native_detail', 'REVIEW', 'Requested resampling requires native-source PPI review; output pixels cannot certify source detail.')
     def print_target():
         if not pd:
             return "NOT_CHECKED","Real print dimensions and target PPI required.",None
@@ -325,7 +368,7 @@ def run(job, base, execute=False, include_guidance=False, root=ROOT):
     statuses={c["status"] for c in result["checks"]}
     result["status"]="BLOCKED" if statuses & {"FAIL","ERROR"} else "REVIEW_REQUIRED" if statuses & {"REVIEW","NOT_CHECKED"} or len(result["checks"])==1 else "DIGITAL_CHECKS_PASSED"
     result["production_approved"]=False
-    result["limitations"]="All statuses concern only the listed deterministic checks. The coordinator does not invoke an AI, inspect semantic design fidelity, generate artwork, approve a quote, or test physical production."
+    result["limitations"]="Listed checks and explicitly requested local processing only. No AI, semantic fidelity certification, quote approval or physical production testing. Existing outputs may be checked without re-executing operations."
     return result
 
 
@@ -342,12 +385,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("brief",help="JSON brief; assets must be relative to the brief directory")
     p.add_argument("--run",action="store_true",help="Execute planned local checks; default plans only")
+    p.add_argument('--process', action='store_true', help='With --run, create the explicitly listed local operation outputs')
     p.add_argument("--include-guidance",action="store_true",help="Include selected SKILL.md bodies (not executed)")
     a=p.parse_args()
     try:
         brief=Path(a.brief).resolve()
         job=json.loads(read_text_limited(brief,limit=100_000),object_pairs_hook=strict_object)
-        report=run(job,brief.parent,a.run,a.include_guidance)
+        report=run(job,brief.parent,a.run,a.include_guidance,process=a.process)
         emit(report)
     except (ValueError,OSError,ArithmeticError,ImportError) as exc:
         p.exit(2,f"Error: {exc}\n")

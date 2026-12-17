@@ -6,6 +6,8 @@ description: "Coordina proyectos de diseño gráfico, personalización y producc
 # art-direction
 
 ## Entradas
+Para pedidos con archivo local, el coordinador admite `operations` de restauración, vectorización y optimización. Usar `bytutti workflow pedido.json --run --process` solo cuando la transformación esté solicitada; `--run` revisa archivos existentes sin crearlos. Respetar originales, máscaras y revisión manual. No confundir remuestreo con detalle nativo.
+
 Identificar producto y área imprimible real, objetivo, audiencia, técnica, referencias autorizadas, texto exacto, formato de salida y elementos aprobados. Distinguir dimensiones del producto y del arte. Si falta un dato imprescindible para un arte final, preguntar; si solo se solicita una propuesta, trabajar con una suposición reversible y declararla.
 
 ## Flujo
