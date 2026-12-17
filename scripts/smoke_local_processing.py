@@ -1,0 +1,34 @@
+"""Exercise installed workflow processing outside the source checkout."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from PIL import Image, ImageDraw
+
+
+def smoke():
+    with tempfile.TemporaryDirectory() as directory:
+        base = Path(directory)
+        image = Image.new('RGB', (8, 8), 'white')
+        ImageDraw.Draw(image).rectangle((2, 2, 5, 5), fill='black')
+        image.save(base / 'source.png')
+        job = {'schema_version': 1, 'deliverable': 'vector', 'operations': [
+            {'engine': 'restore', 'input': 'source.png', 'output': 'restored.png', 'options': {'remove_background': True}},
+            {'engine': 'vectorize', 'input': 'restored.png', 'output': 'traced.svg', 'options': {'width_mm': 20, 'mode': 'alpha'}},
+            {'engine': 'svg-optimize', 'input': 'traced.svg', 'output': 'final.svg'}],
+            'svg': {'file': 'final.svg', 'width_mm': 20, 'height_mm': 20}}
+        (base / 'job.json').write_text(json.dumps(job), encoding='utf-8')
+        command = [sys.executable, '-m', 'bytutti_design.distribution']
+        for arguments in (['doctor'], ['workflow', 'job.json', '--run', '--process'], ['workflow', 'job.json', '--run']):
+            completed = subprocess.run(command + arguments, cwd=base, capture_output=True, text=True, check=True)
+            report = json.loads(completed.stdout)
+            if arguments[0] == 'doctor':
+                assert report['skills']['status'] == 'PASS' and report['skills']['count'] == 18
+            else:
+                assert report['status'] == 'DIGITAL_CHECKS_PASSED' and report['production_approved'] is False
+        print('Installed local pipeline and read-only recheck: PASS')
+
+
+if __name__ == '__main__':
+    smoke()

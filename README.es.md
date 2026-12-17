@@ -115,3 +115,6 @@ Motor raster local: `bytutti restore original.png salida.png --remove-background
 ## Fase 13 — v2.14.0
 
 Vectorización monocroma local: `bytutti vectorize original.png contorno.svg --width-mm 100`. Simplificación conservadora: `bytutti svg-optimize original.svg optimizado.svg`. Conserva originales, huecos y proporciones físicas. Mantiene 18 skills y amplía a 21 comandos. Ver [alcance, pruebas y limitaciones de fabricación](docs/local-vector.md).
+## Integración del coordinador — v2.14.1
+
+Ejecutar restauración → vectorización → optimización mediante `bytutti workflow job.json --run --process`. Después se verifican los archivos generados; planificar o revisar sin `--process` no escribe archivos. Ver [esquema y límites](docs/local-processing.md). Mantiene 18 skills y 21 comandos.

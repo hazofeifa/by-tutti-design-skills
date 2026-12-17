@@ -11,13 +11,18 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from tools._version import __version__
-from tools.distribution import bundle
+from tools.distribution import bundle, resources
 
 def build(destination):
     out=Path(destination).resolve()
     out.mkdir(parents=True,exist_ok=False)
     # Build via local installed build backend; caller installs dependencies/build tools first.
     subprocess.run([sys.executable,"-m","pip","wheel","--no-build-isolation","--no-deps","--wheel-dir",str(out),str(ROOT)],check=True)
+    expected = {'bytutti_assets/' + name.removeprefix('skills/'): raw for name, raw in resources().items()}
+    with ZipFile(next(out.glob('*.whl'))) as wheel:
+        actual = {name: wheel.read(name) for name in wheel.namelist() if name.startswith('bytutti_assets/') and not name.endswith('.py')}
+    if actual != expected:
+        raise ValueError('Wheel resources differ from source; clear stale build data and rebuild in a new destination')
     bundle(out/f"By_Tutti_Skills_{__version__}.zip",out/"individual")
     # Aggregate the 18 individually importable ZIPs (no generated artwork).
     with ZipFile(out/f"By_Tutti_Individual_Skills_{__version__}.zip","x",compression=ZIP_DEFLATED) as z:
