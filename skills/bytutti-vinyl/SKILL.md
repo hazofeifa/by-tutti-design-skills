@@ -21,6 +21,8 @@ Derivar medidas a diseño de producto y consumo a costos; no inferir ancho del r
 Consultar [cálculo rectangular de rendimiento](references/layout.md).
 
 ## Herramientas opcionales
+Para siluetas de corte locales: `bytutti vectorize original.png corte.svg --width-mm 100 --mode dark`. Umbral configurable con `--threshold`; alfa con `--mode alpha`. Optimizar polígonos con `bytutti svg-optimize corte.svg optimizado.svg`. Conserva originales; no separa colores ni calcula líneas centrales, depilado o compensaciones. Revisar huecos, islas y tamaño mínimo en el programa de corte antes de producir.
+
 Para rectángulos envolventes, ejecutar `python -m tools.material_optimizer --help` y suministrar dimensiones, márgenes, cantidad y rotación permitida. Para costos, usar `python -m tools.cost_calculator --help`. El optimizador no prueba anidado libre ni calcula reserva automática; declarar suposiciones.
 
 ## Coordinación especializada

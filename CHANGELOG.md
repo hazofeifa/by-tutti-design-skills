@@ -119,3 +119,9 @@
 - Effective source PPI distinguished from resampled output PPI; exclusive PNG output preserves original files.
 - CLI `restore`, restoration skill guidance and synthetic regression coverage. Retains 18 skills. No remote image calls.
 
+## 2.14.0 — Phase 13
+
+- Local monochrome raster-to-SVG contours with holes, explicit mm scale, alpha/luminance thresholds and bounded complexity.
+- Exact polygon/polyline simplification with retained curves, styles, transforms, duplicates and polygon dash origins; active/referenced SVG rejected.
+- New `vectorize` and `svg-optimize` commands, laser/vinyl/QA integration, synthetic regression tests. Retains 18 skills; no image services or customer assets.
+

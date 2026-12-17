@@ -111,3 +111,7 @@ La fase 11 separa ausencia de fondo y rechazo de técnica, reconoce troqueles y 
 ## Fase 12 — v2.13.0
 
 Motor raster local: `bytutti restore original.png salida.png --remove-background --crop`. Conserva el original e informa PPI efectivo. Consultar [máscaras, opciones y limitaciones](docs/local-raster.md). Se mantienen las 18 skills y se añade el comando 19.
+
+## Fase 13 — v2.14.0
+
+Vectorización monocroma local: `bytutti vectorize original.png contorno.svg --width-mm 100`. Simplificación conservadora: `bytutti svg-optimize original.svg optimizado.svg`. Conserva originales, huecos y proporciones físicas. Mantiene 18 skills y amplía a 21 comandos. Ver [alcance, pruebas y limitaciones de fabricación](docs/local-vector.md).

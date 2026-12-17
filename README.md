@@ -117,3 +117,7 @@ Phase 11 strengthens bilingual intent routing: separate missing backgrounds from
 ## Phase 12 — v2.13.0
 
 Local, non-destructive raster processing: `bytutti restore input.png output.png --remove-background --crop`. See [options, protection masks, effective PPI and limitations](docs/local-raster.md). The library retains 18 skills; the toolkit now has 19 commands.
+
+## Phase 13 — v2.14.0
+
+Local monochrome vectorization: `bytutti vectorize input.png output.svg --width-mm 100`. Conservative polygon simplification: `bytutti svg-optimize input.svg optimized.svg`. Preserves sources, closed silhouette holes and physical proportions. Retains 18 skills, now 21 commands. See [scope, regression contract and manufacturing limitations](docs/local-vector.md).
