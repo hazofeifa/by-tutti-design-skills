@@ -19,6 +19,8 @@ Coordinar tolerancias de material y revisar geometría; no entregar un raster in
 6. Exportar SVG o formato requerido, verificar escala, rutas y vista previa. Recomendar probeta o ensamble de muestra antes de fabricar lotes.
 
 ## Herramientas opcionales
+Motor local: `bytutti vectorize original.png contorno.svg --width-mm 100 --mode dark --threshold 128`. Genera siluetas monocromas cerradas con huecos, no curvas suavizadas ni líneas centrales. `--mode alpha` usa transparencia. `bytutti svg-optimize original.svg optimizado.svg` elimina vértices exactamente colineales de polígonos/polilíneas, conserva curvas y duplicados y rechaza SVG activo o referenciado. Ambas salidas deben ser nuevas. Revisar escala, esquinas, islas, capas y kerf en el software de corte y realizar probeta. No implica aprobación de producción.
+
 Ejecutar `python -m tools.svg_validator archivo.svg` cuando el repositorio esté disponible. Tratar hallazgos como advertencias estáticas; incluso NO_STATIC_FLAGS requiere inspección geométrica y de escala en el programa de corte.
 
 ## Coordinación especializada

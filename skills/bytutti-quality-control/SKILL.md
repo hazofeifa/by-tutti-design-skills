@@ -6,6 +6,8 @@ description: "Audita resultados gráficos y arte final antes de entregar: fideli
 # quality-control
 
 ## Entradas
+En SVG derivados del motor local, revisar el umbral, dimensiones en mm, huecos y contornos junto con `bytutti svg archivo.svg`. Los informes de `vectorize` y `svg-optimize` no certifican fabricación. Comparar visualmente con el original y probar el material.
+
 Brief, referencias autorizadas, elementos aprobados, archivo final real, técnica y requisitos. Distinguir inspección de archivo, revisión visual y prueba física.
 
 ## Flujo
