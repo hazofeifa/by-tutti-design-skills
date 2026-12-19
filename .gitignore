@@ -11,7 +11,7 @@ examples/vision/previews/
 build/
 dist/
 *.egg-info/
-.installed-test/
+.installed-test
 # Local design memory must never be committed.
 *.sqlite
 *.sqlite3
