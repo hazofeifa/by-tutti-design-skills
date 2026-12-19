@@ -124,3 +124,6 @@ Local monochrome vectorization: `bytutti vectorize input.png output.svg --width-
 ## Coordinator integration — v2.14.1
 
 Run restoration → vectorization → SVG optimization explicitly with `bytutti workflow job.json --run --process`, then inspect the generated artifacts. Planning and ordinary checks remain read-only. See [local processing](docs/local-processing.md). Retains 18 skills and 21 commands.
+## Phase 14 — v2.15.0
+
+Generate a nominal open cardstock tray with `bytutti packaging tray.svg --width-mm 100 --depth-mm 60 --height-mm 30 --tab-mm 15`. Separate cut/fold groups and four glue tabs; also integrated with explicit coordinator processing. Retains 18 skills, now 22 commands. See [parameters, examples and physical prototype limits](docs/parametric-packaging.md).

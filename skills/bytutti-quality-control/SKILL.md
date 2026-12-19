@@ -6,6 +6,8 @@ description: "Audita resultados gráficos y arte final antes de entregar: fideli
 # quality-control
 
 ## Entradas
+En bandejas del motor `packaging`, comprobar corte y doblez por separado, pestañas, escala en mm y ensamble con el material real. `PROTOTYPE_REQUIRED` y `REVIEW_REQUIRED` mantienen abierta la aprobación física aunque las pruebas digitales pasen.
+
 En SVG derivados del motor local, revisar el umbral, dimensiones en mm, huecos y contornos junto con `bytutti svg archivo.svg`. Los informes de `vectorize` y `svg-optimize` no certifican fabricación. Comparar visualmente con el original y probar el material.
 
 Brief, referencias autorizadas, elementos aprobados, archivo final real, técnica y requisitos. Distinguir inspección de archivo, revisión visual y prueba física.

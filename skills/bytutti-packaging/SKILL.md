@@ -9,6 +9,8 @@ description: "Diseña empaques personalizados, cajas, etiquetas, envolturas, tar
 Contenido y medidas reales, orientación, material y espesor/calibre, dimensiones internas y externas necesarias, método de fabricación, tipo de cierre, plantilla autorizada, área gráfica y requisitos del proveedor. Definir si se pide concepto gráfico, troquel funcional o mockup.
 
 ## Flujo
+Motor local v2.15: `bytutti packaging bandeja.svg --width-mm 100 --depth-mm 60 --height-mm 30 --tab-mm 15`. Genera una bandeja abierta de cartulina con cuatro pestañas de pegado, un corte cerrado y ocho dobleces separados. Medidas nominales entre dobleces; no medidas internas garantizadas. No genera tapa, ranuras de cierre ni compensación de espesor/kerf. Puede ejecutarse como primer motor `packaging` en `operations` del coordinador mediante `--run --process`, sin archivo de entrada. El estado exige prototipo físico; verificar material y mapear corte/doblez antes de fabricar.
+
 Coordinar producto, vector o impresión según la técnica; comprobar dimensión y ensamble.
 
 1. Verificar dimensiones y holgura requerida con el objeto real; distinguir dimensiones internas, externas y desarrolladas. Confirmar si es empaque plegable, rígido o etiqueta.

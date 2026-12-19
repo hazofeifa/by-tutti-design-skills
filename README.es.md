@@ -118,3 +118,6 @@ Vectorización monocroma local: `bytutti vectorize original.png contorno.svg --w
 ## Integración del coordinador — v2.14.1
 
 Ejecutar restauración → vectorización → optimización mediante `bytutti workflow job.json --run --process`. Después se verifican los archivos generados; planificar o revisar sin `--process` no escribe archivos. Ver [esquema y límites](docs/local-processing.md). Mantiene 18 skills y 21 comandos.
+## Fase 14 — v2.15.0
+
+Generar una bandeja abierta de cartulina: `bytutti packaging bandeja.svg --width-mm 100 --depth-mm 60 --height-mm 30 --tab-mm 15`. Cuatro pestañas y grupos separados de corte/doblez, con ejecución explícita desde el coordinador. Mantiene 18 skills y amplía a 22 comandos. Ver [parámetros y límites del prototipo](docs/parametric-packaging.md).

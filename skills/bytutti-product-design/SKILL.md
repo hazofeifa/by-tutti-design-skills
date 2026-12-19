@@ -6,6 +6,8 @@ description: "Adapta diseños personalizados a productos físicos como tazas, va
 # product-design
 
 ## Entradas
+Para bandejas paramétricas de cartulina, el motor `bytutti packaging` usa medidas nominales de base y altura entre dobleces. La capacidad útil real depende del material y armado: confirmar holgura con el contenido y una probeta física antes de aprobar.
+
 Fotografía o ficha autorizada, producto y variante exactos, dimensiones medidas, superficie útil real, técnica, orientación, plantilla del proveedor y elementos físicos que deben permanecer visibles. Distinguir tamaño externo del área de producción.
 
 ## Flujo

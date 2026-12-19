@@ -14,6 +14,7 @@ from .design_evaluation import load, obj, version, string
 from .skill_validator import validate_skills, EXPECTED
 
 COMMANDS = {
+    "packaging": "packaging",
     "vectorize": "vectorize", "svg-optimize": "svg_optimizer",
     "restore": "image_restoration",
     "print": "print_calculator", "image": "image_inspector", "alpha": "alpha_checker",

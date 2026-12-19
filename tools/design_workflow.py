@@ -164,6 +164,9 @@ def plan(job):
         add("image-restoration","required transparency")
     for operation in job.get('operations', []):
         add('image-restoration' if operation['engine'] == 'restore' else 'vector-laser', 'explicit local processing')
+        if operation['engine'] == 'packaging':
+            add('packaging', 'parametric tray generation')
+            add('product-design', 'nominal dimensions and physical fit')
     for feature in job.get("features",[]):
         add(FEATURES[feature],"explicit feature: "+feature)
     checks=["skill_structure"]
@@ -262,10 +265,13 @@ def run(job, base, execute=False, include_guidance=False, root=ROOT, process=Fal
     rd=job.get("raster")
     svg=job.get("svg")
     if job.get('operations'):
+        if any(step['engine'] == 'packaging' for step in job['operations']):
+            record('packaging_prototype', 'REVIEW', 'Nominal cardstock tray geometry requires material, scoring and physical assembly verification.')
         def processing_files():
             for operation in job['operations']:
                 for key in ('input', 'output'):
-                    _safe_file(base, operation[key])
+                    if key in operation:
+                        _safe_file(base, operation[key])
                 mask = operation.get('options', {}).get('protect_mask')
                 if mask:
                     _safe_file(base, mask)
