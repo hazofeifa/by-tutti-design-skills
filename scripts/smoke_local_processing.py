@@ -28,6 +28,16 @@ def smoke():
             else:
                 assert report['status'] == 'DIGITAL_CHECKS_PASSED' and report['production_approved'] is False
         print('Installed local pipeline and read-only recheck: PASS')
+        packaging = {'schema_version': 1, 'deliverable': 'vector', 'operations': [
+            {'engine': 'packaging', 'output': 'tray.svg', 'options': {'width_mm': 100, 'depth_mm': 60, 'height_mm': 30, 'tab_mm': 15}},
+            {'engine': 'svg-optimize', 'input': 'tray.svg', 'output': 'tray-final.svg'}]}
+        (base / 'packaging.json').write_text(json.dumps(packaging), encoding='utf-8')
+        for arguments in (['workflow', 'packaging.json', '--run', '--process'], ['workflow', 'packaging.json', '--run']):
+            completed = subprocess.run(command + arguments, cwd=base, capture_output=True, text=True)
+            assert completed.returncode == 3, completed.stderr
+            report = json.loads(completed.stdout)
+            assert report['status'] == 'REVIEW_REQUIRED' and report['production_approved'] is False
+        print('Installed packaging pipeline and prototype review gate: PASS')
 
 
 if __name__ == '__main__':

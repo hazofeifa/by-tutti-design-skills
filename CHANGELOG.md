@@ -131,3 +131,8 @@
 - Orchestration binds operation sources, outputs and masks without running transformations during technical review.
 - Resampling requests retain a native-detail review gate. No phase 14 features, extra skills or external image calls.
 
+## 2.15.0 — Phase 14
+
+- Local parametric open cardstock tray with nominal mm dimensions, four beveled glue tabs, one cut perimeter and eight separate fold lines.
+- Packaging CLI and explicit coordinator engine, output provenance in orchestration and persistent physical-prototype review gate.
+- Geometry, parameter, CLI and installed-package regression tests. Retains 18 skills; 22 commands. No thickness/kerf, lid, locking slots or physical fit certification.

@@ -7,8 +7,10 @@ from .common import read_text_limited
 from .image_restoration import restore
 from .raster import load_rgba
 from .vector_tools import trace, optimize_svg
+from .packaging import tray
 
 OPTIONS = {
+    'packaging': {key: float for key in ('width_mm', 'depth_mm', 'height_mm', 'tab_mm', 'clearance_mm', 'margin_mm')},
     'restore': {'remove_background': bool, 'tolerance': int, 'halo_radius': int,
                 'halo_strength': float, 'crop': bool, 'width_px': int, 'width_cm': float,
                 'protect_mask': str, 'first_frame': bool},
@@ -18,8 +20,8 @@ OPTIONS = {
 
 
 def validate_operations(operations):
-    if not isinstance(operations, list) or not 1 <= len(operations) <= 3:
-        raise ValueError('operations must contain one to three local steps')
+    if not isinstance(operations, list) or not 1 <= len(operations) <= 4:
+        raise ValueError('operations must contain one to four local steps')
     engines = set()
     for operation in operations:
         if not isinstance(operation, dict) or set(operation) - {'engine', 'input', 'output', 'options'}:
@@ -28,12 +30,17 @@ def validate_operations(operations):
         if not isinstance(engine, str) or engine not in OPTIONS or engine in engines:
             raise ValueError('Choose each local engine at most once')
         engines.add(engine)
-        for key in ('input', 'output'):
+        if engine == 'packaging':
+            if operation is not operations[0] or 'input' in operation:
+                raise ValueError('Packaging must be the first step, without an input file')
+        for key in (('output',) if engine == 'packaging' else ('input', 'output')):
             if not isinstance(operation.get(key), str) or not operation[key].strip():
                 raise ValueError('Operation input/output must be local relative paths')
         options = operation.get('options', {})
         if not isinstance(options, dict) or set(options) - set(OPTIONS[engine]):
             raise ValueError('Unknown operation options')
+        if engine == 'packaging' and not {'width_mm', 'depth_mm', 'height_mm', 'tab_mm'} <= set(options):
+            raise ValueError('Packaging requires width_mm, depth_mm, height_mm and tab_mm')
         for key, value in options.items():
             expected = OPTIONS[engine][key]
             valid = type(value) in (int, float) if expected is float else type(value) is expected
@@ -56,14 +63,14 @@ def process_operations(operations, base):
     base = Path(base).resolve()
     outputs = {}
     for operation in operations:
-        source = local_path(base, operation['input'])
+        source = local_path(base, operation['input']) if 'input' in operation else None
         output = local_path(base, operation['output'])
         suffix = '.png' if operation['engine'] == 'restore' else '.svg'
         if output in outputs or output == source or output.exists() or (base / operation['output']).is_symlink():
             raise ValueError('Outputs must be new, unique files')
         if output.suffix.lower() != suffix or not output.parent.is_dir():
             raise ValueError('Invalid output extension or missing output directory')
-        if source not in outputs and not source.is_file():
+        if source is not None and source not in outputs and not source.is_file():
             raise ValueError('Operation source is missing or forward referenced')
         mask = operation.get('options', {}).get('protect_mask')
         if mask:
@@ -74,11 +81,14 @@ def process_operations(operations, base):
     prepared = {}
     reports = []
     for operation in operations:
-        source = local_path(base, operation['input'])
+        source = local_path(base, operation['input']) if 'input' in operation else None
         output = local_path(base, operation['output'])
         options = dict(operation.get('options', {}))
         engine = operation['engine']
-        if engine in {'restore', 'vectorize'}:
+        if engine == 'packaging':
+            result, report = tray(**options)
+            raw = ET.tostring(result, encoding='utf-8', xml_declaration=True)
+        elif engine in {'restore', 'vectorize'}:
             first_frame = options.pop('first_frame', False)
             if source in prepared:
                 with Image.open(BytesIO(prepared[source])) as image:
@@ -103,7 +113,7 @@ def process_operations(operations, base):
             result, report = optimize_svg(text)
             raw = ET.tostring(result, encoding='utf-8', xml_declaration=True)
         prepared[output] = raw
-        reports.append({'engine': engine, 'input': operation['input'], 'output': operation['output'], 'evidence': report})
+        reports.append({'engine': engine, 'input': operation.get('input'), 'output': operation['output'], 'evidence': report})
     for output, raw in prepared.items():
         if local_path(base, output.relative_to(base)) != output:
             raise ValueError('Output parent changed during processing')

@@ -280,7 +280,8 @@ def artifact_paths(job):
             (("raster","file"),("revision","before"),("svg","file")) if section in job}
     for index, operation in enumerate(job.get('operations', [])):
         for key in ('input', 'output'):
-            paths[f'operations.{index}.{key}'] = operation[key]
+            if key in operation:
+                paths[f'operations.{index}.{key}'] = operation[key]
         if operation.get('options', {}).get('protect_mask'):
             paths[f'operations.{index}.protect_mask'] = operation['options']['protect_mask']
     return paths

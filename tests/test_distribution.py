@@ -17,8 +17,8 @@ class DistributionTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         self.base=Path(self.tmp.name)
     def test_version_and_commands(self):
-        self.assertEqual(__version__,"2.14.1")
-        self.assertEqual(len(COMMANDS),21)
+        self.assertEqual(__version__,"2.15.0")
+        self.assertEqual(len(COMMANDS),22)
     def test_assets_and_license(self):
         files=resources(ROOT/"skills")
         self.assertEqual(len([k for k in files if k.endswith("SKILL.md")]),18)
