@@ -12,6 +12,7 @@ from .material_optimizer import optimize
 from .cost_calculator import calculate_cost
 from .skill_validator import validate_skills
 from .local_processing import validate_operations, process_operations
+from .color_management import inspect_color
 
 ROOT = Path(__file__).resolve().parents[1]
 TECHNIQUES = {"dtf-textile", "dtf-uv", "sublimation", "paper-print", "printable-vinyl", "vinyl-cut", "laser-cut", "laser-engrave"}
@@ -163,7 +164,7 @@ def plan(job):
     if "raster" in job and job["raster"].get("require_transparency"):
         add("image-restoration","required transparency")
     for operation in job.get('operations', []):
-        add('image-restoration' if operation['engine'] == 'restore' else 'vector-laser', 'explicit local processing')
+        add('color-management' if operation['engine'] == 'color' else 'image-restoration' if operation['engine'] == 'restore' else 'vector-laser', 'explicit local processing')
         if operation['engine'] == 'packaging':
             add('packaging', 'parametric tray generation')
             add('product-design', 'nominal dimensions and physical fit')
@@ -184,7 +185,9 @@ def plan(job):
         checks.append("batch_cost")
     if job.get('operations'):
         final_engine = job['operations'][-1]['engine']
-        for check in (('raster_inspection', 'alpha_review') if final_engine == 'restore' else ('svg_preflight',)):
+        if final_engine == 'color':
+            checks = [check for check in checks if check not in {'raster_inspection', 'alpha_review'}]
+        for check in (('color_profile',) if final_engine == 'color' else ('raster_inspection', 'alpha_review') if final_engine == 'restore' else ('svg_preflight',)):
             if check not in checks:
                 checks.append(check)
     return {"schema_version":1,"deliverable":d,"techniques":sorted(techniques),
@@ -265,6 +268,8 @@ def run(job, base, execute=False, include_guidance=False, root=ROOT, process=Fal
     rd=job.get("raster")
     svg=job.get("svg")
     if job.get('operations'):
+        if any(step['engine'] == 'color' for step in job['operations']):
+            record('color_proof', 'REVIEW', 'ICC processing does not certify physical color. Confirm substrate, profile and RIP/driver settings with the provider.')
         if any(step['engine'] == 'packaging' for step in job['operations']):
             record('packaging_prototype', 'REVIEW', 'Nominal cardstock tray geometry requires material, scoring and physical assembly verification.')
         def processing_files():
@@ -275,10 +280,15 @@ def run(job, base, execute=False, include_guidance=False, root=ROOT, process=Fal
                 mask = operation.get('options', {}).get('protect_mask')
                 if mask:
                     _safe_file(base, mask)
+                if operation['engine'] == 'color':
+                    for key in ('destination', 'source_profile'):
+                        value = operation.get('options', {}).get(key)
+                        if value and value not in {'sRGB', 'LAB'}:
+                            _safe_file(base, value)
             return 'PASS', 'Declared local processing files exist; this check does not execute or authenticate their creation.', None
         action('processing_files', processing_files)
         final = job['operations'][-1]
-        if final['engine'] == 'restore' and not rd:
+        if final['engine'] in {'restore', 'color'} and not rd:
             rd = {'file': final['output']}
         elif final['engine'] != 'restore' and not svg:
             svg = {'file': final['output']}
@@ -289,6 +299,27 @@ def run(job, base, execute=False, include_guidance=False, root=ROOT, process=Fal
             return "NOT_CHECKED","Real print dimensions and target PPI required.",None
         a=calculate(pd["width_cm"],pd["height_cm"],pd["ppi"])
         return "PASS","Pixel requirements calculated; native artwork not certified.",a
+    def color_profile():
+        if not rd:
+            return 'NOT_CHECKED', 'No color artifact supplied.', None
+        report = inspect_color(_safe_file(base, rd['file']), first_frame=rd.get('first_frame', False))
+        if not report['profile'] or report['profile_matches_mode'] is not True:
+            return 'FAIL', 'A valid embedded profile matching the image mode is required.', report
+        if report['source_metadata']['exif_orientation'] != 1 or report['source_metadata']['frames'] > 1:
+            return 'REVIEW', 'Stored orientation or frame selection requires review.', report
+        alpha = report['alpha']
+        if alpha and alpha['fully_transparent']:
+            return 'FAIL', 'Color artifact has no visible pixels.', report
+        if rd.get('require_transparency') and (not alpha or not alpha['has_fully_transparent_pixels']):
+            return 'FAIL', 'Requested transparency is absent.', report
+        if pd:
+            report['print'] = calculate(pd['width_cm'], pd['height_cm'], pd['ppi'], report['source_metadata']['pixel_size'])
+            if not report['print']['meets_pixel_target']:
+                return 'FAIL', 'Native color artifact is below print target.', report
+            tolerance = float(decimal(pd.get('aspect_tolerance_percent', 1), nonnegative=True))
+            if report['print']['aspect_ratio_delta_percent'] > tolerance:
+                return 'REVIEW', 'Color artifact aspect ratio requires review.', report
+        return 'PASS', 'Embedded ICC profile and artifact mode checked; no physical color approval.', report
     def raster_inspection():
         if not rd:
             return "NOT_CHECKED","No raster supplied.",None
@@ -365,7 +396,7 @@ def run(job, base, execute=False, include_guidance=False, root=ROOT, process=Fal
         a=calculate_cost(**c)
         a["currency"]=currency
         return "PASS","Quoted calculation only; completeness/taxes require review.",a
-    handlers={"print_target":print_target,"raster_inspection":raster_inspection,"alpha_review":alpha_review,
+    handlers={"color_profile":color_profile,"print_target":print_target,"raster_inspection":raster_inspection,"alpha_review":alpha_review,
               "revision_comparison":revision_comparison,"svg_preflight":svg_preflight,"material_layout":material_layout,"batch_cost":batch_cost}
     for name in result["planned_checks"]:
         if name=="skill_structure":

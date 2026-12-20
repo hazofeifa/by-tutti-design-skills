@@ -6,7 +6,7 @@ import venv
 from pathlib import Path
 
 def install(destination, wheel=None, vision=False, wheelhouse=None, *, builder=venv.EnvBuilder, run=subprocess.run):
-    if sys.version_info < (3,10):raise ValueError("Python 3.10 or newer required")
+    if sys.version_info < (3,11):raise ValueError("Python 3.11 or newer required; v2.16+ needs Pillow 13")
     destination=Path(destination).resolve()
     if destination.exists():raise ValueError("Destination already exists; choose a new directory")
     if wheel is not None:

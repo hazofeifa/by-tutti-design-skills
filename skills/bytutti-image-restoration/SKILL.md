@@ -21,6 +21,8 @@ Usar restauración no destructiva; respetar blancos interiores y transferir a im
 Consultar [inspección raster y alfa](references/raster-review.md).
 
 ## Herramientas opcionales
+Si el archivo tiene ICC CMYK/LAB u otro espacio incompatible, convertir primero con `bytutti color convert` a un perfil RGB conocido. El motor de restauración no debe convertir canales genéricamente conservando un ICC incompatible. La conversión ICC y la limpieza de bordes son operaciones separadas.
+
 Motor local v2.13: `bytutti restore original.png salida.png --remove-background --crop`. Conserva blancos encerrados por conectividad a bordes. Para regiones claras conectadas al exterior usar `--protect-mask mascara.png` (mismo tamaño, blanco protege). Limpieza optativa: `--halo-radius 1 --halo-strength 0.25`; reduce alfa y puede afectar detalles claros. `--width-px 2400 --width-cm 20` escala proporcionalmente e informa PPI de origen y salida separados. La salida debe ser un PNG nuevo. Máscara aplicada antes de recorte/escalado. No reconstruye detalle ni aprueba producción. Sin servicios externos.
 
 Si está disponible la copia completa del proyecto, ejecutar `python -m tools.image_inspector archivo.png` y `python -m tools.alpha_checker archivo.png`. Revisar visualmente los candidatos; los indicadores de alfa no demuestran ausencia de halos. Si no hay herramientas, registrar verificaciones no realizadas.

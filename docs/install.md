@@ -6,7 +6,7 @@ By Tutti ofrece **dos componentes independientes**: las carpetas Markdown para a
 
 ## Python toolkit / Herramientas Python
 
-Requires Python 3.10 or newer and Pillow. macOS/Linux:
+Requires Python 3.11 or newer and Pillow 13+. Starting with v2.16.0, Python 3.10 is no longer supported because the security dependency floor is Pillow 13. Upgrade Python and recreate the environment before installing. macOS/Linux:
 
 ```bash
 python3 -m venv .venv
@@ -104,7 +104,7 @@ python -m unittest discover -s tests -v
 python scripts/build_release.py dist/release
 ```
 
-The builder requires a new directory and performs no publication. Wheel build is local with no build isolation or dependency download; package metadata is derived from tools/_version.py. The skill ZIPs have stable timestamps, sorted entries and explicit license; byte reproducibility is expected for the same Python/zlib version. A release tag must match the code version. The GitHub Actions CI matrix targets Ubuntu, macOS and Windows with Python 3.10, 3.12, 3.13. A separate tagged release workflow builds and tests before publishing versioned assets to GitHub Releases; it does not overwrite existing assets. Workflows use only repository read permission for CI and package build, and contents write only in the release publishing job. See [GitHub Python CI](https://docs.github.com/en/actions/tutorials/build-and-test-code/python).
+The builder requires a new directory and performs no publication. Wheel build is local with no build isolation or dependency download; package metadata is derived from tools/_version.py. The skill ZIPs have stable timestamps, sorted entries and explicit license; byte reproducibility is expected for the same Python/zlib version. A release tag must match the code version. The GitHub Actions CI matrix targets Ubuntu, macOS and Windows with Python 3.11, 3.12, 3.13 (nine combinations). A separate tagged release workflow builds and tests before publishing versioned assets to GitHub Releases; it does not overwrite existing assets. Workflows use only repository read permission for CI and package build, and contents write only in the release publishing job. See [GitHub Python CI](https://docs.github.com/en/actions/tutorials/build-and-test-code/python).
 
 Local development validated the wheel installed in a dedicated Linux virtual environment with access to the preinstalled Pillow dependency, independent working directory, all 18 skill resources, unified CLI dispatch and bundled archives. macOS/Windows execution depends on the CI matrix; do not claim it passed unless actual runs were observed.
 ## Local environment maintenance

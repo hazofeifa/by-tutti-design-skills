@@ -38,6 +38,18 @@ def smoke():
             report = json.loads(completed.stdout)
             assert report['status'] == 'REVIEW_REQUIRED' and report['production_approved'] is False
         print('Installed packaging pipeline and prototype review gate: PASS')
+        color_job = {'schema_version': 1, 'deliverable': 'raster', 'operations': [
+            {'engine': 'color', 'input': 'source.png', 'output': 'color.png',
+             'options': {'destination': 'sRGB', 'source_profile': 'sRGB'}}]}
+        (base / 'color.json').write_text(json.dumps(color_job), encoding='utf-8')
+        for arguments in (['workflow', 'color.json', '--run', '--process'], ['workflow', 'color.json', '--run']):
+            completed = subprocess.run(command + arguments, cwd=base, capture_output=True, text=True)
+            assert completed.returncode == 3, completed.stderr
+            report = json.loads(completed.stdout)
+            assert report['status'] == 'REVIEW_REQUIRED' and report['production_approved'] is False
+        completed = subprocess.run(command + ['color', 'inspect', 'color.png'], cwd=base, capture_output=True, text=True, check=True)
+        assert json.loads(completed.stdout)['profile_matches_mode'] is True
+        print('Installed ICC pipeline, embedded profile and physical-proof gate: PASS')
 
 
 if __name__ == '__main__':

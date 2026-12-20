@@ -127,3 +127,8 @@ Run restoration → vectorization → SVG optimization explicitly with `bytutti 
 ## Phase 14 — v2.15.0
 
 Generate a nominal open cardstock tray with `bytutti packaging tray.svg --width-mm 100 --depth-mm 60 --height-mm 30 --tab-mm 15`. Separate cut/fold groups and four glue tabs; also integrated with explicit coordinator processing. Retains 18 skills, now 22 commands. See [parameters, examples and physical prototype limits](docs/parametric-packaging.md).
+## Phase 15 — v2.16.0
+
+Local ICC inspection, explicit assignment and LittleCMS conversion via `bytutti color`, with native RGB/RGBA/CMYK/LAB handling and coordinator integration. Retains 18 skills; 23 commands. See [color management and physical-proof limits](docs/color-management.md) and the separate [audit findings](docs/audit-phase15.md).
+
+Compatibility: v2.16.0 requires Python 3.11+ and Pillow 13+; upgrade Python 3.10 environments before installing.
