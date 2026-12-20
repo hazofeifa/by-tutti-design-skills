@@ -63,9 +63,16 @@ def validate(path):
     while stack:
         e, transforms = stack.pop()
         tag = local(e.tag)
+        foreign = e.tag.startswith('{') and not e.tag.startswith(f'{{{SVG_NS}}}')
+        if foreign:
+            tag = 'foreign:' + tag
         counts[tag] += 1
         tr = transforms + ((e.get("transform"),) if e.get("transform") else ())
         stack.extend((child, tr) for child in e)
+        if foreign:
+            evidence.append({'code': 'foreign_namespace', 'severity': 'warning', 'id': e.get('id'),
+                             'detail': 'Foreign elements are not treated as SVG cut geometry.'})
+            continue
         if tag in SHAPES:
             attrs = tuple(sorted((k, " ".join(v.split())) for k,v in e.attrib.items() if k in GEOMETRY_ATTRS))
             duplicates[(tag,tr,attrs)] += 1

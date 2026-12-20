@@ -284,6 +284,11 @@ def artifact_paths(job):
                 paths[f'operations.{index}.{key}'] = operation[key]
         if operation.get('options', {}).get('protect_mask'):
             paths[f'operations.{index}.protect_mask'] = operation['options']['protect_mask']
+        if operation['engine'] == 'color':
+            for key in ('destination', 'source_profile'):
+                value = operation.get('options', {}).get(key)
+                if value and value not in {'sRGB', 'LAB'}:
+                    paths[f'operations.{index}.{key}'] = value
     return paths
 
 def artifact_manifest(job,base):

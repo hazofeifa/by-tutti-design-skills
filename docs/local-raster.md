@@ -10,6 +10,6 @@ Halo cleanup is opt-in: `--halo-radius 1 --halo-strength 0.25`. It reduces alpha
 
 `--crop` uses all nonzero alpha; an empty result is rejected. `--width-px` resamples proportionally with Lanczos, bounded to 24 million output pixels. `--width-cm` reports effective source PPI after cropping separately from output PPI; enlargement adds no source detail. Output PPI is saved as PNG DPI metadata, subject to PNG rounding. With no physical width, PPI is unknown.
 
-JSON reports changed-pixel counts, crop bounds, dimensions, PPI and source metadata. EXIF orientation is reported but not applied; ICC profiles are not transformed or carried into the output. Review orientation and color before production. No physical approval is automated. Inspect exported artwork on light and dark backgrounds and test the actual material.
+JSON reports changed-pixel counts, crop bounds, dimensions, PPI and source metadata. EXIF orientation is reported but not applied. Embedded RGB ICC profiles are retained, not transformed. Since v2.16, ICC-tagged non-RGB data is rejected by RGBA helpers; use [explicit ICC conversion](color-management.md) first. Review orientation and color before production. No physical approval is automated. Inspect exported artwork on light and dark backgrounds and test the actual material.
 
 Regression fixtures are generated synthetic images; no customer artwork is included.

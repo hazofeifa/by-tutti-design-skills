@@ -5,11 +5,13 @@ from xml.etree import ElementTree as ET
 from PIL import Image
 from .common import read_text_limited
 from .image_restoration import restore
-from .raster import load_rgba
+from .raster import load_rgba, load_native, rgba_image
+from .color_management import transform_image, encode_color
 from .vector_tools import trace, optimize_svg
 from .packaging import tray
 
 OPTIONS = {
+    'color': {'action': str, 'destination': str, 'source_profile': str, 'intent': int, 'black_point': bool, 'first_frame': bool},
     'packaging': {key: float for key in ('width_mm', 'depth_mm', 'height_mm', 'tab_mm', 'clearance_mm', 'margin_mm')},
     'restore': {'remove_background': bool, 'tolerance': int, 'halo_radius': int,
                 'halo_strength': float, 'crop': bool, 'width_px': int, 'width_cm': float,
@@ -20,8 +22,8 @@ OPTIONS = {
 
 
 def validate_operations(operations):
-    if not isinstance(operations, list) or not 1 <= len(operations) <= 4:
-        raise ValueError('operations must contain one to four local steps')
+    if not isinstance(operations, list) or not 1 <= len(operations) <= 5:
+        raise ValueError('operations must contain one to five local steps')
     engines = set()
     for operation in operations:
         if not isinstance(operation, dict) or set(operation) - {'engine', 'input', 'output', 'options'}:
@@ -46,8 +48,12 @@ def validate_operations(operations):
             valid = type(value) in (int, float) if expected is float else type(value) is expected
             if not valid:
                 raise ValueError(f'Invalid type for operation option {key}')
+            if expected is str and not value.strip():
+                raise ValueError(f'Operation option {key} cannot be empty')
         if engine == 'vectorize' and 'width_mm' not in options:
             raise ValueError('Vectorization requires width_mm')
+        if engine == 'color' and 'destination' not in options:
+            raise ValueError('Color processing requires destination')
 
 
 def local_path(base, value):
@@ -65,10 +71,10 @@ def process_operations(operations, base):
     for operation in operations:
         source = local_path(base, operation['input']) if 'input' in operation else None
         output = local_path(base, operation['output'])
-        suffix = '.png' if operation['engine'] == 'restore' else '.svg'
+        suffixes = {'.png', '.tif', '.tiff'} if operation['engine'] == 'color' else {'.png'} if operation['engine'] == 'restore' else {'.svg'}
         if output in outputs or output == source or output.exists() or (base / operation['output']).is_symlink():
             raise ValueError('Outputs must be new, unique files')
-        if output.suffix.lower() != suffix or not output.parent.is_dir():
+        if output.suffix.lower() not in suffixes or not output.parent.is_dir():
             raise ValueError('Invalid output extension or missing output directory')
         if source is not None and source not in outputs and not source.is_file():
             raise ValueError('Operation source is missing or forward referenced')
@@ -77,6 +83,11 @@ def process_operations(operations, base):
             mask_path = local_path(base, mask)
             if not mask_path.is_file():
                 raise ValueError('Protection mask must exist')
+        if operation['engine'] == 'color':
+            for key in ('destination', 'source_profile'):
+                value = operation.get('options', {}).get(key)
+                if value and value not in {'sRGB', 'LAB'} and not local_path(base, value).is_file():
+                    raise ValueError('ICC profiles must be existing local files')
         outputs[output] = None
     prepared = {}
     reports = []
@@ -88,14 +99,21 @@ def process_operations(operations, base):
         if engine == 'packaging':
             result, report = tray(**options)
             raw = ET.tostring(result, encoding='utf-8', xml_declaration=True)
-        elif engine in {'restore', 'vectorize'}:
+        elif engine in {'restore', 'vectorize', 'color'}:
             first_frame = options.pop('first_frame', False)
             if source in prepared:
                 with Image.open(BytesIO(prepared[source])) as image:
-                    image = image.convert('RGBA')
+                    image = image.copy() if engine == 'color' else rgba_image(image)
             else:
-                image, _ = load_rgba(source, allow_first_frame=first_frame)
-            if engine == 'restore':
+                loader = load_native if engine == 'color' else load_rgba
+                image, _ = loader(source, allow_first_frame=first_frame)
+            if engine == 'color':
+                for key in ('destination', 'source_profile'):
+                    if key in options and options[key] not in {'sRGB', 'LAB'}:
+                        options[key] = local_path(base, options[key])
+                result, report = transform_image(image, **options)
+                raw = encode_color(result, output.suffix)
+            elif engine == 'restore':
                 mask = options.pop('protect_mask', None)
                 if mask:
                     protection, _ = load_rgba(local_path(base, mask))

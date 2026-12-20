@@ -21,6 +21,8 @@ Recibir arte y dimensiones, identificar técnica incierta y ejecutar comprobacio
 Consultar [perfiles y cálculo de impresión](references/production.md).
 
 ## Herramientas opcionales
+Para archivos con ICC usar `bytutti color inspect`; convertir con el perfil del proveedor mediante `bytutti color convert`, no con una conversión RGB/CMYK genérica. Revisar opciones del RIP para evitar doble gestión; una transformación ICC válida no reemplaza la prueba sobre el material real.
+
 Para restauración local usar `bytutti restore original.png salida.png --remove-background --crop --width-px X --width-cm W`. Consultar `bytutti-image-restoration` para máscaras y halos. Registrar `effective_source_ppi` separado de `output_ppi`: un escalado no recupera detalle. Revisar alfa exportado, blancos intencionales y color; no implica aprobación física.
 
 Si las herramientas del repositorio están disponibles, usar `python -m tools.print_calculator --width-cm W --height-cm H --ppi P --pixels X Y` y `python -m tools.image_inspector archivo.png --width-cm W --height-cm H --ppi P` con valores reales. Recordar que PPP efectivo no prueba detalle nativo ni aptitud física.

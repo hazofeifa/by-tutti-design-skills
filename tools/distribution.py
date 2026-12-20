@@ -8,12 +8,14 @@ import shutil
 import sys
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from PIL import features
 from ._version import __version__
 from .common import emit, skills_path
 from .design_evaluation import load, obj, version, string
 from .skill_validator import validate_skills, EXPECTED
 
 COMMANDS = {
+    "color": "color_management",
     "packaging": "packaging",
     "vectorize": "vectorize", "svg-optimize": "svg_optimizer",
     "restore": "image_restoration",
@@ -113,6 +115,7 @@ def doctor(root=None):
         skills={"status":"FAIL","reason":"Skill resources invalid or missing"}
     return {"version":__version__,"python":sys.version.split()[0],"skills":skills,
             "pillow":"AVAILABLE" if importlib.util.find_spec("PIL") else "MISSING",
+            "littlecms2":"AVAILABLE" if features.check('littlecms2') else "MISSING",
             "tesseract":"AVAILABLE" if shutil.which("tesseract") else "OPTIONAL_NOT_FOUND",
             "openai_sdk":"AVAILABLE" if importlib.util.find_spec("openai") else "OPTIONAL_NOT_FOUND",
             "note":"No remote calls or credential checks performed."}

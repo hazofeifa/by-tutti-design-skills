@@ -136,3 +136,9 @@
 - Local parametric open cardstock tray with nominal mm dimensions, four beveled glue tabs, one cut perimeter and eight separate fold lines.
 - Packaging CLI and explicit coordinator engine, output provenance in orchestration and persistent physical-prototype review gate.
 - Geometry, parameter, CLI and installed-package regression tests. Retains 18 skills; 22 commands. No thickness/kerf, lid, locking slots or physical fit certification.
+## 2.16.0 — Phase 15 and targeted audit
+
+- Local ICC inspection, explicit assignment and LittleCMS transforms; alpha-preserving RGB processing and native CMYK/LAB TIFF support.
+- Explicit color pipeline, bound profile artifacts and persistent physical-proof review. Retains 18 skills; 23 commands.
+- Audit fixes: incompatible ICC tags after generic RGBA conversion, foreign SVG namespace geometry and silently ignored empty protection masks. New portable ICC/audit regressions and installed-package smoke coverage.
+- Compatibility change: Pillow 13+ and Python 3.11+ required to remove the vulnerable dependency floor. Python 3.10 support ends; CI retains nine combinations on 3.11/3.12/3.13.

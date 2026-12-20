@@ -2,9 +2,9 @@
 
 ## Setup / Instalación
 
-Requires Python 3.10+ and Pillow for the three raster tools. Run from the repository root in a virtual environment.
+Requires Python 3.11+ and Pillow 13+ for raster/ICC tools. Run from the repository root in a virtual environment.
 
-Requiere Python 3.10+ y Pillow para las tres herramientas raster. Ejecutar desde la raíz del repositorio en un entorno virtual.
+Requiere Python 3.11+ y Pillow 13+ para las herramientas raster/ICC. Ejecutar desde la raíz del repositorio en un entorno virtual.
 
 ```bash
 python -m venv .venv

@@ -6,7 +6,7 @@ from PIL import Image
 MAX_PIXELS = 24_000_000
 
 
-def load_rgba(path, *, allow_first_frame=False):
+def load_native(path, *, allow_first_frame=False):
     with warnings.catch_warnings():
         warnings.simplefilter("error", Image.DecompressionBombWarning)
         try:
@@ -24,9 +24,21 @@ def load_rgba(path, *, allow_first_frame=False):
                     "exif_orientation": im.getexif().get(274, 1),
                 }
                 # Do not silently rotate physical axes or reinterpret colour profiles.
-                return im.convert("RGBA"), metadata
+                return im.copy(), metadata
         except (Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
             raise ValueError("Image exceeds safe decompression limit") from exc
+
+
+def load_rgba(path, *, allow_first_frame=False):
+    image, metadata = load_native(path, allow_first_frame=allow_first_frame)
+    return rgba_image(image), metadata
+
+
+def rgba_image(image):
+    profile = image.info.get('icc_profile')
+    if profile and (image.mode not in {'RGB', 'RGBA', 'P'} or profile[16:20] != b'RGB '):
+        raise ValueError('ICC-tagged non-RGB data requires explicit color conversion before RGBA processing')
+    return image.convert('RGBA')
 
 
 def alpha_summary(im):
