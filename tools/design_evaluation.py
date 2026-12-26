@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 import re
-from .common import emit, read_text_limited
+from .common import emit, read_text_limited, parse_json
 
 PROFILE_VERSION = "1.0"
 CRITERIA = {
@@ -60,7 +60,7 @@ def unique(pairs):
 
 
 def load(path):
-    return json.loads(read_text_limited(path, limit=300_000), object_pairs_hook=unique)
+    return parse_json(read_text_limited(path, limit=300_000), object_pairs_hook=unique)
 
 
 def obj(data, fields, label):

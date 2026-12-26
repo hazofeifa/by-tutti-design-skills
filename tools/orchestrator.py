@@ -5,7 +5,7 @@ import hashlib
 from decimal import Decimal
 from pathlib import Path
 
-from .common import emit, read_text_limited
+from .common import emit, read_text_limited, parse_json
 from .design_evaluation import fingerprint, identifier, obj, string, unique, version
 from .design_workflow import plan as workflow_plan, run as workflow_run
 
@@ -43,7 +43,7 @@ MAX_REVISIONS = 3
 def load(path, limit=2_000_000):
     def invalid(value):
         raise ValueError(f"Non-finite JSON value: {value}")
-    return json.loads(read_text_limited(path, limit), object_pairs_hook=unique, parse_constant=invalid)
+    return parse_json(read_text_limited(path, limit), object_pairs_hook=unique, parse_constant=invalid)
 
 def text_list(value, label, max_items=40):
     if not isinstance(value, list) or len(value) > max_items:

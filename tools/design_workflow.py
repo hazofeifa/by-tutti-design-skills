@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from .common import decimal, emit, read_text_limited, skills_path
+from .common import decimal, emit, read_text_limited, skills_path, parse_json
 from .print_calculator import calculate
 from .image_inspector import inspect_image
 from .alpha_checker import check_alpha
@@ -427,7 +427,7 @@ def main():
     a=p.parse_args()
     try:
         brief=Path(a.brief).resolve()
-        job=json.loads(read_text_limited(brief,limit=100_000),object_pairs_hook=strict_object)
+        job=parse_json(read_text_limited(brief,limit=100_000),object_pairs_hook=strict_object)
         report=run(job,brief.parent,a.run,a.include_guidance,process=a.process)
         emit(report)
     except (ValueError,OSError,ArithmeticError,ImportError) as exc:

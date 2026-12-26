@@ -1,6 +1,7 @@
 """Local raster restoration with explicit masks and no source overwrite."""
 import argparse
 import math
+from io import BytesIO
 from pathlib import Path
 from PIL import Image, ImageChops, ImageFilter, ImageDraw
 from .common import emit
@@ -62,11 +63,17 @@ def restore(image, *, remove_background=False, tolerance=20, halo_radius=0,
         if width_px * height_px > MAX_PIXELS:
             raise ValueError('Output exceeds pixel limit')
         result = result.resize((width_px, height_px), Image.Resampling.LANCZOS)
+    source_ppi = source_width * 2.54 / width_cm if width_cm else None
+    output_ppi = result.width * 2.54 / width_cm if width_cm else None
+    if output_ppi is not None:
+        per_meter = output_ppi / 0.0254
+        if not math.isfinite(per_meter) or not 1 <= int(per_meter + 0.5) <= 0xffffffff:
+            raise ValueError('Physical width produces PPI outside PNG metadata limits')
     return result, {
         'removed_background_pixels': removed, 'halo_changed_pixels': halo_changed,
         'crop_bbox_xyxy': list(bbox) if crop else None, 'output_pixels': list(result.size),
-        'effective_source_ppi': source_width * 2.54 / width_cm if width_cm else None,
-        'output_ppi': result.width * 2.54 / width_cm if width_cm else None,
+        'effective_source_ppi': source_ppi,
+        'output_ppi': output_ppi,
         'resampled': result.width != source_width,
         'production_approved': False,
         'limitations': 'Border-connected white only; halo cleanup reduces alpha, not color decontamination. Resampling adds no source detail. Protection applies before crop/resize. Visual and physical review required.',
@@ -100,10 +107,12 @@ def main():
             tolerance=args.tolerance, halo_radius=args.halo_radius, halo_strength=args.halo_strength,
             crop=args.crop, width_px=args.width_px, width_cm=args.width_cm, protection=protection)
         options = {'dpi': (report['output_ppi'], report['output_ppi'])} if report['output_ppi'] else {}
+        encoded = BytesIO()
+        result.save(encoded, format='PNG', **options)
         with output.open('xb') as stream:
-            result.save(stream, format='PNG', **options)
+            stream.write(encoded.getvalue())
         emit({**report, 'source_metadata': metadata, 'status': 'RESTORED'})
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, ArithmeticError) as exc:
         parser.exit(2, f'Error: {exc}\n')
 
 

@@ -1,6 +1,7 @@
 """Common CLI helpers; no network or writes by default."""
 import argparse
 import json
+import math
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -57,6 +58,42 @@ def read_text_limited(path, limit=5_000_000):
     if len(data) > limit:
         raise ValueError(f"File exceeds {limit} bytes")
     return data.decode("utf-8-sig")
+
+
+def parse_json(text, **options):
+    if len(text.encode('utf-8')) > 2_000_000:
+        raise ValueError('JSON exceeds 2 MB')
+    depth = 0
+    quoted = escaped = False
+    for character in text:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif character == '\\':
+                escaped = True
+            elif character == '"':
+                quoted = False
+        elif character == '"':
+            quoted = True
+        elif character in '[{':
+            depth += 1
+            if depth > 64:
+                raise ValueError('JSON nesting exceeds 64 levels')
+        elif character in ']}':
+            depth -= 1
+    def invalid(value):
+        raise ValueError(f'Non-finite JSON value: {value}')
+    def finite_float(value):
+        number = float(value)
+        if not math.isfinite(number):
+            invalid(value)
+        return number
+    options.setdefault('parse_constant', invalid)
+    options.setdefault('parse_float', finite_float)
+    try:
+        return json.loads(text, **options)
+    except RecursionError as exc:
+        raise ValueError('JSON nesting exceeds parser limits') from exc
 
 
 def skills_path(root=None):

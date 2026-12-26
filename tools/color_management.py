@@ -21,8 +21,25 @@ def profile_bytes(value):
             raise ValueError('Specify a local ICC profile or sRGB/LAB')
         with Path(value).open('rb') as stream:
             raw = stream.read(MAX_PROFILE_BYTES + 1)
-    if not 128 <= len(raw) <= MAX_PROFILE_BYTES or raw[36:40] != b'acsp':
+    if not 132 <= len(raw) <= MAX_PROFILE_BYTES or raw[36:40] != b'acsp':
         raise ValueError('Invalid or oversized ICC profile')
+    declared = int.from_bytes(raw[:4], 'big')
+    count = int.from_bytes(raw[128:132], 'big')
+    table_end = 132 + count * 12
+    if declared != len(raw) or table_end > declared:
+        raise ValueError('ICC declared size or tag table is inconsistent')
+    ranges = set()
+    for offset in range(132, table_end, 12):
+        start = int.from_bytes(raw[offset + 4:offset + 8], 'big')
+        length = int.from_bytes(raw[offset + 8:offset + 12], 'big')
+        if start < table_end or start % 4 or length < 8 or start + length > declared:
+            raise ValueError('ICC tag data lies outside its declared bounds')
+        ranges.add((start, start + length))
+    previous_end = 0
+    for start, end in sorted(ranges):
+        if start < previous_end:
+            raise ValueError('ICC tag data partially overlaps another tag')
+        previous_end = end
     try:
         profile = ImageCms.ImageCmsProfile(BytesIO(raw))
     except (OSError, ValueError, ImageCms.PyCMSError) as exc:
