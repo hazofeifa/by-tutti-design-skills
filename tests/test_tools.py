@@ -220,7 +220,8 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(re.findall(r"^\| A(\d{2}) \|",cases,re.M),[f"{n:02}" for n in range(1,19)])
         for path in (ROOT/"README.md",ROOT/"README.es.md",ROOT/"docs/workflows.md"):
             for link in re.findall(r"\]\(([^)]+)\)",path.read_text(encoding="utf-8")):
-                if "://" not in link and not link.startswith("#"):
+                link = link.split('#', 1)[0]
+                if link and "://" not in link and not link.startswith("#"):
                     self.assertTrue((path.parent/link).is_file(),f"{path}: {link}")
 
     def test_cli_all_modules(self):

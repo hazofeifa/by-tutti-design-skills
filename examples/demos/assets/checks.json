@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "demos": 3,
+  "checks": [
+    "internal white preserved",
+    "real alpha",
+    "two SVG contours",
+    "mm scale",
+    "eight fold lines"
+  ],
+  "production_approved": false
+}
