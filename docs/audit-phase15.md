@@ -1,5 +1,8 @@
 # Phase 15 audit — findings and verification
 
+Follow-up: [v2.16.2 audit closure](audit-closure.md) documents the subsequent
+malformed-input corrections, regression commands and remaining limits.
+
 Targeted audit of the current library, local raster/vector/ICC boundaries, workflow/orchestration, package resources and regression suite. This is a repository review with reproducible tests, not an independent certification or an exhaustive fault search. No customer artwork, private memory or external image services were used.
 
 ## Reproduced defects

@@ -146,3 +146,12 @@
 
 - Read-only color rechecks block mismatched declared/embedded destination profiles.
 - Exact file-profile comparison; built-in comparison excludes only generated timestamp/profile ID fields. Regression covers changed destinations without output mutation. Retains 18 skills and 23 commands.
+
+## 2.16.2 — Audit closure: bounded malformed inputs
+
+- Validate ICC declared size, tag table, alignment and data ranges before LittleCMS; allow exactly shared tag data while rejecting partial overlaps.
+- Share bounded SVG parsing between preflight and optimization; reject NUL bytes, DTD/entities, processing instructions, excessive nesting and element counts. Keep scale warnings for tiny dimensions and extreme aspect ratios.
+- Bound external JSON nesting and size and reject non-finite numeric values across shared workflow/evaluation/orchestration loaders and simulated remote review responses.
+- Convert malformed raster structure errors and unsupported PNG PPI metadata into controlled input errors. Encode restored PNGs before creating output files.
+- Strip ICC metadata from optional remote-generation upload payloads while preserving profiles in local fit/merge outputs; regression uses mocked clients only.
+- Add an isolated synthetic malformed-input corpus, installed-package CI coverage and audit-closure documentation. Retains all 18 skills and 23 commands; no external image requests or production certification.

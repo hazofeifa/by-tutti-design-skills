@@ -17,7 +17,7 @@ class DistributionTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         self.base=Path(self.tmp.name)
     def test_version_and_commands(self):
-        self.assertEqual(__version__,"2.16.1")
+        self.assertEqual(__version__,"2.16.2")
         self.assertEqual(len(COMMANDS),23)
     def test_assets_and_license(self):
         files=resources(ROOT/"skills")

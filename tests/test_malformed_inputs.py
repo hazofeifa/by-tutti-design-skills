@@ -12,9 +12,18 @@ from tools.svg_validator import validate
 from tools.vector_tools import optimize_svg
 from tools.common import parse_json
 from tools.raster import load_native
+from tools.local_processing import process_operations
 
 
 class MalformedInputRegressionTests(unittest.TestCase):
+    def test_shared_icc_tag_data_remains_valid(self):
+        profile, raw = profile_bytes('sRGB')
+        ranges = [(int.from_bytes(raw[offset + 4:offset + 8], 'big'),
+                   int.from_bytes(raw[offset + 8:offset + 12], 'big'))
+                  for offset in range(132, 132 + int.from_bytes(raw[128:132], 'big') * 12, 12)]
+        self.assertLess(len(set(ranges)), len(ranges))
+        self.assertEqual(profile.profile.xcolor_space.strip(), 'RGB')
+
     def test_partial_icc_tag_overlap_is_rejected(self):
         raw = bytearray(ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes())
         start = int.from_bytes(raw[136:140], 'big')
@@ -68,6 +77,46 @@ class MalformedInputRegressionTests(unittest.TestCase):
                 parse_json(value)
         quoted = json.dumps({'text': '[{' * 1000 + '\\"' + '}]' * 1000})
         self.assertEqual(parse_json(quoted)['text'], json.loads(quoted)['text'])
+
+    def test_json_boundary_and_duplicate_key_validation(self):
+        from tools.design_workflow import strict_object
+        for depth in (1, 64):
+            text = '[' * depth + '0' + ']' * depth
+            self.assertEqual(parse_json(text), json.loads(text))
+        for text in ('[' * 65 + '0' + ']' * 65, '"' + 'x' * 2_000_000 + '"',
+                     '{"value":1,"value":2}'):
+            with self.subTest(text=text[:40]), self.assertRaises(ValueError):
+                parse_json(text, object_pairs_hook=strict_object)
+
+    def test_extreme_ppi_blocks_coordinator_outputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            source = base / 'in.png'
+            Image.new('RGB', (2, 2), 'red').save(source)
+            original = source.read_bytes()
+            operations = [{'engine': 'restore', 'input': 'in.png', 'output': 'out.png',
+                           'options': {'width_cm': 1e-310}}]
+            with self.assertRaises(ValueError):
+                process_operations(operations, base)
+            self.assertFalse((base / 'out.png').exists())
+            self.assertEqual(source.read_bytes(), original)
+
+    def test_svg_element_and_depth_boundaries_for_both_entries(self):
+        accepted = ('<svg>' + '<g/>' * 19_999 + '</svg>',
+                    '<svg>' + '<g>' * 64 + '</g>' * 64 + '</svg>')
+        rejected = ('<svg>' + '<g/>' * 20_000 + '</svg>',
+                    '<svg>' + '<g>' * 65 + '</g>' * 65 + '</svg>')
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'bounded.svg'
+            for raw in accepted:
+                path.write_text(raw, encoding='utf-8')
+                self.assertTrue(validate(path)['xml_well_formed'])
+                optimize_svg(raw)
+            for raw in rejected:
+                path.write_text(raw, encoding='utf-8')
+                for check in (lambda: validate(path), lambda: optimize_svg(raw)):
+                    with self.assertRaises(ValueError):
+                        check()
 
     def test_json_cli_reports_controlled_error(self):
         with tempfile.TemporaryDirectory() as directory:
