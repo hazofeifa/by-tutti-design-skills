@@ -10,7 +10,7 @@ import sys
 import tempfile
 import warnings
 
-FAMILIES = ('icc', 'png', 'tiff', 'svg', 'json')
+FAMILIES = ('icc', 'png', 'tiff', 'svg', 'json', 'font')
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -69,6 +69,15 @@ def worker(family, installed):
                 path.write_bytes(sample)
                 return preflight(path)
             handlers = [check_svg, lambda sample: optimize(sample.decode('utf-8'))]
+        elif family == 'font':
+            from font_fixture import synthetic_font
+            synthetic_font(path)
+            samples = mutations(path.read_bytes())
+            inspector = importlib.import_module(package + '.font_preflight').inspect_font
+            def inspect_sample(sample):
+                path.write_bytes(sample)
+                return inspector(path, 'Aída Ñ🙂')
+            handlers = [inspect_sample]
         else:
             samples = mutations(b'{"schema_version":1,"deliverable":"review"}')
             samples.extend([('[' * depth + '0' + ']' * depth).encode() for depth in (64, 65, 1000)])

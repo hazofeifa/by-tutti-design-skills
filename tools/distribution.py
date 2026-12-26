@@ -15,6 +15,7 @@ from .design_evaluation import load, obj, version, string
 from .skill_validator import validate_skills, EXPECTED
 
 COMMANDS = {
+    "font": "font_preflight",
     "color": "color_management",
     "packaging": "packaging",
     "vectorize": "vectorize", "svg-optimize": "svg_optimizer",
@@ -116,6 +117,7 @@ def doctor(root=None):
     return {"version":__version__,"python":sys.version.split()[0],"skills":skills,
             "pillow":"AVAILABLE" if importlib.util.find_spec("PIL") else "MISSING",
             "littlecms2":"AVAILABLE" if features.check('littlecms2') else "MISSING",
+            "fonttools":"AVAILABLE" if importlib.util.find_spec("fontTools") else "MISSING",
             "tesseract":"AVAILABLE" if shutil.which("tesseract") else "OPTIONAL_NOT_FOUND",
             "openai_sdk":"AVAILABLE" if importlib.util.find_spec("openai") else "OPTIONAL_NOT_FOUND",
             "note":"No remote calls or credential checks performed."}
@@ -141,7 +143,7 @@ def main(argv=None):
         if args.command=="doctor":
             result=doctor()
             emit(result)
-            if result["skills"]["status"]!="PASS" or result["pillow"]!="AVAILABLE":p.exit(1)
+            if result["skills"]["status"]!="PASS" or result["pillow"]!="AVAILABLE" or result["fonttools"]!="AVAILABLE":p.exit(1)
         elif args.command=="commands":emit(COMMANDS)
         elif args.command=="agent":
             root=skills_path();files=resources(root)

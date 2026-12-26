@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 from PIL import Image, ImageDraw
+from font_fixture import synthetic_font
 
 
 def smoke():
@@ -50,6 +51,23 @@ def smoke():
         completed = subprocess.run(command + ['color', 'inspect', 'color.png'], cwd=base, capture_output=True, text=True, check=True)
         assert json.loads(completed.stdout)['profile_matches_mode'] is True
         print('Installed ICC pipeline, embedded profile and physical-proof gate: PASS')
+        synthetic_font(base / 'qa.ttf')
+        font_job = {'schema_version': 1, 'deliverable': 'review',
+                    'typography': {'font': 'qa.ttf', 'text': 'Aída Ñ🙂'}}
+        (base / 'font.json').write_text(json.dumps(font_job), encoding='utf-8')
+        completed = subprocess.run(command + ['font', 'qa.ttf', '--text', 'Aída Ñ🙂'], cwd=base, capture_output=True, text=True, check=True)
+        report = json.loads(completed.stdout)
+        assert report['base_cmap_covers_text'] and report['license_verified'] is False
+        completed = subprocess.run(command + ['workflow', 'font.json', '--run'], cwd=base, capture_output=True, text=True)
+        assert completed.returncode == 3, completed.stderr
+        report = json.loads(completed.stdout)
+        assert report['status'] == 'REVIEW_REQUIRED' and report['production_approved'] is False
+        font_job['typography']['text'] = 'Z'
+        (base / 'font.json').write_text(json.dumps(font_job), encoding='utf-8')
+        completed = subprocess.run(command + ['workflow', 'font.json', '--run'], cwd=base, capture_output=True, text=True)
+        assert completed.returncode == 1, completed.stderr
+        assert json.loads(completed.stdout)['status'] == 'BLOCKED'
+        print('Installed font coverage, missing-glyph block and manual-review gate: PASS')
 
 
 if __name__ == '__main__':

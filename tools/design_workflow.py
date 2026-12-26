@@ -13,6 +13,7 @@ from .cost_calculator import calculate_cost
 from .skill_validator import validate_skills
 from .local_processing import validate_operations, process_operations
 from .color_management import inspect_color
+from .font_preflight import inspect_font, validate_text
 
 ROOT = Path(__file__).resolve().parents[1]
 TECHNIQUES = {"dtf-textile", "dtf-uv", "sublimation", "paper-print", "printable-vinyl", "vinyl-cut", "laser-cut", "laser-engrave"}
@@ -31,8 +32,9 @@ ORDER = ("art-direction","design-memory","design-trends","creative-design","prod
          "packaging","typography","pattern-design","color-management","brand-catalog",
          "image-generation","image-restoration","print-ready","vector-laser","vinyl",
          "production-costs","mockups","quality-control")
-JOB_FIELDS = {"schema_version","deliverable","techniques","features","print","raster","revision","svg","material","costs","operations"}
+JOB_FIELDS = {"schema_version","deliverable","techniques","features","print","raster","revision","svg","material","costs","operations","typography"}
 SECTIONS = {
+    "typography": {"font", "text"},
     "print": {"width_cm","height_cm","ppi","aspect_tolerance_percent"},
     "raster": {"file","require_transparency","first_frame"},
     "revision": {"before","allowed_box","threshold"},
@@ -41,6 +43,7 @@ SECTIONS = {
     "costs": {"quantity","materials","consumables","labor","overhead","markup","sale_price","currency"},
 }
 REQUIRED = {
+    "typography": {"font", "text"},
     "print": {"width_cm","height_cm","ppi"}, "raster":{"file"}, "revision":{"before"},
     "svg":{"file"}, "material":{"roll_width","piece_width","piece_height","quantity","unit"},
     "costs":{"quantity","materials","consumables","labor","overhead","markup","currency"},
@@ -88,9 +91,11 @@ def validate_job(job):
         if missing:
             raise ValueError(f"{section} missing fields: {', '.join(sorted(missing))}")
         for k,v in data.items():
-            if k in {"file","before"}:
+            if k in {"file","before","font"}:
                 if not isinstance(v,str) or not v.strip():
                     raise ValueError(f"{section}.{k} requires a nonempty local file path")
+            elif k == "text":
+                validate_text(v)
             elif k in {"rotate","require_transparency","first_frame"}:
                 if type(v) is not bool:
                     raise ValueError(f"{section}.{k} must be boolean")
@@ -163,6 +168,8 @@ def plan(job):
         add("production-costs","quote or cost inputs")
     if "raster" in job and job["raster"].get("require_transparency"):
         add("image-restoration","required transparency")
+    if "typography" in job:
+        add("typography", "explicit local font and literal text")
     for operation in job.get('operations', []):
         add('color-management' if operation['engine'] == 'color' else 'image-restoration' if operation['engine'] == 'restore' else 'vector-laser', 'explicit local processing')
         if operation['engine'] == 'packaging':
@@ -171,6 +178,8 @@ def plan(job):
     for feature in job.get("features",[]):
         add(FEATURES[feature],"explicit feature: "+feature)
     checks=["skill_structure"]
+    if "typography" in job:
+        checks.append("font_preflight")
     if (d not in {"quote","tutorial","material-estimate","review"} and (techniques & PRINT or "print-preparation" in job.get("features",[]))) or "print" in job:
         checks.append("print_target")
     if d in {"raster","revision"} or "raster" in job or (d not in {"quote","tutorial","material-estimate","review"} and techniques & PRINT):
@@ -402,7 +411,13 @@ def run(job, base, execute=False, include_guidance=False, root=ROOT, process=Fal
         a=calculate_cost(**c)
         a["currency"]=currency
         return "PASS","Quoted calculation only; completeness/taxes require review.",a
-    handlers={"color_profile":color_profile,"print_target":print_target,"raster_inspection":raster_inspection,"alpha_review":alpha_review,
+    def font_preflight():
+        spec = job['typography']
+        evidence = inspect_font(_safe_file(base, spec['font']), spec['text'])
+        if evidence['missing_codepoints']:
+            return 'FAIL', 'Literal text has characters without usable base Unicode cmap mappings; do not substitute silently.', evidence
+        return 'REVIEW', 'Base cmap covers literal text; licensing, shaping, legibility and target-software review remain required.', evidence
+    handlers={"font_preflight":font_preflight,"color_profile":color_profile,"print_target":print_target,"raster_inspection":raster_inspection,"alpha_review":alpha_review,
               "revision_comparison":revision_comparison,"svg_preflight":svg_preflight,"material_layout":material_layout,"batch_cost":batch_cost}
     for name in result["planned_checks"]:
         if name=="skill_structure":

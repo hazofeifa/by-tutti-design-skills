@@ -67,6 +67,9 @@ def build_plan(brief):
     if set(context["locked_elements"]) & set(context["allowed_changes"]):
         raise ValueError("An explicitly locked element cannot also be an allowed change")
     selected_plan = workflow_plan(brief["job"])
+    typography = brief['job'].get('typography')
+    if typography and context['exact_text'] and typography['text'] not in context['exact_text']:
+        raise ValueError('Typography text must match an exact_text entry in the immutable context')
     chosen = {s["name"].removeprefix("bytutti-"): s["reasons"] for s in selected_plan["skills"]}
     if {"image-generation","image-restoration"} <= chosen.keys() and brief["job"].get("raster",{}).get("require_transparency"):
         chosen["image-restoration-final"]=["post-generation alpha and edge cleanup; reuse image-restoration skill"]
@@ -277,7 +280,7 @@ def handoff(state, role):
 
 def artifact_paths(job):
     paths = {f"{section}.{key}": job[section][key] for section,key in
-            (("raster","file"),("revision","before"),("svg","file")) if section in job}
+            (("raster","file"),("revision","before"),("svg","file"),("typography","font")) if section in job}
     for index, operation in enumerate(job.get('operations', [])):
         for key in ('input', 'output'):
             if key in operation:

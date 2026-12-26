@@ -14,7 +14,7 @@ Example request: “Prepare this authorized illustration for a 10 cm wide DTF pr
 
 ## Run the local tools
 
-Requires **Python 3.11+**, Git and an internet connection for initial installation of Pillow 13+. The three demos then run offline without API keys. Start in a terminal:
+Requires **Python 3.11+**, Git and an internet connection for initial installation of Pillow 13+ and fontTools 4.69.1+. The three demos then run offline without API keys. Start in a terminal:
 
 ```bash
 git clone https://github.com/hazofeifa/by-tutti-design-skills.git

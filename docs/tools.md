@@ -2,9 +2,9 @@
 
 ## Setup / Instalación
 
-Requires Python 3.11+ and Pillow 13+ for raster/ICC tools. Run from the repository root in a virtual environment.
+Requires Python 3.11+ with Pillow 13+ for raster/ICC tools and fontTools 4.69.1+ for font inspection. Run from the repository root in a virtual environment.
 
-Requiere Python 3.11+ y Pillow 13+ para las herramientas raster/ICC. Ejecutar desde la raíz del repositorio en un entorno virtual.
+Requiere Python 3.11+ con Pillow 13+ para raster/ICC y fontTools 4.69.1+ para inspección tipográfica. Ejecutar desde la raíz del repositorio en un entorno virtual.
 
 ```bash
 python -m venv .venv
@@ -16,9 +16,9 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-The eight original local tools described below return JSON; the current CLI has 18 domain commands and five administrative commands. Run `bytutti commands` for the current list. The calculators use decimal strings for exact quantities or currency amounts. Exit 0 means the command ran, **not** that artwork passed production QA. Input/read errors return 2; the skill validator returns 1 for failed structural checks. The original eight local tools do not send data over the network or modify input files. Optional remote adapters in newer tools require explicit consent.
+The eight original local tools described below return JSON; the current CLI has 19 domain commands and five administrative commands. Run `bytutti commands` for the current list. The calculators use decimal strings for exact quantities or currency amounts. Exit 0 means the command ran, **not** that artwork passed production QA. Input/read errors return 2; the skill validator returns 1 for failed structural checks. The original eight local tools do not send data over the network or modify input files. Optional remote adapters in newer tools require explicit consent.
 
-Las ocho herramientas locales originales descritas abajo devuelven JSON; la CLI actual tiene 18 comandos de dominio y cinco administrativos. Consultar `bytutti commands`. Las calculadoras usan cadenas decimales para cantidades o dinero. Código 0 significa ejecución correcta, **no** aprobación del arte final; 2 indica error de entrada/lectura y 1 indica errores de estructura en el validador de skills. Las ocho herramientas locales originales no envían datos a la red ni modifican originales. Los adaptadores remotos opcionales posteriores requieren consentimiento explícito.
+Las ocho herramientas locales originales descritas abajo devuelven JSON; la CLI actual tiene 19 comandos de dominio y cinco administrativos. Consultar `bytutti commands`. Las calculadoras usan cadenas decimales para cantidades o dinero. Código 0 significa ejecución correcta, **no** aprobación del arte final; 2 indica error de entrada/lectura y 1 indica errores de estructura en el validador de skills. Las ocho herramientas locales originales no envían datos a la red ni modifican originales. Los adaptadores remotos opcionales posteriores requieren consentimiento explícito.
 
 ## Coordinator / Coordinador
 
@@ -39,6 +39,10 @@ Version 2.3 adds the thirteenth CLI, a complete local creative plan, protected e
 ## Unified CLI / Comando unificado
 
 Version 2.4 packages all 13 existing commands under `bytutti` and includes the skill resources. See [install.md](install.md). / v2.4 empaqueta los 13 comandos en `bytutti` con las skills incluidas.
+
+## Local font preflight / Revisión local de fuentes
+
+Version 2.17 adds `bytutti font` for read-only TTF/OTF metadata and exact-text base Unicode cmap checks. See [font-preflight.md](font-preflight.md). / v2.17 añade inspección de fuentes sin modificarlas; no certifica licencia, conformación ni legibilidad.
 
 ## Command reference / Referencia de comandos
 
