@@ -3,10 +3,9 @@ import argparse
 from collections import Counter
 import math
 import re
-from xml.etree import ElementTree as ET
 from .common import cli, read_text_limited
+from .svg_document import parse_svg, SVG_NS
 
-SVG_NS = "http://www.w3.org/2000/svg"
 NUMBER = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
 UNITS_MM = {"mm": 1, "cm": 10, "in": 25.4, "pt": 25.4/72, "pc": 25.4/6, "px": 25.4/96, "": 25.4/96}
 SHAPES = {"path", "rect", "circle", "ellipse", "line", "polyline", "polygon"}
@@ -24,19 +23,12 @@ def physical_mm(value):
     if not m:
         return None
     n = float(m[1]) * UNITS_MM[m[2] or ""]
-    return round(n, 6) if math.isfinite(n) and n > 0 else None
+    return n if math.isfinite(n) and n > 0 else None
 
 
 def validate(path):
     raw = read_text_limited(path)
-    if re.search(r"<!\s*(?:DOCTYPE|ENTITY)", raw, re.I):
-        raise ValueError("DTD/entity declarations are not accepted")
-    try:
-        root = ET.fromstring(raw)
-    except ET.ParseError as exc:
-        raise ValueError(f"Invalid XML: {exc}") from exc
-    if root.tag not in {"svg", f"{{{SVG_NS}}}svg"}:
-        raise ValueError("Root is not SVG")
+    root = parse_svg(raw)
     counts = Counter()
     evidence = []
     duplicates = Counter()
@@ -55,7 +47,7 @@ def validate(path):
     if not viewbox_valid:
         evidence.append({"code":"viewbox_missing_or_invalid","severity":"warning","detail":"Inspect scale in target software."})
         vb_values = None
-    if width and height and viewbox_valid and not math.isclose(width/height, vb_values[2]/vb_values[3], rel_tol=1e-4):
+    if width and height and viewbox_valid and not math.isclose(math.log(width) - math.log(height), math.log(vb_values[2]) - math.log(vb_values[3]), rel_tol=0, abs_tol=math.log1p(1e-4)):
         evidence.append({"code":"aspect_ratio_mismatch","severity":"warning","detail":"Physical dimensions and viewBox aspect differ; inspect preserveAspectRatio and actual scale."})
     # Iterative walk; duplicate detection only for identical local geometry in equivalent
     # textual transform chains. It does not flatten transforms, CSS or instanced geometry.

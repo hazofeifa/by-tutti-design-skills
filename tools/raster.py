@@ -1,6 +1,7 @@
 """Safe bounded raster input; first frame only when explicitly requested."""
 from pathlib import Path
 import warnings
+import struct
 from PIL import Image
 
 MAX_PIXELS = 24_000_000
@@ -27,6 +28,8 @@ def load_native(path, *, allow_first_frame=False):
                 return im.copy(), metadata
         except (Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
             raise ValueError("Image exceeds safe decompression limit") from exc
+        except (TypeError, SyntaxError, struct.error, OverflowError) as exc:
+            raise ValueError('Malformed or unsupported raster structure') from exc
 
 
 def load_rgba(path, *, allow_first_frame=False):

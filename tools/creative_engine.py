@@ -157,7 +157,10 @@ def merge(brief,original,candidate,output):
             "limitations":"Stored RGBA pixels outside rectangle unchanged by construction. Inside region may contain unwanted changes or visible seams; verify manually. Original metadata/layers are not preserved."}
 
 def png_bytes(im):
-    buf=io.BytesIO();im.save(buf,format="PNG");return buf.getvalue()
+    buf = io.BytesIO()
+    # Pillow otherwise inherits the source ICC profile when saving a PNG.
+    im.save(buf, format="PNG", icc_profile=None)
+    return buf.getvalue()
 
 def remote_generate(brief,variant,output,model,*,send=False,references=(),original=None,client=None,identity_preset=None,identity_profile=None):
     if not send:raise ValueError("Remote generation requires --send")

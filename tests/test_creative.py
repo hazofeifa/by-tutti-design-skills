@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageCms
 from tools.creative_engine import creative_plan, validate, fit, merge, remote_generate, audit
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -84,6 +84,32 @@ class CreativeTests(unittest.TestCase):
         args=client.images.edit.call_args.kwargs
         mask=Image.open(io.BytesIO(args["mask"][1]))
         self.assertEqual(mask.getpixel((20,20))[3],0);self.assertEqual(mask.getpixel((40,40))[3],255)
+    def test_uploads_strip_icc_and_local_outputs_preserve_it(self):
+        profile = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+        self.im.save(self.original, icc_profile=profile)
+        self.alt.save(self.candidate, icc_profile=profile)
+
+        for brief, variant, image_args in (
+            (case(), "hero", {"references": [self.original]}),
+            (case("revision"), "edit", {"original": self.original}),
+        ):
+            with self.subTest(variant=variant):
+                client = Mock()
+                edit = client.images.edit
+                edit.return_value = response(self.alt)
+                remote_generate(brief, variant, self.root / f"{variant}.png", "model",
+                                send=True, client=client, **image_args)
+                edit.assert_called_once()
+                with Image.open(io.BytesIO(edit.call_args.kwargs["image"][1])) as uploaded:
+                    self.assertNotIn("icc_profile", uploaded.info)
+                    self.assertEqual(uploaded.tobytes(), self.im.tobytes())
+
+        fitted = self.root / "fitted.png"
+        fit(case(), self.original, fitted)
+        merge(case("revision"), self.original, self.candidate, self.output)
+        for path in (fitted, self.output):
+            with self.subTest(output=path.name), Image.open(path) as local:
+                self.assertEqual(local.info.get("icc_profile"), profile)
     def test_malformed_result(self):
         client=Mock();client.images.generate.return_value=SimpleNamespace(data=[SimpleNamespace(b64_json="??")])
         with self.assertRaises(ValueError):remote_generate(case(),"hero",self.output,"model",send=True,client=client)

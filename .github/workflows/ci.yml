@@ -27,6 +27,10 @@ jobs:
         run: python -m pip install . wheel "setuptools>=68"
       - name: Unit and regression tests
         run: python -m unittest discover -s tests -v
+      - name: Routing acceptance corpus
+        run: python scripts/evaluate_routes.py
+      - name: Installed malformed-input corpus
+        run: python scripts/check_malformed_inputs.py --installed
       - name: Installed local processing roundtrip
         run: python scripts/smoke_local_processing.py
       - name: Validate installed package resources

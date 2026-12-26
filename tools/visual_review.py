@@ -7,7 +7,7 @@ import json
 import os
 from pathlib import Path
 from PIL import Image
-from .common import emit
+from .common import emit, parse_json
 from .raster import load_rgba
 from .visual_inspector import composition
 from .design_evaluation import plan, load, obj, identifier, string, unique
@@ -112,7 +112,7 @@ def request_ai(packet,images,model,*,send=False,client=None):
         raise ValueError("Remote review failed; inspect provider configuration and model access privately") from exc
     if getattr(response,"status",None)!="completed" or not getattr(response,"output_text",None):
         raise ValueError("Model response incomplete, refused or empty")
-    try: result=json.loads(response.output_text,object_pairs_hook=unique)
+    try: result=parse_json(response.output_text,object_pairs_hook=unique)
     except ValueError as exc:raise ValueError("Invalid model JSON response") from exc
     return validate_suggestions(packet,result,"openai:"+model)
 

@@ -9,10 +9,10 @@ from PIL import Image
 from .common import cli, decimal, read_text_limited
 from .raster import load_rgba
 from .svg_validator import SVG_NS, NUMBER
+from .svg_document import parse_svg
 
 MAX_TRACE_PIXELS = 1_000_000
 MAX_EDGES = 200_000
-MAX_ELEMENTS = 20_000
 MAX_POINTS = 200_000
 REJECTED = {'script', 'foreignObject', 'image', 'use', 'style', 'animate',
             'animateMotion', 'animateTransform', 'set', 'discard'}
@@ -117,27 +117,9 @@ def trace(image, *, width_mm, mode='dark', threshold=128):
 
 
 def optimize_svg(raw):
-    if len(raw.encode('utf-8')) > 5_000_000:
-        raise ValueError('SVG exceeds 5 MB')
-    without_declaration = re.sub(r'^\s*<\?xml\s[^?]*\?>', '', raw, count=1)
-    if re.search(r'<!\s*(DOCTYPE|ENTITY)|<\?', without_declaration, re.I):
-        raise ValueError('DTD, entities and processing instructions are not accepted')
-    try:
-        root = ET.fromstring(raw)
-    except ET.ParseError as exc:
-        raise ValueError(f'Invalid XML: {exc}') from exc
-    if root.tag not in {'svg', f'{{{SVG_NS}}}svg'}:
-        raise ValueError('Root is not SVG')
-    stack = [(root, 0)]
-    while stack:
-        element, depth = stack.pop()
-        if depth > 64:
-            raise ValueError('SVG nesting exceeds 64 levels')
-        stack.extend((child, depth + 1) for child in element)
+    root = parse_svg(raw)
     total = removed = 0
-    for count, element in enumerate(root.iter(), 1):
-        if count > MAX_ELEMENTS:
-            raise ValueError('Too many SVG elements')
+    for element in root.iter():
         tag = element.tag.removeprefix(f'{{{SVG_NS}}}')
         if tag in REJECTED or tag.startswith('animate') or '{' in tag:
             raise ValueError('Unsupported active, referenced or foreign SVG element')
