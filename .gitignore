@@ -22,3 +22,4 @@ dist/
 *.sqlite-shm
 *.sqlite3-shm
 private-memory/
+demo-output/
