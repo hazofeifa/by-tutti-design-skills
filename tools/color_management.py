@@ -36,15 +36,24 @@ def description(profile, raw):
             'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
 
 
-def inspect_color(path, *, first_frame=False):
+def inspect_color(path, *, first_frame=False, destination=None):
     image, metadata = load_native(path, allow_first_frame=first_frame)
     embedded = image.info.get('icc_profile')
     info = description(*profile_bytes(embedded)) if embedded else None
     native_space = 'RGB' if image.mode == 'RGBA' else image.mode
-    return {'mode': image.mode, 'source_metadata': metadata, 'profile': info,
+    result = {'mode': image.mode, 'source_metadata': metadata, 'profile': info,
             'alpha': alpha_summary(image) if image.mode == 'RGBA' else None,
             'profile_matches_mode': info['color_space'] == native_space if info else None,
             'littlecms_version': features.version('littlecms2'), 'production_approved': False}
+    if destination is not None:
+        target, raw = profile_bytes(destination)
+        result['declared_destination'] = description(target, raw)
+        actual = embedded
+        if destination in ('sRGB', 'LAB') and actual:
+            actual = actual[:24] + bytes(12) + actual[36:84] + bytes(16) + actual[100:]
+            raw = raw[:24] + bytes(12) + raw[36:84] + bytes(16) + raw[100:]
+        result['destination_matches'] = actual == raw
+    return result
 
 
 def transform_image(image, *, action='convert', destination, source_profile=None, intent=1, black_point=False):
