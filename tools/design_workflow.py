@@ -302,9 +302,15 @@ def run(job, base, execute=False, include_guidance=False, root=ROOT, process=Fal
     def color_profile():
         if not rd:
             return 'NOT_CHECKED', 'No color artifact supplied.', None
-        report = inspect_color(_safe_file(base, rd['file']), first_frame=rd.get('first_frame', False))
+        operation = job.get('operations', [])[-1]
+        destination = operation['options']['destination']
+        if destination not in {'sRGB', 'LAB'}:
+            destination = _safe_file(base, destination)
+        report = inspect_color(_safe_file(base, rd['file']), first_frame=rd.get('first_frame', False), destination=destination)
         if not report['profile'] or report['profile_matches_mode'] is not True:
             return 'FAIL', 'A valid embedded profile matching the image mode is required.', report
+        if not report['destination_matches']:
+            return 'FAIL', 'Embedded ICC profile differs from the declared destination; regenerate or correct the brief.', report
         if report['source_metadata']['exif_orientation'] != 1 or report['source_metadata']['frames'] > 1:
             return 'REVIEW', 'Stored orientation or frame selection requires review.', report
         alpha = report['alpha']
