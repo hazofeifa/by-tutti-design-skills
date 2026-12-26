@@ -36,4 +36,6 @@ The RGBA restoration/vector helpers now reject ICC-tagged non-RGB inputs rather 
 
 ## Limits
 
+Since v2.16.1, the final color output is also checked against the declared destination, not only its color space. Local ICC files must match embedded profile bytes exactly, including metadata. Built-in sRGB/LAB comparisons ignore only the creation timestamp and profile ID because LittleCMS generates these fields dynamically; all other profile bytes must match. A mismatch blocks the workflow without rewriting files. This verifies the destination tag, not the history or correctness of the pixel conversion.
+
 These are profile assignment/transforms, not soft proofing, gamut certification or measured color matching. No spot colors, ink limits, substrate simulation, white ink, CMYK device-link profiles or printer configuration is inferred. A profile successfully parsed by LittleCMS may still be unsuitable for the actual printer/material; use the provider's profile and avoid double management in the RIP/driver. Verify with a physical proof under agreed viewing conditions. No actual By Tutti printer/profile or production sample has been certified.

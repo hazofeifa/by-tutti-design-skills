@@ -142,3 +142,7 @@
 - Explicit color pipeline, bound profile artifacts and persistent physical-proof review. Retains 18 skills; 23 commands.
 - Audit fixes: incompatible ICC tags after generic RGBA conversion, foreign SVG namespace geometry and silently ignored empty protection masks. New portable ICC/audit regressions and installed-package smoke coverage.
 - Compatibility change: Pillow 13+ and Python 3.11+ required to remove the vulnerable dependency floor. Python 3.10 support ends; CI retains nine combinations on 3.11/3.12/3.13.
+## 2.16.1 — ICC destination validation
+
+- Read-only color rechecks block mismatched declared/embedded destination profiles.
+- Exact file-profile comparison; built-in comparison excludes only generated timestamp/profile ID fields. Regression covers changed destinations without output mutation. Retains 18 skills and 23 commands.
