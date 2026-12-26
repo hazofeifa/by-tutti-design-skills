@@ -155,3 +155,11 @@
 - Convert malformed raster structure errors and unsupported PNG PPI metadata into controlled input errors. Encode restored PNGs before creating output files.
 - Strip ICC metadata from optional remote-generation upload payloads while preserving profiles in local fit/merge outputs; regression uses mocked clients only.
 - Add an isolated synthetic malformed-input corpus, installed-package CI coverage and audit-closure documentation. Retains all 18 skills and 23 commands; no external image requests or production certification.
+
+## 2.17.0 — Phase 16: local font preflight
+
+- Add read-only `bytutti font` for supplied single binary TTF/CFF-OTF metadata and literal Unicode cmap coverage, preserving accents without normalization, substitution or font installation.
+- Add an explicit coordinator typography section, conservative missing-mapping block, persistent manual license/appearance review, and font/text binding in orchestration.
+- Bound sfnt/cmap input structures and report controlled errors for malformed/unsupported fonts. Real fonts are never downloaded or redistributed; regression fixtures are original synthetic box glyphs.
+- Document the phase 16 scope and remaining development gaps. Integrate installed-wheel checks, retain all 18 skills and expand the unified dispatcher to 24 commands.
+- Add fontTools 4.69.1+ (<5) as a runtime dependency using its existing TrueType/OpenType parser. Python 3.11+ and Pillow 13+ requirements remain unchanged. No shaping, outline conversion, license entitlement, rendering or physical legibility certification.

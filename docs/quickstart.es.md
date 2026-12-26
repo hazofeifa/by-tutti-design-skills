@@ -14,7 +14,7 @@ Ejemplo: «Prepará esta ilustración autorizada para DTF de 10 cm de ancho. Con
 
 ## Ejecutar las herramientas locales
 
-Requiere **Python 3.11+**, Git e internet para instalar inicialmente Pillow 13+. Después, las tres demos funcionan sin conexión ni claves de API. Abrí una terminal:
+Requiere **Python 3.11+**, Git e internet para instalar inicialmente Pillow 13+ y fontTools 4.69.1+. Después, las tres demos funcionan sin conexión ni claves de API. Abrí una terminal:
 
 ```bash
 git clone https://github.com/hazofeifa/by-tutti-design-skills.git

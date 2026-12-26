@@ -21,6 +21,9 @@ Verificar texto literal, incluidas grafías no habituales, con la composición; 
 
 Consultar [criterios y revisión tipográfica](references/type-check.md).
 
+## Preflight local de fuentes v2.17
+Si está disponible el toolkit, `bytutti font fuente-autorizada.ttf --text "Aída Ñ"` inspecciona una fuente TTF/OTF local y su cobertura cmap del texto literal. No instala, descarga, modifica ni sustituye fuentes; conserva el texto sin normalizar acentos. En el coordinador, usar `typography: {"font": "fuente.ttf", "text": "Aída Ñ"}` con ruta dentro del directorio del brief. Planificar no abre el archivo; `--run` ejecuta la inspección. Un carácter ausente bloquea la revisión técnica y la cobertura completa sigue requiriendo revisión humana. Los metadatos de licencia/fsType no prueban derechos de uso. No se comprueban conformación, ligaduras, curvas, legibilidad ni apariencia del texto ya compuesto. Si la herramienta no está disponible, informar la comprobación pendiente.
+
 ## Revisión visual v2.2
 Para verificar texto raster, `tools.visual_inspector --ocr --expected-text ...` permite lectura candidata local; recortar la región textual si los adornos interfieren. Revisar nombres, acentos, puntuación y glifos sobre archivo real incluso si OCR coincide.
 

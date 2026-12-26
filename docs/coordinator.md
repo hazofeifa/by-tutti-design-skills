@@ -40,6 +40,7 @@ Proporcionar un objeto JSON, versión 1. Se rechazan campos desconocidos o dupli
 | deliverable | concept, mockup, raster, vector, editable, revision, quote, review, tutorial, material-estimate |
 | techniques | Optional array: dtf-textile, dtf-uv, sublimation, paper-print, printable-vinyl, vinyl-cut, laser-cut, laser-engrave |
 | features | Optional array: typography, color, product, pattern, packaging, catalog, restoration, generation, memory, trends, costing, mockup, creative |
+| typography | Optional local `font` path and literal `text`; see [font preflight](font-preflight.md). Read-only, explicit execution; complete coverage still requires manual review. |
 | print | width_cm, height_cm, ppi required; optional aspect_tolerance_percent (default 1) |
 | raster | file required; optional require_transparency (boolean), first_frame (boolean) |
 | revision | before required; raster also required; optional allowed_box [x0,y0,x1,y1] with exclusive upper coordinates, threshold 0–255 |

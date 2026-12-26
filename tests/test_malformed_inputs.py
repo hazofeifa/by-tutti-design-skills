@@ -44,7 +44,7 @@ class MalformedInputRegressionTests(unittest.TestCase):
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         report = json.loads(completed.stdout)
         self.assertEqual(report['status'], 'PASS')
-        self.assertEqual({family['family'] for family in report['families']}, {'icc', 'png', 'tiff', 'svg', 'json'})
+        self.assertEqual({family['family'] for family in report['families']}, {'icc', 'png', 'tiff', 'svg', 'json', 'font'})
         self.assertGreaterEqual(report['cases'], 500)
     def test_missing_tiff_frame_dimensions_are_controlled(self):
         stream = BytesIO()

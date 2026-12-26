@@ -43,6 +43,7 @@ jobs:
           bytutti svg-optimize --help
           bytutti packaging --help
           bytutti color --help
+          bytutti font --help
       - name: Create release bundle
         run: python scripts/build_release.py dist/ci
       - uses: actions/upload-artifact@v4

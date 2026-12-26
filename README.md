@@ -2,7 +2,7 @@
 
 **Practical AI workflow skills and local tools for personalized products and print preparation.**
 
-[Español](README.es.md) · [Start in five minutes](docs/quickstart.md) · [Three demos](examples/demos/README.md) · [MIT license](LICENSE)
+[Español](README.es.md) · [Start in five minutes](docs/quickstart.md) · [Three demos](examples/demos/README.md) · [MIT license](LICENSE) · [Development plan](docs/roadmap.md)
 
 Prepare an illustration for DTF, trace a monochrome SVG for vinyl, or generate a cardstock tray dieline. Keep the original, inspect the result and record what still needs a real production test.
 
@@ -13,14 +13,14 @@ Prepare an illustration for DTF, trace a monochrome SVG for vinyl, or generate a
 | You want to… | Start here |
 | --- | --- |
 | Give an assistant a design workflow | Use the 18 Markdown skills as guidance; import folders only if your platform supports them |
-| Process files locally | Install the Python toolkit: 23 commands, including restoration, SVG, packaging and ICC |
+| Process files locally | Install the Python toolkit: 24 commands, including restoration, SVG, packaging, ICC and font preflight |
 | See a result first | Run the three synthetic demos below; no image service or API key required |
 
 These are separate components: installing Python tools does not activate skills in your assistant. Skill instructions are in Spanish; this introduction, quickstart, demos and launch announcement are available in English and Spanish.
 
 ## Try it
 
-Requires **Python 3.11+** and Pillow 13+. Clone the repository, create a virtual environment and install from the checkout. The [quickstart](docs/quickstart.md) has copy-ready Windows/macOS/Linux commands.
+Requires **Python 3.11+** with Pillow 13+ and fontTools 4.69.1+ (installed automatically). Clone the repository, create a virtual environment and install from the checkout. The [quickstart](docs/quickstart.md) has copy-ready Windows/macOS/Linux commands.
 
 ```text
 bytutti doctor
@@ -28,6 +28,8 @@ python scripts/run_public_demos.py demo-output
 ```
 
 Run from the repository root with your environment active. Use a new output directory. Expected: 18 valid skills and three demos reporting PASS. Initial installation needs internet; the demos run offline.
+
+Local font inspection: `bytutti font ./authorized-font.ttf --text "Aída Ñ"`. See [font preflight](docs/font-preflight.md) for coverage and review limits.
 
 ## Three reproducible demos
 
