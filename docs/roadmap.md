@@ -9,6 +9,7 @@ the next development selected from the explicitly documented remaining gaps.
 | Completed, phases 12–15 | Local raster restoration, monochrome vectorization/optimization, coordinator integration, parametric tray, ICC inspection/conversion | v2.13.0–v2.16.1 releases and regression tests |
 | Completed, audit closure | Bounded malformed-input handling, installed-package corpus and preserved 18-skill library | v2.16.2 and [audit closure](audit-closure.md) |
 | Phase 16, v2.17.0 | Local TTF/OTF metadata and exact-text Unicode cmap coverage, CLI, coordinator/orchestration evidence and installed regression coverage | [Font preflight](font-preflight.md) |
+| v2.17.1 corrective follow-up | Declared-operation journal rechecks, mode-aware planned rows and preserved pending reviews | [Verified journal fix](orchestration-check-fix.md) |
 | Pending, unassigned | Product-surface mockups and placement evidence | No automated surface/perspective engine yet |
 | Pending, unassigned | Detailed multi-material costing and explicit tax/fee scenarios | Existing calculator uses batch totals; no jurisdiction-specific tax validation |
 | Pending, unassigned | Private-memory encryption and synchronization using established libraries/services | Existing memory remains local; no encryption/sync implementation or automatic sharing |

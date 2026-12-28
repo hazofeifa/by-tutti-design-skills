@@ -163,3 +163,10 @@
 - Bound sfnt/cmap input structures and report controlled errors for malformed/unsupported fonts. Real fonts are never downloaded or redistributed; regression fixtures are original synthetic box glyphs.
 - Document the phase 16 scope and remaining development gaps. Integrate installed-wheel checks, retain all 18 skills and expand the unified dispatcher to 24 commands.
 - Add fontTools 4.69.1+ (<5) as a runtime dependency using its existing TrueType/OpenType parser. Python 3.11+ and Pillow 13+ requirements remain unchanged. No shaping, outline conversion, license entitlement, rendering or physical legibility certification.
+
+## 2.17.1 — Fix declared-operation journal rechecks
+
+- Reproduce and fix the community-reported `Technical check set differs from plan` error: planned operation rows now match the actual ordered checks in creation/read-only modes.
+- Passing vector rechecks can be recorded; packaging, ICC and native-detail reviews remain pending. Missing files record a blocked result. Preserve strict rejection of omitted, reordered, duplicated or unexpected checks.
+- Add source/CLI regression tests and installed journal roundtrips in the nine-job CI matrix. Retains 18 skills and 24 commands; no new dependencies or external image calls.
+- Compatibility: operation-brief plan fingerprints change. Preserve previous snapshots and start a fresh case; private journals and artifacts are never automatically migrated or rewritten. Brief schema version 1 and plans without operations are unchanged.

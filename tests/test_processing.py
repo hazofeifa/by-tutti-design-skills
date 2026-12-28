@@ -108,3 +108,11 @@ class ProcessingTests(unittest.TestCase):
         del self.job['svg']
         report = run(self.job, self.base, execute=True, process=True)
         self.assertTrue(any(check['id'] == 'svg_preflight' and check['status'] == 'REVIEW' for check in report['checks']))
+
+    def test_planned_order_matches_creation_and_recheck_modes(self):
+        for processing in (True, False):
+            report = run(self.job, self.base, execute=True, process=processing)
+            with self.subTest(process=processing):
+                self.assertEqual(report['planned_checks'], [row['id'] for row in report['checks']])
+                self.assertEqual('local_processing' in report['planned_checks'], processing)
+                self.assertIn('processing_files', report['planned_checks'])
