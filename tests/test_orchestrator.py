@@ -8,6 +8,8 @@ from tools.orchestrator import (start, build_plan, handoff, submit, status, chec
                                 load, TECHNICAL, FINAL, CONTRACTS, verify_artifacts)
 from tools.design_workflow import FEATURES
 from tools.distribution import EXPECTED
+from tools.design_workflow import run as workflow_run
+from tools.design_evaluation import fingerprint
 
 ROOT=Path(__file__).resolve().parents[1]
 EXAMPLES=ROOT/"examples/orchestration"
@@ -192,5 +194,113 @@ class OrchestratorTests(unittest.TestCase):
     def test_replay_roundtrip(self):
         state=check(advance(start(self.quote)),self.base)
         self.assertEqual(status(json.loads(json.dumps(state))),status(state))
+
+    def vector_processing_brief(self):
+        assets = ROOT / 'examples/demos/assets'
+        for name in ('source.png', 'contour.svg'):
+            (self.base / name).write_bytes((assets / name).read_bytes())
+        return {'schema_version': 1, 'case_id': 'vector-journal',
+                'job': {'schema_version': 1, 'deliverable': 'vector',
+                        'svg': {'file': 'contour.svg', 'width_mm': 60, 'height_mm': 45},
+                        'operations': [{'engine': 'vectorize', 'input': 'source.png', 'output': 'contour.svg',
+                                        'options': {'width_mm': 60, 'mode': 'dark', 'threshold': 128}}]},
+                'context': {'objective': 'Synthetic journal regression', 'style': 'Plain',
+                            'exact_text': [], 'locked_elements': [], 'allowed_changes': [], 'constraints': []}}
+
+    def test_vector_processing_recheck_records_and_unlocks_qa(self):
+        brief = self.vector_processing_brief()
+        original = {name: (self.base / name).read_bytes() for name in ('source.png', 'contour.svg')}
+        for include_operation in (True, False):
+            job = copy.deepcopy(brief)
+            if not include_operation:
+                del job['job']['operations']
+            with self.subTest(operations=include_operation):
+                state = check(advance(start(job)), self.base)
+                result = state['events'][-1]['result']
+                self.assertEqual(result['status'], 'DIGITAL_CHECKS_PASSED')
+                self.assertEqual([row['id'] for row in result['checks']], build_plan(job)['planned_checks'])
+                self.assertEqual('processing_files' in build_plan(job)['planned_checks'], include_operation)
+                self.assertIn(FINAL, status(state)['ready'])
+                self.assertTrue(verify_artifacts(state, self.base))
+                self.assertFalse(status(state)['production_approved'])
+                self.assertEqual(status(json.loads(json.dumps(state))), status(state))
+        self.assertEqual({name: (self.base / name).read_bytes() for name in original}, original)
+
+    def test_packaging_processing_review_is_recorded_without_unlocking_qa(self):
+        brief = self.vector_processing_brief()
+        brief['job'] = {'schema_version': 1, 'deliverable': 'vector', 'operations': [
+            {'engine': 'packaging', 'output': 'tray.svg', 'options':
+             {'width_mm': 100, 'depth_mm': 60, 'height_mm': 30, 'tab_mm': 15}}]}
+        workflow_run(brief['job'], self.base, execute=True, process=True)
+        original = (self.base / 'tray.svg').read_bytes()
+        state = check(advance(start(brief)), self.base)
+        result = state['events'][-1]['result']
+        self.assertEqual(result['status'], 'REVIEW_REQUIRED')
+        self.assertEqual([row['id'] for row in result['checks']], build_plan(brief)['planned_checks'])
+        self.assertIn('packaging_prototype', {row['id'] for row in result['checks']})
+        self.assertIn(TECHNICAL, status(state)['ready'])
+        self.assertNotIn(FINAL, status(state)['ready'])
+        self.assertFalse(status(state)['production_approved'])
+        self.assertEqual((self.base / 'tray.svg').read_bytes(), original)
+
+    def test_other_operation_review_rows_are_recordable(self):
+        for engine in ('restore', 'color'):
+            brief = self.vector_processing_brief()
+            options = {'width_px': 128} if engine == 'restore' else {'destination': 'sRGB', 'source_profile': 'sRGB'}
+            brief['job'] = {'schema_version': 1, 'deliverable': 'review', 'operations': [
+                {'engine': engine, 'input': 'source.png', 'output': f'{engine}.png', 'options': options}]}
+            workflow_run(brief['job'], self.base, execute=True, process=True)
+            with self.subTest(engine=engine):
+                state = check(advance(start(brief)), self.base)
+                self.assertEqual(status(state)['last_technical_status'], 'REVIEW_REQUIRED')
+                names = [row['id'] for row in state['events'][-1]['result']['checks']]
+                self.assertIn('native_detail' if engine == 'restore' else 'color_proof', names)
+                self.assertNotIn('local_processing', names)
+                self.assertNotIn(FINAL, status(state)['ready'])
+
+    def test_operation_missing_files_record_blocked_result(self):
+        brief = self.vector_processing_brief()
+        (self.base / 'source.png').unlink()
+        state = check(advance(start(brief)), self.base)
+        result = state['events'][-1]['result']
+        self.assertEqual(result['status'], 'BLOCKED')
+        self.assertTrue(any(row['id'] == 'processing_files' and row['status'] == 'ERROR' for row in result['checks']))
+        self.assertNotIn(FINAL, status(state)['ready'])
+
+    def test_dropped_reordered_duplicate_or_added_operation_check_rejected(self):
+        brief = self.vector_processing_brief()
+        valid = check(advance(start(brief)), self.base)
+        for alteration in ('drop', 'reorder', 'duplicate', 'unexpected'):
+            broken = copy.deepcopy(valid)
+            technical = broken['events'][-1]
+            result = technical['result']
+            rows = result['checks']
+            if alteration == 'drop':
+                del rows[1]
+            elif alteration == 'reorder':
+                rows[1], rows[2] = rows[2], rows[1]
+            elif alteration == 'duplicate':
+                rows[1] = copy.deepcopy(rows[0])
+            else:
+                rows.append({'id': 'local_processing', 'status': 'PASS', 'message': 'Unexpected creation row'})
+            result['report']['checks'] = [{**row, 'evidence': None} for row in rows]
+            technical['evidence'] = ['Local design_workflow executed; report sha256: ' + fingerprint(result['report'])]
+            with self.subTest(alteration=alteration), self.assertRaises(ValueError):
+                replay(broken)
+
+    def test_orchestration_cli_preserves_state_and_records_operation_recheck(self):
+        import subprocess
+        import sys
+        brief = self.vector_processing_brief()
+        initial = advance(start(brief))
+        path = self.base / 'state.json'
+        path.write_text(json.dumps(initial), encoding='utf-8')
+        original = path.read_bytes()
+        completed = subprocess.run([sys.executable, '-m', 'tools.distribution', 'orchestrate', 'check', str(path)],
+                                   capture_output=True, text=True)
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        state = json.loads(completed.stdout)
+        self.assertIn(FINAL, status(state)['ready'])
+        self.assertEqual(path.read_bytes(), original)
 
 if __name__=="__main__":unittest.main()

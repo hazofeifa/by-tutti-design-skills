@@ -80,6 +80,28 @@ For a correction request, use kind revise, result as a text description of the i
 
 Valid commands exit 0 even if technical checks report BLOCKED or REVIEW_REQUIRED; inspect the JSON status. Invalid input exits 2. Missing or invalid assets cannot unlock final review. The journal is replayed on every command to check dependencies and fingerprints; SHA-256 detects incompatible packets and ordinary file changes, but is not a signature or security audit trail. Do not trust a journal that someone could manually rewrite. Journal limits: 120 events, 2 MB; three correction requests. Commands do not write files themselves, execute user-provided shell instructions, or send data externally.
 
+### Declared operations: journal rechecks (v2.17.1)
+
+The planned check order now includes the rows required by declared operations:
+`processing_files`, plus `color_proof`, `packaging_prototype` and `native_detail`
+when applicable. Creation mode (`workflow --run --process`) additionally plans
+`local_processing`; a read-only recheck and `orchestrate check` do not. The same
+mode-aware plan drives execution and the journal's strict ordered-check validation.
+
+A vector recheck with declared files can record DIGITAL_CHECKS_PASSED and make QA
+ready. Packaging/prototype, physical color and resampling review rows remain
+REVIEW_REQUIRED: their results are recorded, but the technical step stays open.
+Missing files record BLOCKED. Missing, reordered, duplicated or unexpected check
+rows remain invalid. Existence checks do not prove the declared inputs produced
+the outputs; file hashes bind the inspected bytes, not their creation history.
+
+Older snapshots whose briefs contain operations used the incomplete plan and
+can fail the immutable plan fingerprint on v2.17.1. Keep those snapshots as
+history and create a fresh case from the same reviewed brief, supplying upstream
+receipts again. No automatic migration or rewriting of private journals/files
+is performed. Brief schema version 1 remains unchanged; cases without operations
+keep the same plan. See [the verified fix](orchestration-check-fix.md).
+
 All state snapshots and reports are private local working materials. Do not upload real customer data, report file paths, licensed artwork or private costs to public GitHub. The repo contains only synthetic examples and tests. Every physical sample, visual observation and delivery still requires actual review.
 
 ## Local memory integration (v2.6)

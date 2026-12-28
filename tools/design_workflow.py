@@ -137,7 +137,7 @@ def _safe_file(base, value):
     return target
 
 
-def plan(job):
+def plan(job, *, process=False):
     validate_job(job)
     selected={"art-direction":["brief and scope"],"quality-control":["review and delivery"]}
     def add(name,reason):
@@ -193,6 +193,16 @@ def plan(job):
     if d=="quote" or "costs" in job or "costing" in job.get("features",[]):
         checks.append("batch_cost")
     if job.get('operations'):
+        operation_checks = ['local_processing'] if process else []
+        engines = {step['engine'] for step in job['operations']}
+        if 'color' in engines:
+            operation_checks.append('color_proof')
+        if 'packaging' in engines:
+            operation_checks.append('packaging_prototype')
+        operation_checks.append('processing_files')
+        if any('width_px' in step.get('options', {}) for step in job['operations'] if step['engine'] == 'restore'):
+            operation_checks.append('native_detail')
+        checks[1:1] = operation_checks
         final_engine = job['operations'][-1]['engine']
         if final_engine == 'color':
             checks = [check for check in checks if check not in {'raster_inspection', 'alpha_review'}]
@@ -210,7 +220,7 @@ def run(job, base, execute=False, include_guidance=False, root=ROOT, process=Fal
         raise ValueError('Processing requires explicit execution')
     base=Path(base).resolve()
     root=Path(root).resolve()
-    result=plan(job)
+    result=plan(job, process=process)
     if include_guidance:
         for s in result["skills"]:
             s["guidance"]=read_text_limited(skills_path(root)/Path(s["path"]).relative_to("skills"),limit=100_000)
@@ -419,8 +429,9 @@ def run(job, base, execute=False, include_guidance=False, root=ROOT, process=Fal
         return 'REVIEW', 'Base cmap covers literal text; licensing, shaping, legibility and target-software review remain required.', evidence
     handlers={"font_preflight":font_preflight,"color_profile":color_profile,"print_target":print_target,"raster_inspection":raster_inspection,"alpha_review":alpha_review,
               "revision_comparison":revision_comparison,"svg_preflight":svg_preflight,"material_layout":material_layout,"batch_cost":batch_cost}
+    recorded = {row['id'] for row in result['checks']}
     for name in result["planned_checks"]:
-        if name=="skill_structure":
+        if name in recorded:
             continue
         action(name,handlers[name])
     statuses={c["status"] for c in result["checks"]}

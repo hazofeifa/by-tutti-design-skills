@@ -33,6 +33,8 @@ jobs:
         run: python scripts/check_malformed_inputs.py --installed
       - name: Installed local processing roundtrip
         run: python scripts/smoke_local_processing.py
+      - name: Installed operation journal roundtrip
+        run: python scripts/smoke_orchestration.py
       - name: Validate installed package resources
         working-directory: ${{ runner.temp }}
         run: |
