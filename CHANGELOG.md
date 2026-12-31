@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.17.2 — 2026-12-31
+
+- Address John6666's demo-handoff suggestion: retain digital PASS while showing per-file pending human checks and physical evidence in both command output and checks.json.
+- Preserve complete tool reports, including the tray's PROTOTYPE_REQUIRED status; explicitly require cut/score review and assembly on the intended cardstock. Production approval remains false.
+- Update saved synthetic checks, bilingual demo guides, quickstarts and installation examples; add regression coverage for consistent console/saved reports and pending reviews. Retain all 18 skills and 24 commands.
+
 ## 2.12.0 — 2026-12-13
 
 - Phase 11: fix purpose-scoped negation, packaging/composition requests, first-person tutorials, export-only intent and repository-maintenance exclusions.

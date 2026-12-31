@@ -29,6 +29,8 @@ python scripts/run_public_demos.py demo-output
 
 Ejecutá desde la raíz del proyecto con el entorno activo y elegí una carpeta de salida nueva. Resultado esperado: 18 skills válidas y tres demos con PASS. La instalación inicial necesita internet; las demos funcionan sin conexión.
 
+La salida del comando y `checks.json` también enumeran las revisiones humanas pendientes por archivo. El PASS digital deja pendiente la evidencia física; la bandeja aún requiere un prototipo de cartulina y revisar corte/hendido.
+
 Inspección local de fuentes: `bytutti font ./fuente-autorizada.ttf --text "Aída Ñ"`. Consultá el [preflight tipográfico](docs/font-preflight.md) y sus límites.
 
 ## Tres demos reproducibles

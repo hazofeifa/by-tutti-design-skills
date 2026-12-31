@@ -8,5 +8,121 @@
     "mm scale",
     "eight fold lines"
   ],
-  "production_approved": false
+  "human_review": "PENDING",
+  "physical_evidence": "PENDING",
+  "production_approved": false,
+  "results": [
+    {
+      "file": "restored.png",
+      "checks": [
+        "internal white preserved",
+        "real alpha"
+      ],
+      "pending_human_checks": [
+        "Inspect transparency and preserved interior whites on contrasting backgrounds.",
+        "Choose final print dimensions, review effective source PPI and test a physical print."
+      ],
+      "status": "PASS",
+      "human_review": "PENDING",
+      "physical_evidence": "PENDING",
+      "production_approved": false,
+      "tool_report": {
+        "removed_background_pixels": 23247,
+        "halo_changed_pixels": 0,
+        "crop_bbox_xyxy": [
+          36,
+          24,
+          221,
+          169
+        ],
+        "output_pixels": [
+          185,
+          145
+        ],
+        "effective_source_ppi": null,
+        "output_ppi": null,
+        "resampled": false,
+        "production_approved": false,
+        "limitations": "Border-connected white only; halo cleanup reduces alpha, not color decontamination. Resampling adds no source detail. Protection applies before crop/resize. Visual and physical review required.",
+        "source_metadata": {
+          "format": "PNG",
+          "original_mode": "RGB",
+          "pixel_size": [
+            256,
+            192
+          ],
+          "frames": 1,
+          "analyzed_frame": 0,
+          "icc_profile_present": false,
+          "dpi_metadata": null,
+          "explicit_alpha_or_transparency": false,
+          "exif_orientation": 1
+        },
+        "status": "RESTORED"
+      }
+    },
+    {
+      "file": "contour.svg",
+      "checks": [
+        "two SVG contours",
+        "mm scale"
+      ],
+      "pending_human_checks": [
+        "Inspect the hole, topology and 60 x 45 mm canvas in the receiving cutter software.",
+        "Choose machine/material settings and test a physical cut."
+      ],
+      "status": "PASS",
+      "human_review": "PENDING",
+      "physical_evidence": "PENDING",
+      "production_approved": false,
+      "tool_report": {
+        "status": "VECTORIZED",
+        "contours": 2,
+        "vertices": 344,
+        "selected_pixels": 20760,
+        "mode": "dark",
+        "threshold": 128,
+        "physical_size_mm": [
+          "60",
+          "45"
+        ],
+        "production_approved": false,
+        "limitations": "Pixel-edge monochrome contours; no smoothing, kerf, centerline or machine settings. Inspect scale and topology in cutter software."
+      }
+    },
+    {
+      "file": "tray.svg",
+      "checks": [
+        "sheet dimensions",
+        "eight fold lines"
+      ],
+      "pending_human_checks": [
+        "Confirm cut versus score mapping in the receiving software; do not cut every line.",
+        "Make and assemble a physical prototype on the intended cardstock; inspect fit and folds."
+      ],
+      "status": "PASS",
+      "human_review": "PENDING",
+      "physical_evidence": "PENDING",
+      "production_approved": false,
+      "tool_report": {
+        "status": "PROTOTYPE_REQUIRED",
+        "template": "open-cardstock-tray",
+        "nominal_base_mm": [
+          "100",
+          "60"
+        ],
+        "wall_height_mm": "30",
+        "sheet_size_mm": [
+          "170",
+          "130"
+        ],
+        "tab_mm": "15",
+        "tab_bevel_mm": "5",
+        "tab_separation_mm": "30",
+        "fold_count": 8,
+        "production_approved": false,
+        "limitations": "Nominal crease dimensions only. No thickness, bend, kerf, lid or locking-slot model. Inspect cut/score mapping and test physical assembly."
+      }
+    }
+  ]
 }

@@ -11,6 +11,42 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PublicDemoTests(unittest.TestCase):
+    def test_pass_keeps_per_file_human_reviews_and_prototype_pending(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'review-demos'
+            completed = subprocess.run(
+                [sys.executable, str(ROOT / 'scripts/run_public_demos.py'), str(output)],
+                cwd=ROOT, capture_output=True, text=True, check=True)
+            console = json.loads(completed.stdout)
+            self.assertEqual(console.pop('output'), str(output.resolve()))
+            saved = json.loads((output / 'checks.json').read_text(encoding='utf-8'))
+            self.assertEqual(console, saved)
+            self.assertEqual(saved, json.loads(
+                (ROOT / 'examples/demos/assets/checks.json').read_text(encoding='utf-8')))
+            self.assertEqual(saved['status'], 'PASS')
+            self.assertEqual(saved['human_review'], 'PENDING')
+            self.assertEqual(saved['physical_evidence'], 'PENDING')
+            self.assertFalse(saved['production_approved'])
+            results = {result['file']: result for result in saved['results']}
+            self.assertEqual(set(results), {'restored.png', 'contour.svg', 'tray.svg'})
+            for filename, result in results.items():
+                with self.subTest(file=filename):
+                    self.assertTrue((output / filename).is_file())
+                    self.assertEqual(result['status'], 'PASS')
+                    self.assertEqual(result['human_review'], 'PENDING')
+                    self.assertEqual(result['physical_evidence'], 'PENDING')
+                    self.assertFalse(result['production_approved'])
+                    self.assertFalse(result['tool_report']['production_approved'])
+                    self.assertTrue(result['checks'])
+                    self.assertEqual(len(result['pending_human_checks']), 2)
+            self.assertIn('PPI', results['restored.png']['pending_human_checks'][1])
+            self.assertIn('60 x 45 mm', results['contour.svg']['pending_human_checks'][0])
+            tray = results['tray.svg']
+            self.assertEqual(tray['tool_report']['status'], 'PROTOTYPE_REQUIRED')
+            self.assertIn('cut versus score', tray['pending_human_checks'][0])
+            self.assertIn('physical prototype', tray['pending_human_checks'][1])
+            self.assertIn('intended cardstock', tray['pending_human_checks'][1])
+
     def test_demos_run_and_existing_outputs_are_preserved(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'new-demos'

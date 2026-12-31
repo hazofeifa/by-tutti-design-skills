@@ -53,10 +53,29 @@ def demos(output):
     preview.paste(detail.convert('RGB'), (592, 60))
     canvas.text((24, 272), 'Synthetic input / Entrada sintetica. Preview background only / Fondo solo de vista previa.', fill='#16324f')
     preview.save(output / 'restoration-preview.png')
-    (output / 'checks.json').write_text(json.dumps({'status': 'PASS', 'demos': 3,
+    results = [
+        {'file': 'restored.png', 'checks': ['internal white preserved', 'real alpha'],
+         'pending_human_checks': [
+             'Inspect transparency and preserved interior whites on contrasting backgrounds.',
+             'Choose final print dimensions, review effective source PPI and test a physical print.']},
+        {'file': 'contour.svg', 'checks': ['two SVG contours', 'mm scale'],
+         'pending_human_checks': [
+             'Inspect the hole, topology and 60 x 45 mm canvas in the receiving cutter software.',
+             'Choose machine/material settings and test a physical cut.']},
+        {'file': 'tray.svg', 'checks': ['sheet dimensions', 'eight fold lines'],
+         'pending_human_checks': [
+             'Confirm cut versus score mapping in the receiving software; do not cut every line.',
+             'Make and assemble a physical prototype on the intended cardstock; inspect fit and folds.']},
+    ]
+    for result, report in zip(results, reports):
+        result.update(status='PASS', human_review='PENDING', physical_evidence='PENDING',
+                      production_approved=False, tool_report=report)
+    summary = {'status': 'PASS', 'demos': 3,
         'checks': ['internal white preserved', 'real alpha', 'two SVG contours', 'mm scale', 'eight fold lines'],
-        'production_approved': False}, indent=2) + '\n', encoding='utf-8')
-    print(json.dumps({'status': 'PASS', 'demos': 3, 'output': str(output)}))
+        'human_review': 'PENDING', 'physical_evidence': 'PENDING',
+        'production_approved': False, 'results': results}
+    (output / 'checks.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps({**summary, 'output': str(output)}))
 
 
 if __name__ == '__main__':
