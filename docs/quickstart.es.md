@@ -40,6 +40,8 @@ Windows PowerShell:
 
 Resultado esperado: doctor muestra **18 skills** con `PASS`; el script confirma tres demos con `PASS`. Abrí `demo-output`: PNG original, PNG restaurado transparente, SVG vectorizado, SVG de bandeja, vista previa y checks.json. Elegí una **carpeta de salida nueva** cada vez; se protegen los archivos existentes. Ejecutá desde la raíz del repositorio.
 
+Leé la salida del comando o `demo-output/checks.json`: cada archivo incluye `pending_human_checks` y el `tool_report` original. El `PASS` digital deja la revisión humana y la evidencia física en `PENDING`, con `production_approved: false`. La bandeja conserva `PROTOTYPE_REQUIRED`: confirmá corte/hendido y armá un prototipo con la cartulina prevista.
+
 Para usar los comandos individuales de las demos, activá el entorno (`source .venv/bin/activate` en macOS/Linux o `.venv\Scripts\Activate.ps1` en PowerShell), o empleá las rutas completas anteriores. No necesitás activar PowerShell ni cambiar su política de ejecución si usás rutas completas.
 
 Seguí con las [tres demos](../examples/demos/README.es.md), [otras formas de instalación](install.md), [flujo ICC](color-management.md) y [límites](../README.es.md#alcance-y-límites). El paquete no está publicado en PyPI: instalalo desde el repositorio o un wheel oficial, sin asumir un comando de registro de paquetes.

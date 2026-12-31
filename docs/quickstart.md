@@ -40,6 +40,8 @@ Windows PowerShell:
 
 Expected: doctor reports **18 skills** with `PASS`; the demo script reports `PASS` for three demos. Open `demo-output`: source PNG, restored transparent PNG, vector SVG, tray SVG, restoration preview and checks.json. Choose a **new output directory** for each run; existing outputs are protected. Run these commands from the repository root.
 
+Read the command output or `demo-output/checks.json` for each file's `pending_human_checks` and original `tool_report`. Digital `PASS` leaves human review and physical evidence `PENDING`, with `production_approved: false`. The tray keeps `PROTOTYPE_REQUIRED`: confirm cut/score mapping and assemble a prototype on the intended cardstock.
+
 For standalone demo commands, activate the environment first (`source .venv/bin/activate` on macOS/Linux or `.venv\Scripts\Activate.ps1` in PowerShell), or use the full executable paths above. PowerShell activation is optional; no execution-policy changes are needed when using full paths.
 
 See [three demos](../examples/demos/README.md), [installation alternatives](install.md), [ICC workflow](color-management.md) and [known limits](../README.md#scope-and-limits). The package is not published on PyPI; install from the checkout or an official release wheel, not an assumed package-registry command.

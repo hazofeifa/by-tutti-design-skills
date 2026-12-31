@@ -11,7 +11,7 @@ Requires Python 3.11 or newer with Pillow 13+ and fontTools 4.69.1+ (installed a
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install /path/to/by_tutti_design_skills-2.17.1-py3-none-any.whl
+python -m pip install /path/to/by_tutti_design_skills-2.17.2-py3-none-any.whl
 bytutti doctor
 bytutti --version
 ```
@@ -20,7 +20,7 @@ Windows PowerShell (no activation required):
 
 ```powershell
 py -3 -m venv .venv
-.venv\Scripts\python.exe -m pip install C:\path\to\by_tutti_design_skills-2.17.1-py3-none-any.whl
+.venv\Scripts\python.exe -m pip install C:\path\to\by_tutti_design_skills-2.17.2-py3-none-any.whl
 .venv\Scripts\bytutti.exe doctor
 ```
 
@@ -31,7 +31,7 @@ From a clone: use `python -m pip install .` inside a virtual environment. Do not
 Download `install.py` and the wheel together, verify checksums and use Python:
 
 ```bash
-python install.py ./bytutti-env --wheel by_tutti_design_skills-2.17.1-py3-none-any.whl
+python install.py ./bytutti-env --wheel by_tutti_design_skills-2.17.2-py3-none-any.whl
 ```
 
 Add `--vision` if you want the optional OpenAI SDK. For offline setup, provide `--wheelhouse /path/to/wheels` containing all dependency wheels appropriate to your Python/OS. The script creates a new isolated environment, refuses an existing destination, invokes pip and the doctor command, and prints the executable location (bin/bytutti or Scripts/bytutti.exe). It does not modify PATH or system settings. A failed install may leave a partial new folder; it is not deleted automatically.
@@ -90,7 +90,7 @@ The complete ZIP contains 18 directories under `skills/`, their references, lice
 
 ## Release artifacts / Entregables
 
-- `by_tutti_design_skills-2.17.1-py3-none-any.whl`: platform-independent Python package; its dependencies may have platform-specific wheels.
+- `by_tutti_design_skills-2.17.2-py3-none-any.whl`: platform-independent Python package; its dependencies may have platform-specific wheels.
 - `By_Tutti_Skills_2.12.0.zip`: complete skill library.
 - `By_Tutti_Individual_Skills_2.12.0.zip`: 18 individual importable ZIPs.
 - `install.py`: optional cross-platform environment installer.

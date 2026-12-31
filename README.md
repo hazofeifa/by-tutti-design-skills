@@ -29,6 +29,8 @@ python scripts/run_public_demos.py demo-output
 
 Run from the repository root with your environment active. Use a new output directory. Expected: 18 valid skills and three demos reporting PASS. Initial installation needs internet; the demos run offline.
 
+The command output and `checks.json` also list pending human checks per file. Digital PASS leaves physical evidence pending; the tray still requires a cardstock prototype and cut/score review.
+
 Local font inspection: `bytutti font ./authorized-font.ttf --text "Aída Ñ"`. See [font preflight](docs/font-preflight.md) for coverage and review limits.
 
 ## Three reproducible demos
